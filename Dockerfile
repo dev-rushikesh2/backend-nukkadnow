@@ -44,7 +44,7 @@ ARG SERVICE_PORT=4000
 ENV SERVICE_NAME=${SERVICE_NAME}
 ENV PORT=${SERVICE_PORT}
 
-RUN apk add --no-cache openssl && addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs
+RUN apk add --no-cache openssl && addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nestjs && mkdir -p /app/storage/merchants && chown -R nestjs:nodejs /app/storage
 
 # Copy the monorepo root node_modules and shared packages
 COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules

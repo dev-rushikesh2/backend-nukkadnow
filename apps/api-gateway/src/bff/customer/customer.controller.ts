@@ -994,7 +994,6 @@ export class CustomerController {
   }
 
   @Get("support/tickets")
-  @Get("support/tickets/my")
   @ApiBearerAuth()
   async getMyTickets(@Headers() headers: any, @Req() req: any) {
     const { sub } = requireCustomer(headers, req);
@@ -1007,6 +1006,12 @@ export class CustomerController {
       }
     );
     return { success: true, data: items };
+  }
+
+  @Get("support/tickets/my")
+  @ApiBearerAuth()
+  async getMyTicketsAlias(@Headers() headers: any, @Req() req: any) {
+    return this.getMyTickets(headers, req);
   }
 
   @Post("support/tickets")

@@ -3,6 +3,7 @@ import { MerchantController } from "./presentation/http/controllers/merchant.con
 import { PartnerRegistrationController } from "./presentation/http/controllers/partner-registration.controller";
 import { AdminMerchantController } from "./presentation/http/controllers/admin-merchant.controller";
 import { MarketingBannerController } from "./presentation/http/controllers/marketing-banner.controller";
+import { MerchantStorageController } from "./presentation/http/controllers/merchant-storage.controller";
 import { MerchantService } from "./application/services/merchant.service";
 import { PartnerRegistrationService } from "./application/services/partner-registration.service";
 import { AuditLogService } from "./application/services/audit-log.service";
@@ -12,11 +13,13 @@ import { PrismaMerchantRepository } from "./infrastructure/persistence/repositor
 import { PrismaOutletRepository } from "./infrastructure/persistence/repositories/prisma-outlet.repository";
 import { PrismaPartnerRegistrationRepository } from "./infrastructure/persistence/repositories/prisma-partner-registration.repository";
 import { PrismaService } from "./infrastructure/persistence/prisma/prisma.service";
+import { MerchantDocumentStorageService } from "./infrastructure/storage/merchant-document-storage.service";
 
 @Module({
   controllers: [
     AdminMerchantController,
     MarketingBannerController,
+    MerchantStorageController,
     PartnerRegistrationController,
     MerchantController,
   ],
@@ -24,6 +27,7 @@ import { PrismaService } from "./infrastructure/persistence/prisma/prisma.servic
     PrismaService,
     MerchantService,
     PartnerRegistrationService,
+    MerchantDocumentStorageService,
     AuditLogService,
     {
       provide: MerchantRepositoryPort,

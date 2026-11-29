@@ -5,6 +5,7 @@ import { HttpExceptionFilter } from "./common/error-mapping/http-exception.filte
 import { ValidationPipe } from "@nestjs/common";
 import { StructuredLogger } from "@nukkadnow/observability";
 import helmet from "helmet";
+import * as express from "express";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const compressionMiddleware = require("compression") as () => any;
 
@@ -46,6 +47,9 @@ if ((process.env.JWT_SECRET?.length ?? 0) < 32) {
 async function bootstrap() {
   const logger = new StructuredLogger("api-gateway");
   const app = await NestFactory.create(AppModule);
+
+  app.use(express.json({ limit: "12mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "12mb" }));
 
   // ── Security & compression ─────────────────────────────────────────────
   app.use(helmet({

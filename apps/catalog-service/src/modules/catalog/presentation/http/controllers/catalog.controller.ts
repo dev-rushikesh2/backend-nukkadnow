@@ -204,8 +204,6 @@ export class CatalogController {
   }
 
   @Put("products/:id")
-  @Patch("products/:id")
-  @Post("products/:id")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Update product metadata and primary variant details" })
   async updateProduct(
@@ -213,6 +211,39 @@ export class CatalogController {
     @Body() body: any,
     @Headers("x-tenant-id") headerTenantId?: string,
     @Req() req?: any
+  ) {
+    return this.performProductUpdate(id, body, headerTenantId, req);
+  }
+
+  @Patch("products/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update product metadata and primary variant details" })
+  async patchProduct(
+    @Param("id") id: string,
+    @Body() body: any,
+    @Headers("x-tenant-id") headerTenantId?: string,
+    @Req() req?: any
+  ) {
+    return this.performProductUpdate(id, body, headerTenantId, req);
+  }
+
+  @Post("products/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update product metadata and primary variant details" })
+  async postProductUpdate(
+    @Param("id") id: string,
+    @Body() body: any,
+    @Headers("x-tenant-id") headerTenantId?: string,
+    @Req() req?: any
+  ) {
+    return this.performProductUpdate(id, body, headerTenantId, req);
+  }
+
+  private async performProductUpdate(
+    id: string,
+    body: any,
+    headerTenantId?: string,
+    req?: any
   ) {
     const existing = await this.prisma.product.findUnique({
       where: { id },

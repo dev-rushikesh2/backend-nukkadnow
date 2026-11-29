@@ -404,11 +404,7 @@ export class AdminController {
     });
   }
 
-  @Post("merchants/:id/verify")
-  @Patch("merchants/:id/verify")
-  @ApiBearerAuth()
-  @ApiOperation({ summary: "Approve, reject, or request clarification for merchant verification" })
-  async verifyMerchant(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+  private dispatchVerifyMerchant(id: string, body: any, headers: any) {
     requireAdmin(headers);
     return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/merchants/admin/directory/${id}/verify`, {
       method: "POST",
@@ -417,8 +413,21 @@ export class AdminController {
     });
   }
 
+  @Post("merchants/:id/verify")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Approve, reject, or request clarification for merchant verification" })
+  async verifyMerchant(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    return this.dispatchVerifyMerchant(id, body, headers);
+  }
+
+  @Patch("merchants/:id/verify")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Approve, reject, or request clarification for merchant verification" })
+  async verifyMerchantPatch(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    return this.dispatchVerifyMerchant(id, body, headers);
+  }
+
   @Post("merchants/:id/suspend")
-  @Patch("merchants/:id/suspend")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Suspend a merchant account" })
   async suspendMerchant(@Param("id") id: string, @Body() body: { reason?: string }, @Headers() headers: any) {
@@ -430,8 +439,14 @@ export class AdminController {
     });
   }
 
+  @Patch("merchants/:id/suspend")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Suspend a merchant account" })
+  async suspendMerchantPatch(@Param("id") id: string, @Body() body: { reason?: string }, @Headers() headers: any) {
+    return this.suspendMerchant(id, body, headers);
+  }
+
   @Post("merchants/:id/reinstate")
-  @Patch("merchants/:id/reinstate")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Reinstate a suspended merchant" })
   async reinstateMerchant(@Param("id") id: string, @Headers() headers: any) {
@@ -440,6 +455,13 @@ export class AdminController {
       method: "POST",
       headers: { authorization: headers.authorization },
     });
+  }
+
+  @Patch("merchants/:id/reinstate")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Reinstate a suspended merchant" })
+  async reinstateMerchantPatch(@Param("id") id: string, @Headers() headers: any) {
+    return this.reinstateMerchant(id, headers);
   }
 
   // =========================================================================
@@ -867,7 +889,6 @@ export class AdminController {
   // =========================================================================
 
   @Get("price-caps")
-  @Get("price-cap-rules")
   @ApiBearerAuth()
   @ApiOperation({ summary: "List active price cap rules" })
   async listPriceCapRules(@Headers() headers: any) {
@@ -879,8 +900,14 @@ export class AdminController {
     return Array.isArray(data) ? { success: true, data: { items: data, total: data.length } } : { success: true, data };
   }
 
+  @Get("price-cap-rules")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List active price cap rules" })
+  async listPriceCapRulesAlias(@Headers() headers: any) {
+    return this.listPriceCapRules(headers);
+  }
+
   @Post("price-caps")
-  @Post("price-cap-rules")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Create a price cap rule" })
   async createPriceCapRule(@Body() body: any, @Headers() headers: any) {
@@ -890,6 +917,13 @@ export class AdminController {
       headers: { authorization: headers.authorization },
       body: JSON.stringify(body),
     });
+  }
+
+  @Post("price-cap-rules")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Create a price cap rule" })
+  async createPriceCapRuleAlias(@Body() body: any, @Headers() headers: any) {
+    return this.createPriceCapRule(body, headers);
   }
 
   @Post("inventory/cleanup-expired")
@@ -1072,7 +1106,6 @@ export class AdminController {
   }
 
   @Post("customers/:id/suspend")
-  @Patch("customers/:id/suspend")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Suspend or update customer account status" })
   async suspendCustomer(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
@@ -1082,6 +1115,13 @@ export class AdminController {
       headers: { authorization: headers.authorization },
       body: JSON.stringify(body),
     });
+  }
+
+  @Patch("customers/:id/suspend")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Suspend or update customer account status" })
+  async suspendCustomerPatch(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    return this.suspendCustomer(id, body, headers);
   }
 
   // =========================================================================
@@ -1115,7 +1155,6 @@ export class AdminController {
   }
 
   @Put("platform-users/:id/roles")
-  @Patch("platform-users/:id/roles")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Update admin operator role assignments" })
   async updateOperatorRoles(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
@@ -1125,6 +1164,13 @@ export class AdminController {
       headers: { authorization: headers.authorization },
       body: JSON.stringify(body),
     });
+  }
+
+  @Patch("platform-users/:id/roles")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update admin operator role assignments" })
+  async updateOperatorRolesPatch(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    return this.updateOperatorRoles(id, body, headers);
   }
 
   @Post("platform-users/:id/suspend")

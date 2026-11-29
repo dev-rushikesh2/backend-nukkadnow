@@ -87,7 +87,12 @@ export class PartnerRegistrationService {
       });
 
       if (dto.documents && dto.documents.length > 0) {
-        dto.documents.forEach(doc => registration!.attachDocument(doc));
+        dto.documents.forEach(doc =>
+          registration!.attachDocument({
+            ...doc,
+            fileUrl: doc.fileUrl || "",
+          })
+        );
       }
 
       await this.registrationRepo.save(registration);
@@ -201,7 +206,10 @@ export class PartnerRegistrationService {
    */
   async attachDocument(applicationId: string, doc: UploadDocumentDto): Promise<PartnerRegistration> {
     const registration = await this.getApplicationStatus(applicationId);
-    registration.attachDocument(doc);
+    registration.attachDocument({
+      ...doc,
+      fileUrl: doc.fileUrl || "",
+    });
     await this.registrationRepo.save(registration);
     return registration;
   }

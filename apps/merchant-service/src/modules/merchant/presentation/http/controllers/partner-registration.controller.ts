@@ -10,10 +10,12 @@ import {
   Req,
   HttpCode,
   HttpStatus,
-  ForbiddenException
+  ForbiddenException,
+  BadRequestException,
 } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery } from "@nestjs/swagger";
 import { PartnerRegistrationService } from "../../../application/services/partner-registration.service";
+import { MerchantDocumentStorageService } from "../../../infrastructure/storage/merchant-document-storage.service";
 import {
   SaveDraftRegistrationDto,
   SubmitRegistrationDto,
@@ -25,7 +27,10 @@ import { ApplicationStatusCode } from "../../../domain/entities/partner-registra
 @ApiTags("Partner Business Onboarding & Registration")
 @Controller("api/v1/merchants/onboarding")
 export class PartnerRegistrationController {
-  constructor(private readonly registrationService: PartnerRegistrationService) {}
+  constructor(
+    private readonly registrationService: PartnerRegistrationService,
+    private readonly storageService: MerchantDocumentStorageService
+  ) {}
 
   @Post("draft")
   @HttpCode(HttpStatus.OK)
@@ -127,11 +132,44 @@ export class PartnerRegistrationController {
       throw new ForbiddenException("Cross-tenant access forbidden: You cannot upload documents for another merchant.");
     }
 
-    const registration = await this.registrationService.attachDocument(applicationId, doc);
+    let resolvedUrl = doc.fileUrl || "";
+    let resolvedSize = doc.fileSize;
+    let resolvedName = doc.fileName;
+
+    if (doc.fileContentBase64) {
+      const saved = await this.storageService.saveDocument({
+        businessName: doc.businessName || existing.businessName,
+        applicationId: existing.applicationId,
+        documentType: doc.documentType,
+        originalFileName: doc.fileName,
+        mimeType: doc.mimeType,
+        base64Content: doc.fileContentBase64,
+      });
+      resolvedUrl = saved.relativeUrl;
+      resolvedName = saved.storedFileName;
+      if (!resolvedSize) {
+        resolvedSize =
+          saved.byteSize >= 1024 * 1024
+            ? `${(saved.byteSize / (1024 * 1024)).toFixed(2)} MB`
+            : `${Math.max(1, Math.round(saved.byteSize / 1024))} KB`;
+      }
+    }
+
+    if (!resolvedUrl) {
+      throw new BadRequestException("Document file content (fileContentBase64) or valid fileUrl is required.");
+    }
+
+    const registration = await this.registrationService.attachDocument(applicationId, {
+      documentType: doc.documentType,
+      fileName: resolvedName,
+      fileUrl: resolvedUrl,
+      fileSize: resolvedSize,
+    });
     return {
       success: true,
-      message: "Document attached successfully",
+      message: "Document compressed & stored successfully",
       applicationId: registration.applicationId,
+      fileUrl: resolvedUrl,
       documents: registration.documents,
     };
   }

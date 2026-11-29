@@ -345,7 +345,6 @@ export class identityController {
   }
 
   @Post("admin/users/:id/suspend")
-  @Patch("admin/users/:id/suspend")
   @ApiOperation({ summary: "Admin: Suspend or activate customer account" })
   async suspendUser(@Param("id") id: string, @Body() body: { status?: string; reason?: string; justification?: string }) {
     const existing = await this.prisma.user.findUnique({ where: { id } });
@@ -356,6 +355,12 @@ export class identityController {
       data: { status: nextStatus },
     });
     return { success: true, data: updated };
+  }
+
+  @Patch("admin/users/:id/suspend")
+  @ApiOperation({ summary: "Admin: Suspend or activate customer account" })
+  async suspendUserPatch(@Param("id") id: string, @Body() body: { status?: string; reason?: string; justification?: string }) {
+    return this.suspendUser(id, body);
   }
 
   // =========================================================================
@@ -484,7 +489,6 @@ export class identityController {
   }
 
   @Put("admin/operators/:id/roles")
-  @Patch("admin/operators/:id/roles")
   @ApiOperation({ summary: "Admin: Update operator roles" })
   async updateOperatorRoles(@Param("id") id: string, @Body() body: { roleCode?: string; role?: string }) {
     const code = body.roleCode || body.role;
@@ -496,6 +500,12 @@ export class identityController {
       }
     }
     return { success: true, data: { id, role: code } };
+  }
+
+  @Patch("admin/operators/:id/roles")
+  @ApiOperation({ summary: "Admin: Update operator roles" })
+  async updateOperatorRolesPatch(@Param("id") id: string, @Body() body: { roleCode?: string; role?: string }) {
+    return this.updateOperatorRoles(id, body);
   }
 
   @Post("admin/operators/:id/suspend")

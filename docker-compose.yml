@@ -130,6 +130,9 @@ services:
       - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
       - INTERNAL_SERVICE_SECRET=internal-service-hmac-mesh-secret-key-32chars
+      - MERCHANT_STORAGE_DIR=/app/storage/merchants
+    volumes:
+      - commerce-merchant-uploads:/app/storage/merchants
     networks:
       - commerce-internal
     depends_on:
@@ -480,6 +483,7 @@ volumes:
   commerce-pgdata:
   commerce-redisdata:
   commerce-rabbitmqdata:
+  commerce-merchant-uploads:
 
 # ==============================================================================
 # Networks Isolation

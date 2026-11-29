@@ -35,18 +35,34 @@ export class UploadDocumentDto {
   @IsString()
   documentType!: 'PAN' | 'OWNER_ID' | 'BUSINESS_PROOF' | 'CATEGORY_LICENCE';
 
-  @ApiProperty({ example: 'PAN_RAJESH_SHARMA.pdf' })
+  @ApiProperty({ example: 'PAN_RAJESH_SHARMA.jpg' })
   @IsString()
   fileName!: string;
 
-  @ApiProperty({ example: 'https://storage.nukkadnow.internal/docs/pan-123.pdf' })
+  @ApiPropertyOptional({ example: '/api/v1/storage/merchant-docs/sharma-kirana_NN-MR-20261129-1234/PAN_1732882000.jpg' })
+  @IsOptional()
   @IsString()
-  fileUrl!: string;
+  fileUrl?: string;
 
-  @ApiPropertyOptional({ example: '1.2 MB' })
+  @ApiPropertyOptional({ example: '142 KB' })
   @IsOptional()
   @IsString()
   fileSize?: string;
+
+  @ApiPropertyOptional({ description: 'Compressed file payload encoded as base64 or data URL' })
+  @IsOptional()
+  @IsString()
+  fileContentBase64?: string;
+
+  @ApiPropertyOptional({ example: 'image/jpeg' })
+  @IsOptional()
+  @IsString()
+  mimeType?: string;
+
+  @ApiPropertyOptional({ example: 'Sharma General Store' })
+  @IsOptional()
+  @IsString()
+  businessName?: string;
 }
 
 export class SaveDraftRegistrationDto {
