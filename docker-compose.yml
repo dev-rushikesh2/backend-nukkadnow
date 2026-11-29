@@ -75,6 +75,8 @@ services:
       - IDENTITY_SERVICE_PORT=4001
       - IDENTITY_DATABASE_URL=postgresql://root:root@postgres:5432/identity_db?schema=public
       - DATABASE_URL=postgresql://root:root@postgres:5432/identity_db?schema=public
+      - MERCHANT_SERVICE_URL=http://merchant-service:4002
+      - NOTIFICATION_SERVICE_URL=http://notification-service:4009
       - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
       - JWT_SECRET=local-development-secret-must-be-min-32-chars-long!
@@ -342,6 +344,12 @@ services:
       - DATABASE_URL=postgresql://root:root@postgres:5432/notification_db?schema=public
       - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_SECURE=${SMTP_SECURE:-false}
+      - SMTP_FROM=${SMTP_FROM:-NukkadNow <no-reply@nukkadnow.com>}
       - INTERNAL_SERVICE_SECRET=internal-service-hmac-mesh-secret-key-32chars
     networks:
       - commerce-internal

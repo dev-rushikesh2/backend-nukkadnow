@@ -619,21 +619,23 @@ export class AuthService {
   async requestLoginOtp(target: string): Promise<{ success: boolean; expiresInSeconds: number; devOtp?: string }> {
     const isEmail = target.includes("@");
     const cleanTarget = isEmail ? target.toLowerCase().trim() : PhoneNumber.create(target).getValue();
-    const devOtp = await this.otpManager.requestOtp(cleanTarget);
+    const rawOtp = await this.otpManager.requestOtp(cleanTarget);
 
-    if (isEmail && devOtp) {
+    if (isEmail && rawOtp) {
       const notifUrl = process.env.NOTIFICATION_SERVICE_URL || "http://localhost:4009";
-      fetch(`${notifUrl}/api/v1/notifications/send-email-otp`, {
+      await fetch(`${notifUrl}/api/v1/notifications/send-email-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleanTarget, otp: devOtp }),
-      }).catch(() => {});
+        body: JSON.stringify({ email: cleanTarget, otp: rawOtp }),
+      }).catch((err) => {
+        console.warn(`[AuthService] Failed to dispatch OTP email via notification-service:`, err?.message || err);
+      });
     }
 
     return {
       success: true,
       expiresInSeconds: 300,
-      ...(process.env.NODE_ENV !== "production" && devOtp ? { devOtp } : {}),
+      ...(process.env.NODE_ENV !== "production" && rawOtp ? { devOtp: rawOtp } : {}),
     };
   }
 

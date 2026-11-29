@@ -18,13 +18,10 @@ export class OtpManagerService {
     }
     const redisUrl = process.env.REDIS_URL || "redis://localhost:6379";
     this.redis = new Redis(redisUrl, {
-      maxRetriesPerRequest: 1,
-      enableOfflineQueue: false,
-      lazyConnect: true,
-      retryStrategy: (times) => {
-        if (times > 3) return null;
-        return Math.min(times * 100, 1000);
-      },
+      maxRetriesPerRequest: 3,
+      enableOfflineQueue: true,
+      lazyConnect: false,
+      retryStrategy: (times) => Math.min(times * 200, 2000),
     });
     this.redis.on("error", (err) => {
       this.logger.error("Redis connection error in OtpManagerService:", err.message);
@@ -39,7 +36,7 @@ export class OtpManagerService {
     return crypto.createHmac("sha256", secretKey).update(otp).digest("hex");
   }
 
-  async requestOtp(target: string): Promise<string | void> {
+  async requestOtp(target: string): Promise<string> {
     const rawOtp = crypto.randomInt(100000, 999999).toString();
     const hash = this.hashOtp(rawOtp);
     try {
@@ -53,9 +50,7 @@ export class OtpManagerService {
       }
     }
 
-    if (process.env.NODE_ENV !== "production") {
-      return rawOtp;
-    }
+    return rawOtp;
   }
 
   async verifyOtp(target: string, submittedOtp: string): Promise<boolean> {
