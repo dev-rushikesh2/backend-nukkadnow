@@ -62,6 +62,8 @@ async function bootstrap() {
     ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
     : [
         "https://admin.nukkadnow.logixspire.tech",
+        "https://partner.nukkadnow.logixspire.tech",
+        "https://user.nukkadnow.logixspire.tech",
         "https://merchant.nukkadnow.logixspire.tech",
         "https://nukkadnow.logixspire.tech",
         "https://api.nukkadnow.logixspire.tech",
