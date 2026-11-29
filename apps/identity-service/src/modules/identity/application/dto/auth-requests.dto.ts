@@ -16,6 +16,11 @@ export class RequestOtpDto {
   @IsOptional()
   @IsString()
   identifier?: string;
+
+  @ApiPropertyOptional({ example: "MERCHANT", description: "Optional portal origin for strict role/account gating" })
+  @IsOptional()
+  @IsString()
+  portal?: string;
 }
 
 export class VerifyOtpDto {
@@ -43,6 +48,11 @@ export class VerifyOtpDto {
   @IsString()
   @Length(6, 6)
   otp!: string;
+
+  @ApiPropertyOptional({ example: "MERCHANT", description: "Optional portal origin for strict role/account gating" })
+  @IsOptional()
+  @IsString()
+  portal?: string;
 }
 
 export class RefreshTokenDto {

@@ -512,17 +512,31 @@ export class AdminMerchantController {
   async internalLookup(@Query("email") email?: string, @Query("phone") phone?: string) {
     const cleanEmail = (email || "").trim().toLowerCase();
     const cleanPhone = (phone || "").trim();
-    const merchant = await this.prisma.merchant.findFirst({
+    if (!cleanEmail && !cleanPhone) {
+      return { found: false, approved: false, status: "NOT_REGISTERED" };
+    }
+
+    const digitsOnly = cleanPhone.replace(/\D/g, "");
+    const last10 = digitsOnly.length >= 10 ? digitsOnly.slice(-10) : "";
+
+    let merchant = await this.prisma.merchant.findFirst({
       where: cleanEmail
         ? { email: { equals: cleanEmail, mode: "insensitive" } }
-        : { contactPhone: cleanPhone },
+        : {
+            OR: [
+              { contactPhone: cleanPhone },
+              ...(last10 ? [{ contactPhone: { endsWith: last10 } }] : []),
+            ],
+          },
       include: { outlets: true },
       orderBy: { createdAt: "desc" },
     });
+
     if (merchant) {
       return {
         found: true,
         approved: merchant.verificationStatus === "VERIFIED" && !merchant.isSuspended,
+        status: merchant.isSuspended ? "SUSPENDED" : merchant.verificationStatus,
         tenantId: merchant.id,
         outletId: merchant.outlets?.[0]?.id,
         merchantName: merchant.organizationName,
@@ -530,7 +544,51 @@ export class AdminMerchantController {
         phone: merchant.contactPhone,
       };
     }
-    return { found: false, approved: false };
+
+    const registration = await this.prisma.partnerRegistration.findFirst({
+      where: cleanEmail
+        ? { email: { equals: cleanEmail, mode: "insensitive" } }
+        : {
+            OR: [
+              { mobileNumber: cleanPhone },
+              ...(last10 ? [{ mobileNumber: { endsWith: last10 } }] : []),
+            ],
+          },
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (registration) {
+      if (registration.merchantId) {
+        merchant = await this.prisma.merchant.findUnique({
+          where: { id: registration.merchantId },
+          include: { outlets: true },
+        });
+        if (merchant) {
+          return {
+            found: true,
+            approved: merchant.verificationStatus === "VERIFIED" && !merchant.isSuspended,
+            status: merchant.isSuspended ? "SUSPENDED" : merchant.verificationStatus,
+            tenantId: merchant.id,
+            outletId: merchant.outlets?.[0]?.id,
+            merchantName: merchant.organizationName,
+            ownerName: merchant.contactName,
+            phone: merchant.contactPhone,
+          };
+        }
+      }
+
+      return {
+        found: true,
+        approved: false,
+        status: registration.status,
+        applicationId: registration.applicationId,
+        merchantName: registration.businessName,
+        ownerName: registration.ownerName,
+        phone: registration.mobileNumber,
+      };
+    }
+
+    return { found: false, approved: false, status: "NOT_REGISTERED" };
   }
 
   // =========================================================================

@@ -30,7 +30,7 @@ export class MerchantAuthController {
   async requestOtp(@Body() body: { email?: string; phoneNumber?: string }) {
     return this.proxy.dispatch(this.identityServiceUrl, "/api/v1/auth/otp/request", {
       method: "POST",
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, portal: "MERCHANT" }),
     });
   }
 
@@ -53,7 +53,7 @@ export class MerchantAuthController {
     return this.proxy.dispatch(this.identityServiceUrl, "/api/v1/auth/otp/verify", {
       method: "POST",
       headers: forwardedHeaders,
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...body, portal: "MERCHANT" }),
     });
   }
 

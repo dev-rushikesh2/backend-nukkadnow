@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, BadRequestException, ForbiddenException } from "@nestjs/common";
+import { Injectable, UnauthorizedException, BadRequestException, ForbiddenException, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 import { OtpManagerService } from "../../infrastructure/otp/otp-manager.service";
 import { TotpService } from "../../infrastructure/totp/totp.service";
 import { UserRepositoryPort } from "../../domain/repositories/user.repository.port";
@@ -616,9 +616,63 @@ export class AuthService {
     return this.adminGetMe(cleanEmail);
   }
 
-  async requestLoginOtp(target: string): Promise<{ success: boolean; expiresInSeconds: number; devOtp?: string }> {
-    const isEmail = target.includes("@");
-    const cleanTarget = isEmail ? target.toLowerCase().trim() : PhoneNumber.create(target).getValue();
+  private async lookupMerchantAccount(
+    isEmail: boolean,
+    cleanTarget: string
+  ): Promise<{ reachable: boolean; data: any }> {
+    try {
+      const merchantUrl = process.env.MERCHANT_SERVICE_URL || "http://localhost:4002";
+      const q = isEmail ? `email=${encodeURIComponent(cleanTarget)}` : `phone=${encodeURIComponent(cleanTarget)}`;
+      const res = await fetch(`${merchantUrl}/api/v1/merchants/internal/lookup?${q}`);
+      if (!res.ok) {
+        return { reachable: false, data: null };
+      }
+      return { reachable: true, data: await res.json() };
+    } catch {
+      return { reachable: false, data: null };
+    }
+  }
+
+  private assertRegisteredMerchant(isEmail: boolean, lookup: { reachable: boolean; data: any }): any {
+    if (!lookup.reachable) {
+      throw new ServiceUnavailableException("Unable to verify merchant registration right now. Please try again.");
+    }
+    const merchantCtx = lookup.data;
+    if (!merchantCtx?.found) {
+      throw new NotFoundException(
+        isEmail
+          ? "This email is not registered. Please register first to login."
+          : "This mobile number is not registered. Please register first to login."
+      );
+    }
+    if (merchantCtx.status === "SUSPENDED") {
+      throw new ForbiddenException("Your merchant account is suspended. Please contact NukkadNow support.");
+    }
+    if (!merchantCtx.approved || !merchantCtx.tenantId) {
+      if (merchantCtx.status === "REJECTED") {
+        throw new ForbiddenException("Your merchant registration was not approved. Please contact support or register again.");
+      }
+      const appRef = merchantCtx.applicationId ? ` (Application ID: ${merchantCtx.applicationId})` : "";
+      throw new ForbiddenException(
+        `Your merchant registration${appRef} is currently ${merchantCtx.status || "UNDER_REVIEW"} approval. You can login once verified.`
+      );
+    }
+    return merchantCtx;
+  }
+
+  async requestLoginOtp(target: string, portal?: string): Promise<{ success: boolean; expiresInSeconds: number; devOtp?: string }> {
+    const trimmed = (target || "").trim();
+    if (!trimmed) {
+      throw new BadRequestException("Please enter a valid email address or mobile number.");
+    }
+    const isEmail = trimmed.includes("@");
+    const cleanTarget = isEmail ? trimmed.toLowerCase() : PhoneNumber.create(trimmed).getValue();
+
+    if (portal === "MERCHANT") {
+      const lookup = await this.lookupMerchantAccount(isEmail, cleanTarget);
+      this.assertRegisteredMerchant(isEmail, lookup);
+    }
+
     const rawOtp = await this.otpManager.requestOtp(cleanTarget);
 
     if (isEmail && rawOtp) {
@@ -639,19 +693,20 @@ export class AuthService {
     };
   }
 
-  async verifyLoginOtp(target: string, otp: string, userAgent?: string, ipAddress?: string) {
-    const isEmail = target.includes("@");
-    const cleanTarget = isEmail ? target.toLowerCase().trim() : PhoneNumber.create(target).getValue();
+  async verifyLoginOtp(target: string, otp: string, userAgent?: string, ipAddress?: string, portal?: string) {
+    const trimmed = (target || "").trim();
+    if (!trimmed) {
+      throw new BadRequestException("Please enter a valid email address or mobile number.");
+    }
+    const isEmail = trimmed.includes("@");
+    const cleanTarget = isEmail ? trimmed.toLowerCase() : PhoneNumber.create(trimmed).getValue();
+
+    const lookup = await this.lookupMerchantAccount(isEmail, cleanTarget);
+    const merchantCtx = portal === "MERCHANT"
+      ? this.assertRegisteredMerchant(isEmail, lookup)
+      : lookup.data;
 
     await this.otpManager.verifyOtp(cleanTarget, otp);
-
-    let merchantCtx: any = null;
-    try {
-      const merchantUrl = process.env.MERCHANT_SERVICE_URL || "http://localhost:4002";
-      const q = isEmail ? `email=${encodeURIComponent(cleanTarget)}` : `phone=${encodeURIComponent(cleanTarget)}`;
-      const res = await fetch(`${merchantUrl}/api/v1/merchants/internal/lookup?${q}`);
-      if (res.ok) merchantCtx = await res.json();
-    } catch {}
 
     let user: User | null = null;
     if (isEmail) {
@@ -666,7 +721,7 @@ export class AuthService {
           email: cleanTarget,
           fullName: merchantCtx?.ownerName || cleanTarget.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
           status: "ACTIVE",
-          roles: [merchantCtx?.approved ? "MERCHANT_OWNER" : "PENDING_MERCHANT"],
+          roles: [merchantCtx?.approved ? "MERCHANT_OWNER" : "CUSTOMER"],
           tenantId: merchantCtx?.tenantId,
           outletId: merchantCtx?.outletId,
           merchantName: merchantCtx?.merchantName,
@@ -687,7 +742,7 @@ export class AuthService {
         // Auto-register new customer on first phone verification
         user = new User({
           id: UniqueIdentifier.generateV7(),
-          phoneNumber: PhoneNumber.create(target),
+          phoneNumber: PhoneNumber.create(trimmed),
           status: "ACTIVE",
           roles: [merchantCtx?.approved ? "MERCHANT_OWNER" : "CUSTOMER"],
           tenantId: merchantCtx?.tenantId,
@@ -696,6 +751,12 @@ export class AuthService {
           createdAt: new Date(),
           updatedAt: new Date(),
         });
+        await this.userRepo.save(user);
+      } else if (portal === "MERCHANT" && merchantCtx?.approved && merchantCtx?.tenantId) {
+        user.setTenantContext(merchantCtx.tenantId, merchantCtx.outletId, merchantCtx.merchantName);
+        if (!user.roles.includes("MERCHANT_OWNER")) {
+          user.setRoles(["MERCHANT_OWNER"]);
+        }
         await this.userRepo.save(user);
       }
     }

@@ -26,7 +26,7 @@ export class AuthController {
   @ApiResponse({ status: 200, description: "OTP sent successfully" })
   async requestOtp(@Body() dto: RequestOtpDto) {
     const identifier = dto.email || dto.phoneNumber || dto.identifier;
-    return this.authService.requestLoginOtp(identifier || "");
+    return this.authService.requestLoginOtp(identifier || "", dto.portal);
   }
 
   @Post("otp/verify")
@@ -37,7 +37,7 @@ export class AuthController {
     const ip = (req.headers["x-forwarded-for"] as string) || req.socket.remoteAddress;
     const identifier = dto.email || dto.phoneNumber || dto.identifier;
     try {
-      return await this.authService.verifyLoginOtp(identifier || "", dto.otp, userAgent, ip);
+      return await this.authService.verifyLoginOtp(identifier || "", dto.otp, userAgent, ip, dto.portal);
     } catch (err) {
       if (err instanceof InvalidOtpError || err instanceof OtpExpiredError || err instanceof MaxOtpAttemptsError) {
         throw new BadRequestException(err.message);
