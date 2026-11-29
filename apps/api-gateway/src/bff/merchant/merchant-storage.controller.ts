@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Get, NotFoundException, Param, Res } from "@nestjs/common";
+import { BadRequestException, Controller, Get, NotFoundException, Param, Res, ServiceUnavailableException } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Response } from "express";
 
@@ -21,7 +21,13 @@ export class MerchantStorageProxyController {
     }
 
     const upstreamUrl = `${this.merchantServiceUrl}/api/v1/merchants/storage/docs/${encodeURIComponent(folder)}/${encodeURIComponent(fileName)}`;
-    const upstream = await fetch(upstreamUrl);
+    let upstream: globalThis.Response;
+    try {
+      upstream = await fetch(upstreamUrl);
+    } catch {
+      throw new ServiceUnavailableException("Document storage service is temporarily unavailable");
+    }
+
     if (upstream.status === 404) {
       throw new NotFoundException(`Document '${folder}/${fileName}' not found`);
     }
