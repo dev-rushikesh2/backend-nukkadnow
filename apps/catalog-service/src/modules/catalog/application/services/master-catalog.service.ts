@@ -1,9 +1,9 @@
-import { Injectable, ForbiddenException, UnprocessableEntityException, NotFoundException, BadRequestException } from "@nestjs/common";
+import { Injectable, OnModuleInit, ForbiddenException, UnprocessableEntityException, NotFoundException, BadRequestException } from "@nestjs/common";
 import { PrismaService } from "../../infrastructure/persistence/prisma/prisma.service";
 import { PriceCapRepositoryPort, StockRepositoryPort } from "../../domain/repositories/catalog.repository.port";
 import { PriceCapPolicy } from "../../domain/policies/price-cap.policy";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
-import { STORE_TYPE_PACKS, MASTER_CATALOG_SEED } from "../../infrastructure/seed/master-catalog.data";
+import { STORE_TYPE_PACKS, MASTER_CATALOG_SEED, resolveMasterProductImage } from "../../infrastructure/seed/master-catalog.data";
 import {
   AdoptMasterProductsDto,
   CreateMasterProductTemplateDto,
@@ -11,12 +11,43 @@ import {
 } from "../dto/catalog.dto";
 
 @Injectable()
-export class MasterCatalogService {
+export class MasterCatalogService implements OnModuleInit {
   constructor(
     private readonly prisma: PrismaService,
     private readonly priceCapRepo: PriceCapRepositoryPort,
     private readonly stockRepo: StockRepositoryPort
   ) {}
+
+  async onModuleInit() {
+    try {
+      await this.backfillMissingProductImages();
+    } catch {
+      // Non-blocking image backfill on startup
+    }
+  }
+
+  private async backfillMissingProductImages(): Promise<void> {
+    const missingTemplates = await this.prisma.masterProductTemplate.findMany({
+      where: { OR: [{ imageUrl: null }, { imageUrl: "" }] },
+    });
+    for (const tpl of missingTemplates) {
+      await this.prisma.masterProductTemplate.update({
+        where: { id: tpl.id },
+        data: { imageUrl: resolveMasterProductImage(tpl.code, tpl.name, tpl.category) },
+      });
+    }
+
+    const missingProducts = await this.prisma.product.findMany({
+      where: { OR: [{ imageUrl: null }, { imageUrl: "" }] },
+      select: { id: true, name: true, category: true },
+    });
+    for (const prod of missingProducts) {
+      await this.prisma.product.update({
+        where: { id: prod.id },
+        data: { imageUrl: resolveMasterProductImage(undefined, prod.name, prod.category) },
+      });
+    }
+  }
 
   /** List master product templates filterable by storeType, category, and Hindi/English search aliases. */
   async listMasterCatalog(params: {
@@ -83,6 +114,7 @@ export class MasterCatalogService {
 
     const items = filtered.map((tpl: any) => ({
       ...tpl,
+      imageUrl: tpl.imageUrl || resolveMasterProductImage(tpl.code, tpl.name, tpl.category),
       alreadyInOutlet: adoptedMap.has(tpl.id),
       outletProductId: adoptedMap.get(tpl.id) ?? null,
     }));
@@ -217,7 +249,9 @@ export class MasterCatalogService {
             description: entry.template.description ?? null,
             category: entry.template.category,
             subCategory: entry.template.subCategory ?? null,
-            imageUrl: entry.template.imageUrl ?? null,
+            imageUrl:
+              entry.template.imageUrl ||
+              resolveMasterProductImage(entry.template.code, entry.template.name, entry.template.category),
             isAvailable: entry.itemInput.isAvailable ?? true,
           },
         });
@@ -302,7 +336,7 @@ export class MasterCatalogService {
         searchAliases: dto.searchAliases ?? [],
         gstPercent: dto.gstPercent ?? 0,
         emoji: dto.emoji || "📦",
-        imageUrl: dto.imageUrl ?? null,
+        imageUrl: dto.imageUrl || resolveMasterProductImage(cleanCode, dto.name, dto.category),
         sortOrder: dto.sortOrder ?? 100,
         isActive: dto.isActive ?? true,
         variants: {
@@ -326,7 +360,7 @@ export class MasterCatalogService {
         searchAliases: dto.searchAliases ?? [],
         gstPercent: dto.gstPercent ?? 0,
         emoji: dto.emoji || "📦",
-        imageUrl: dto.imageUrl ?? null,
+        imageUrl: dto.imageUrl || resolveMasterProductImage(cleanCode, dto.name, dto.category),
         sortOrder: dto.sortOrder ?? 100,
         isActive: dto.isActive ?? true,
       },
@@ -389,8 +423,14 @@ export class MasterCatalogService {
           isActive: true,
         });
         seededCount++;
+      } else if (!exists.imageUrl && item.imageUrl) {
+        await this.prisma.masterProductTemplate.update({
+          where: { id: exists.id },
+          data: { imageUrl: item.imageUrl },
+        });
       }
     }
+    await this.backfillMissingProductImages();
     return { success: true, data: { seededCount, totalBuiltIn: MASTER_CATALOG_SEED.length } };
   }
 

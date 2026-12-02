@@ -3,6 +3,8 @@ import { MerchantController } from "./presentation/http/controllers/merchant.con
 import { PartnerRegistrationController } from "./presentation/http/controllers/partner-registration.controller";
 import { AdminMerchantController } from "./presentation/http/controllers/admin-merchant.controller";
 import { MarketingBannerController } from "./presentation/http/controllers/marketing-banner.controller";
+import { HomeSectionsController } from "./presentation/http/controllers/home-sections.controller";
+import { MarketplaceCategoriesController } from "./presentation/http/controllers/marketplace-categories.controller";
 import { MerchantStorageController } from "./presentation/http/controllers/merchant-storage.controller";
 import { MerchantService } from "./application/services/merchant.service";
 import { PartnerRegistrationService } from "./application/services/partner-registration.service";
@@ -19,6 +21,8 @@ import { MerchantDocumentStorageService } from "./infrastructure/storage/merchan
   controllers: [
     AdminMerchantController,
     MarketingBannerController,
+    HomeSectionsController,
+    MarketplaceCategoriesController,
     MerchantStorageController,
     PartnerRegistrationController,
     MerchantController,

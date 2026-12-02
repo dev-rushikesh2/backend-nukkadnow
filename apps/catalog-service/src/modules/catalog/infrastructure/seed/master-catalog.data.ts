@@ -50,7 +50,121 @@ export const STORE_TYPE_PACKS = [
   },
 ] as const;
 
-export const MASTER_CATALOG_SEED: MasterProductSeed[] = [
+export const MASTER_PRODUCT_IMAGES: Record<string, string> = {
+  'MC-SABJI-TOMATO': 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-ONION': 'https://images.unsplash.com/photo-1615486171815-2611a6e3cd02?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-POTATO': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-PALAK': 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CORIANDER': 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CHILLI': 'https://images.unsplash.com/photo-1597115580039-b849ed2d6398?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-GINGER': 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-GARLIC': 'https://images.unsplash.com/photo-1625229466998-42ee9c597290?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-LEMON': 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-BHINDI': 'https://images.unsplash.com/photo-1523349462262-054f5b3aa500?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CAULIFLOWER': 'https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CABBAGE': 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CARROT': 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-CUCUMBER': 'https://images.unsplash.com/photo-1523349462262-054f5b3aa500?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-BRINJAL': 'https://images.unsplash.com/photo-1528826007177-f38517ce9a8a?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-METHI': 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=500&q=80',
+  'MC-SABJI-PEAS': 'https://images.unsplash.com/photo-1587334207407-deb137a955ba?auto=format&fit=crop&w=500&q=80',
+  'MC-FRUIT-BANANA': 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80',
+  'MC-FRUIT-APPLE': 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80',
+  'MC-FRUIT-ORANGE': 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-ATTA-AASHIRVAAD': 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-RICE-BASMATI': 'https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-RICE-KOLAM': 'https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-POHA': 'https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-TOOR-DAL': 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-MOONG-DAL': 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-CHANA-DAL': 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-OIL-SUNFLOWER': 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-GHEE-AMUL': 'https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-SALT-TATA': 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-SUGAR': 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-BESAN': 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-TEA-TATA': 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-MAGGI': 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-PARLEG': 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-PEANUTS': 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-HALDI': 'https://images.unsplash.com/photo-1666818398897-381dd5eb9139?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-MIRCHI-PWD': 'https://images.unsplash.com/photo-1597115580039-b849ed2d6398?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-JEERA': 'https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-SURF': 'https://images.unsplash.com/photo-1642429970888-b8bf4bd24462?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-DETTOL-SOAP': 'https://images.unsplash.com/photo-1739984730991-3a592bc6f12d?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-COLGATE': 'https://images.unsplash.com/photo-1759910548177-638d4e6ee0d5?auto=format&fit=crop&w=500&q=80',
+  'MC-KIRANA-VIM': 'https://images.unsplash.com/photo-1740325952758-eff797651e2d?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-MILK-TAAZA': 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-MILK-GOLD': 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-PANEER': 'https://images.unsplash.com/photo-1563300806-fe496a006daa?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-CURD': 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-BUTTER': 'https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-BREAD': 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-PAV': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-EGGS': 'https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=500&q=80',
+  'MC-DAIRY-CHEESE': 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=500&q=80',
+  'MC-SNACK-CHIVDA': 'https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=500&q=80',
+  'MC-SNACK-BHUJIA': 'https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=500&q=80',
+  'MC-BEV-WATER': 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80',
+  'MC-BEV-COLD-DRINK': 'https://images.unsplash.com/photo-1627362243539-d75798dff766?auto=format&fit=crop&w=500&q=80',
+  'MC-HOME-PICKLE': 'https://images.unsplash.com/photo-1519147683487-66e0c2d0b5a0?auto=format&fit=crop&w=500&q=80',
+  'MC-HOME-LADDOO': 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=500&q=80',
+};
+
+export function resolveMasterProductImage(code?: string, name?: string, category?: string): string {
+  const cleanCode = (code || '').trim().toUpperCase();
+  if (cleanCode && MASTER_PRODUCT_IMAGES[cleanCode]) {
+    return MASTER_PRODUCT_IMAGES[cleanCode];
+  }
+  const text = `${name || ''} ${category || ''}`.toLowerCase();
+  if (/tomato|tamatar/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-TOMATO'];
+  if (/onion|kanda|pyaaz|pyaz/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-ONION'];
+  if (/potato|aloo|batata/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-POTATO'];
+  if (/spinach|palak|cabbage|gobhi/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-PALAK'];
+  if (/coriander|kothimbir|dhaniya|methi/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-CORIANDER'];
+  if (/chilli|mirch|mirchi|tikhat/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-CHILLI'];
+  if (/ginger|adrak/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-GINGER'];
+  if (/garlic|lehsun|lasun/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-GARLIC'];
+  if (/lemon|nimbu|limbu/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-LEMON'];
+  if (/carrot|gajar/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-CARROT'];
+  if (/brinjal|baingan|eggplant/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-BRINJAL'];
+  if (/peas|matar/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-PEAS'];
+  if (/bhindi|okra|cucumber|kheera/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-BHINDI'];
+  if (/banana|kela/.test(text)) return MASTER_PRODUCT_IMAGES['MC-FRUIT-BANANA'];
+  if (/apple|seb/.test(text)) return MASTER_PRODUCT_IMAGES['MC-FRUIT-APPLE'];
+  if (/orange|santra/.test(text)) return MASTER_PRODUCT_IMAGES['MC-FRUIT-ORANGE'];
+  if (/pickle|achar|lonche/.test(text)) return MASTER_PRODUCT_IMAGES['MC-HOME-PICKLE'];
+  if (/laddoo|laddu|sweet|mithai|gulab/.test(text)) return MASTER_PRODUCT_IMAGES['MC-HOME-LADDOO'];
+  if (/milk|taaza|gold|doodh/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-MILK-TAAZA'];
+  if (/paneer|cottage/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-PANEER'];
+  if (/curd|dahi|yogurt/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-CURD'];
+  if (/cheese/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-CHEESE'];
+  if (/butter|ghee/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-GHEE-AMUL'];
+  if (/bread/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-BREAD'];
+  if (/pav|bakery/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-PAV'];
+  if (/egg|ande|anda/.test(text)) return MASTER_PRODUCT_IMAGES['MC-DAIRY-EGGS'];
+  if (/tea|chai|coffee/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-TEA-TATA'];
+  if (/maggi|noodle/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-MAGGI'];
+  if (/biscuit|parle|cookie/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-PARLEG'];
+  if (/peanut|shengdana/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-PEANUTS'];
+  if (/turmeric|haldi/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-HALDI'];
+  if (/cumin|jeera|jira/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-JEERA'];
+  if (/water|bisleri|mineral/.test(text)) return MASTER_PRODUCT_IMAGES['MC-BEV-WATER'];
+  if (/cola|thums|coke|drink|soda|juice/.test(text)) return MASTER_PRODUCT_IMAGES['MC-BEV-COLD-DRINK'];
+  if (/bhujia|chivda|namkeen|sev|chips|snack/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SNACK-BHUJIA'];
+  if (/surf|detergent|wash/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-SURF'];
+  if (/soap|dettol|sabun/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-DETTOL-SOAP'];
+  if (/colgate|toothpaste/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-COLGATE'];
+  if (/vim|dishwash|clean/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-VIM'];
+  if (/oil|sunflower/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-OIL-SUNFLOWER'];
+  if (/dal|toor|moong|chana/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-TOOR-DAL'];
+  if (/rice|basmati|kolam|poha|chawal/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-RICE-BASMATI'];
+  if (/atta|flour|besan|salt|sugar/.test(text)) return MASTER_PRODUCT_IMAGES['MC-KIRANA-ATTA-AASHIRVAAD'];
+  if (/veg|fruit/.test(text)) return MASTER_PRODUCT_IMAGES['MC-SABJI-TOMATO'];
+  return 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80';
+}
+
+const RAW_MASTER_CATALOG_SEED: MasterProductSeed[] = [
   // =========================================================================
   // 1. SABJI MANDI & FRUITS (20 everyday essentials)
   // =========================================================================
@@ -983,3 +1097,8 @@ export const MASTER_CATALOG_SEED: MasterProductSeed[] = [
     ],
   },
 ];
+
+export const MASTER_CATALOG_SEED: MasterProductSeed[] = RAW_MASTER_CATALOG_SEED.map((item) => ({
+  ...item,
+  imageUrl: item.imageUrl || resolveMasterProductImage(item.code, item.name, item.category),
+}));

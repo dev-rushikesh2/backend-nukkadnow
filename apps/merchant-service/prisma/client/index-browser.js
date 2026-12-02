@@ -346,6 +346,56 @@ exports.Prisma.MarketingBannerScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.HomeSectionScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  layoutType: 'layoutType',
+  title: 'title',
+  subtitle: 'subtitle',
+  viewAllLabel: 'viewAllLabel',
+  viewAllRoute: 'viewAllRoute',
+  viewAllQuery: 'viewAllQuery',
+  ctaQuery: 'ctaQuery',
+  accentColor: 'accentColor',
+  badgeIcon: 'badgeIcon',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.HomeSectionItemScalarFieldEnum = {
+  id: 'id',
+  sectionId: 'sectionId',
+  label: 'label',
+  query: 'query',
+  bgColor: 'bgColor',
+  visualType: 'visualType',
+  visualKey: 'visualKey',
+  imageUrl: 'imageUrl',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MarketplaceCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  emoji: 'emoji',
+  imageUrl: 'imageUrl',
+  bgColor: 'bgColor',
+  description: 'description',
+  commissionPct: 'commissionPct',
+  gstSlabPct: 'gstSlabPct',
+  showOnHome: 'showOnHome',
+  displayOrder: 'displayOrder',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -389,7 +439,10 @@ exports.Prisma.ModelName = {
   PlatformCity: 'PlatformCity',
   ServiceableLocality: 'ServiceableLocality',
   ShopAuditLog: 'ShopAuditLog',
-  MarketingBanner: 'MarketingBanner'
+  MarketingBanner: 'MarketingBanner',
+  HomeSection: 'HomeSection',
+  HomeSectionItem: 'HomeSectionItem',
+  MarketplaceCategory: 'MarketplaceCategory'
 };
 
 /**

@@ -1508,6 +1508,200 @@ export class AdminController {
   }
 
   // =========================================================================
+  // HOME SECTIONS & DISCOVERY TILES (ADMIN-MANAGED CUSTOMER HOME)
+  // =========================================================================
+
+  @Get("home-sections")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List all Customer Home sections and tiles for Admin management" })
+  async listHomeSections(@Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, "/api/v1/home-sections", {
+      method: "GET",
+      headers: { authorization: headers.authorization },
+    });
+  }
+
+  @Post("home-sections/seed-defaults")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Restore missing default Customer Home sections and tiles" })
+  async seedHomeSectionDefaults(@Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, "/api/v1/home-sections/seed-defaults", {
+      method: "POST",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify({}),
+    });
+  }
+
+  @Post("home-sections")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Create a Customer Home section" })
+  async createHomeSection(@Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, "/api/v1/home-sections", {
+      method: "POST",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Put("home-sections/items/:itemId")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update a tile inside a Customer Home section" })
+  async updateHomeSectionItem(@Param("itemId") itemId: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/home-sections/items/${encodeURIComponent(itemId)}`, {
+      method: "PUT",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Delete("home-sections/items/:itemId")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Delete a tile from a Customer Home section" })
+  async deleteHomeSectionItem(@Param("itemId") itemId: string, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/home-sections/items/${encodeURIComponent(itemId)}`, {
+      method: "DELETE",
+      headers: { authorization: headers.authorization },
+    });
+  }
+
+  @Put("home-sections/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update a Customer Home section" })
+  async updateHomeSection(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/home-sections/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Delete("home-sections/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Delete a Customer Home section" })
+  async deleteHomeSection(@Param("id") id: string, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/home-sections/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { authorization: headers.authorization },
+    });
+  }
+
+  @Post("home-sections/:sectionId/items")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Add a tile to a Customer Home section" })
+  async createHomeSectionItem(@Param("sectionId") sectionId: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/home-sections/${encodeURIComponent(sectionId)}/items`, {
+      method: "POST",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  // =========================================================================
+  // MARKETPLACE CATEGORIES (ADMIN-MANAGED TAXONOMY & HOME QUICK FILTERS)
+  // =========================================================================
+
+  @Get("categories")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List marketplace categories with search and status filters" })
+  async listMarketplaceCategories(
+    @Query("search") search?: string,
+    @Query("status") status?: string,
+    @Query("page") page?: string,
+    @Query("limit") limit?: string,
+    @Headers() headers?: any
+  ) {
+    requireAdmin(headers!);
+    const params = new URLSearchParams();
+    if (search) params.set("search", search);
+    if (status) params.set("status", status);
+    if (page) params.set("page", page);
+    if (limit) params.set("limit", limit);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories${qs}`, {
+      method: "GET",
+      headers: { authorization: headers!.authorization },
+    });
+  }
+
+  @Get("categories/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Get marketplace category details" })
+  async getMarketplaceCategory(@Param("id") id: string, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories/${encodeURIComponent(id)}`, {
+      method: "GET",
+      headers: { authorization: headers.authorization },
+    });
+  }
+
+  @Post("categories")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Create a new marketplace category" })
+  async createMarketplaceCategory(@Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, "/api/v1/categories", {
+      method: "POST",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Put("categories/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update a marketplace category" })
+  async updateMarketplaceCategory(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Patch("categories/:id/commission")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update category commission and GST slab" })
+  async updateMarketplaceCategoryCommission(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories/${encodeURIComponent(id)}/commission`, {
+      method: "PATCH",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Patch("categories/:id/status")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update marketplace category status" })
+  async updateMarketplaceCategoryStatus(@Param("id") id: string, @Body() body: any, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories/${encodeURIComponent(id)}/status`, {
+      method: "PATCH",
+      headers: { authorization: headers.authorization },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Delete("categories/:id")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Delete a marketplace category" })
+  async deleteMarketplaceCategory(@Param("id") id: string, @Headers() headers: any) {
+    requireAdmin(headers);
+    return this.proxy.dispatch(this.merchantServiceUrl, `/api/v1/categories/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: { authorization: headers.authorization },
+    });
+  }
+
+  // =========================================================================
   // SYSTEM HEALTH
   // =========================================================================
 

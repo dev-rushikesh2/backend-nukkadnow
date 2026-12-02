@@ -40,6 +40,62 @@ function requireCustomer(headers: Record<string, any>, req: any): { sub: string 
   return ctx;
 }
 
+function resolveProductImage(rawUrl?: string | null, name?: string, category?: string, subCategory?: string): string {
+  const cleaned = String(rawUrl || "").trim();
+  const staleRiceId = "photo-1586201375761-83865001e31c";
+  const text = `${name || ""} ${subCategory || ""} ${category || ""}`.toLowerCase();
+  const isActuallyRice = /\b(rice|chawal|basmati|kolam|poha|tandul)\b/.test(text);
+
+  if (cleaned && cleaned.startsWith("http") && (!cleaned.includes(staleRiceId) || isActuallyRice)) {
+    return cleaned;
+  }
+
+  if (/pickle|achar|lonche/.test(text)) return "https://images.unsplash.com/photo-1519147683487-66e0c2d0b5a0?auto=format&fit=crop&w=500&q=80";
+  if (/laddoo|laddu|sweet|mithai|gulab/.test(text)) return "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=500&q=80";
+  if (/tomato|tamatar/.test(text)) return "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80";
+  if (/onion|kanda|pyaaz|pyaz/.test(text)) return "https://images.unsplash.com/photo-1615486171815-2611a6e3cd02?auto=format&fit=crop&w=500&q=80";
+  if (/potato|aloo|batata/.test(text)) return "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80";
+  if (/cauliflower|gobhi/.test(text)) return "https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&w=500&q=80";
+  if (/spinach|palak|cabbage/.test(text)) return "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=500&q=80";
+  if (/coriander|kothimbir|dhaniya|methi/.test(text)) return "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=500&q=80";
+  if (/chilli|mirch|mirchi|tikhat/.test(text)) return "https://images.unsplash.com/photo-1597115580039-b849ed2d6398?auto=format&fit=crop&w=500&q=80";
+  if (/ginger|adrak/.test(text)) return "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=80";
+  if (/garlic|lehsun|lasun/.test(text)) return "https://images.unsplash.com/photo-1625229466998-42ee9c597290?auto=format&fit=crop&w=500&q=80";
+  if (/lemon|nimbu|limbu/.test(text)) return "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=80";
+  if (/carrot|gajar/.test(text)) return "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=80";
+  if (/brinjal|baingan|eggplant/.test(text)) return "https://images.unsplash.com/photo-1528826007177-f38517ce9a8a?auto=format&fit=crop&w=500&q=80";
+  if (/peas|matar/.test(text)) return "https://images.unsplash.com/photo-1587334207407-deb137a955ba?auto=format&fit=crop&w=500&q=80";
+  if (/bhindi|okra|cucumber|kheera/.test(text)) return "https://images.unsplash.com/photo-1523349462262-054f5b3aa500?auto=format&fit=crop&w=500&q=80";
+  if (/banana|kela/.test(text)) return "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80";
+  if (/apple|seb/.test(text)) return "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80";
+  if (/orange|santra/.test(text)) return "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=80";
+  if (/milk|taaza|gold|doodh/.test(text)) return "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=500&q=80";
+  if (/paneer|cottage/.test(text)) return "https://images.unsplash.com/photo-1563300806-fe496a006daa?auto=format&fit=crop&w=500&q=80";
+  if (/curd|dahi|yogurt/.test(text)) return "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80";
+  if (/cheese/.test(text)) return "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=500&q=80";
+  if (/butter|ghee/.test(text)) return "https://images.unsplash.com/photo-1708793873401-e8c6c153b76a?auto=format&fit=crop&w=500&q=80";
+  if (/bread/.test(text)) return "https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=500&q=80";
+  if (/pav|bun|bakery/.test(text)) return "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80";
+  if (/egg|ande|anda/.test(text)) return "https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=500&q=80";
+  if (/tea|chai|coffee/.test(text)) return "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=500&q=80";
+  if (/maggi|noodle/.test(text)) return "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80";
+  if (/biscuit|parle|cookie/.test(text)) return "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80";
+  if (/peanut|shengdana/.test(text)) return "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=500&q=80";
+  if (/turmeric|haldi/.test(text)) return "https://images.unsplash.com/photo-1666818398897-381dd5eb9139?auto=format&fit=crop&w=500&q=80";
+  if (/cumin|jeera|jira/.test(text)) return "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=500&q=80";
+  if (/water|bisleri|mineral/.test(text)) return "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80";
+  if (/cola|thums|coke|drink|soda|juice/.test(text)) return "https://images.unsplash.com/photo-1627362243539-d75798dff766?auto=format&fit=crop&w=500&q=80";
+  if (/bhujia|chivda|namkeen|sev|chips|snack/.test(text)) return "https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=500&q=80";
+  if (/surf|detergent|wash/.test(text)) return "https://images.unsplash.com/photo-1642429970888-b8bf4bd24462?auto=format&fit=crop&w=500&q=80";
+  if (/soap|dettol|sabun/.test(text)) return "https://images.unsplash.com/photo-1739984730991-3a592bc6f12d?auto=format&fit=crop&w=500&q=80";
+  if (/colgate|toothpaste/.test(text)) return "https://images.unsplash.com/photo-1759910548177-638d4e6ee0d5?auto=format&fit=crop&w=500&q=80";
+  if (/vim|dishwash|clean/.test(text)) return "https://images.unsplash.com/photo-1740325952758-eff797651e2d?auto=format&fit=crop&w=500&q=80";
+  if (/oil|sunflower/.test(text)) return "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=80";
+  if (/dal|toor|moong|chana/.test(text)) return "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=500&q=80";
+  if (/rice|basmati|kolam|poha|chawal/.test(text)) return "https://images.unsplash.com/photo-1630409346824-4f0e7b080087?auto=format&fit=crop&w=500&q=80";
+  return "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=500&q=80";
+}
+
 function formatCatalogProduct(
   p: any,
   outlet?: any,
@@ -77,12 +133,8 @@ function formatCatalogProduct(
       Math.max(0, Number(firstVar?.stockBalance?.onHandQuantity ?? 0) - Number(firstVar?.stockBalance?.reservedQuantity ?? 0)),
     rating: ratingSummary?.averageRating ?? 0,
     reviewsCount: ratingSummary?.totalReviews ?? 0,
-    image:
-      p.imageUrl ||
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80",
-    imageUrl:
-      p.imageUrl ||
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80",
+    image: resolveProductImage(p.imageUrl, p.name, p.category, p.subCategory),
+    imageUrl: resolveProductImage(p.imageUrl, p.name, p.category, p.subCategory),
     variants: p.variants || [],
   };
 }
@@ -238,9 +290,47 @@ export class CustomerController {
   // -------------------------------------------------------------------------
 
   @Get("categories")
-  @ApiOperation({ summary: "List product categories available on the platform" })
-  async getCategories() {
-    return this.proxy.dispatch(this.catalogServiceUrl, "/api/v1/catalog/categories");
+  @ApiOperation({ summary: "List product categories available on the platform (Admin-managed first)" })
+  async getCategories(@Query("homeOnly") homeOnly?: string) {
+    const qs = homeOnly === "true" ? "?homeOnly=true" : "";
+    const [adminRes, catalogRes] = await Promise.all([
+      this.proxy
+        .dispatch<any>(this.merchantServiceUrl, `/api/v1/categories/public${qs}`)
+        .catch(() => null),
+      this.proxy
+        .dispatch<any>(this.catalogServiceUrl, "/api/v1/catalog/categories")
+        .catch(() => null),
+    ]);
+
+    const adminItems = Array.isArray(adminRes?.data) ? adminRes.data : [];
+    const catalogItems = Array.isArray(catalogRes?.data) ? catalogRes.data : [];
+
+    if (adminItems.length > 0) {
+      const countMap = new Map<string, number>();
+      for (const c of catalogItems) {
+        if (c?.name) {
+          countMap.set(String(c.name).toLowerCase(), Number(c.count ?? 0));
+        }
+      }
+
+      return {
+        success: true,
+        data: adminItems.map((c: any) => ({
+          ...c,
+          count: countMap.get(String(c.name || "").toLowerCase()) ?? 0,
+        })),
+      };
+    }
+
+    return catalogRes || { success: true, data: [] };
+  }
+
+  @Get("home-sections")
+  @ApiOperation({ summary: "Get active admin-managed Customer Home sections and tiles" })
+  async getHomeSections() {
+    return this.proxy
+      .dispatch(this.merchantServiceUrl, "/api/v1/home-sections/public")
+      .catch(() => ({ success: true, data: [] }));
   }
 
   @Get("banners")
@@ -598,7 +688,7 @@ export class CustomerController {
         ? order.items.map((it: any) => ({
             name: it.name || it.title || "Item",
             qty: `${it.quantity || 1} unit`,
-            image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=150&q=80",
+            image: resolveProductImage(it.imageUrl || it.image, it.name || it.title),
           }))
         : [],
       storeCoords: [storeLat, storeLng],

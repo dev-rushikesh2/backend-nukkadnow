@@ -73,6 +73,21 @@ export type ShopAuditLog = $Result.DefaultSelection<Prisma.$ShopAuditLogPayload>
  * 
  */
 export type MarketingBanner = $Result.DefaultSelection<Prisma.$MarketingBannerPayload>
+/**
+ * Model HomeSection
+ * 
+ */
+export type HomeSection = $Result.DefaultSelection<Prisma.$HomeSectionPayload>
+/**
+ * Model HomeSectionItem
+ * 
+ */
+export type HomeSectionItem = $Result.DefaultSelection<Prisma.$HomeSectionItemPayload>
+/**
+ * Model MarketplaceCategory
+ * 
+ */
+export type MarketplaceCategory = $Result.DefaultSelection<Prisma.$MarketplaceCategoryPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -316,6 +331,36 @@ export class PrismaClient<
     * ```
     */
   get marketingBanner(): Prisma.MarketingBannerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.homeSection`: Exposes CRUD operations for the **HomeSection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HomeSections
+    * const homeSections = await prisma.homeSection.findMany()
+    * ```
+    */
+  get homeSection(): Prisma.HomeSectionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.homeSectionItem`: Exposes CRUD operations for the **HomeSectionItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more HomeSectionItems
+    * const homeSectionItems = await prisma.homeSectionItem.findMany()
+    * ```
+    */
+  get homeSectionItem(): Prisma.HomeSectionItemDelegate<ExtArgs>;
+
+  /**
+   * `prisma.marketplaceCategory`: Exposes CRUD operations for the **MarketplaceCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MarketplaceCategories
+    * const marketplaceCategories = await prisma.marketplaceCategory.findMany()
+    * ```
+    */
+  get marketplaceCategory(): Prisma.MarketplaceCategoryDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -768,7 +813,10 @@ export namespace Prisma {
     PlatformCity: 'PlatformCity',
     ServiceableLocality: 'ServiceableLocality',
     ShopAuditLog: 'ShopAuditLog',
-    MarketingBanner: 'MarketingBanner'
+    MarketingBanner: 'MarketingBanner',
+    HomeSection: 'HomeSection',
+    HomeSectionItem: 'HomeSectionItem',
+    MarketplaceCategory: 'MarketplaceCategory'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -784,7 +832,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "merchant" | "outlet" | "outletHours" | "serviceArea" | "verificationRecord" | "partnerRegistration" | "registrationDocument" | "registrationStatusHistory" | "platformCity" | "serviceableLocality" | "shopAuditLog" | "marketingBanner"
+      modelProps: "merchant" | "outlet" | "outletHours" | "serviceArea" | "verificationRecord" | "partnerRegistration" | "registrationDocument" | "registrationStatusHistory" | "platformCity" | "serviceableLocality" | "shopAuditLog" | "marketingBanner" | "homeSection" | "homeSectionItem" | "marketplaceCategory"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1628,6 +1676,216 @@ export namespace Prisma {
           }
         }
       }
+      HomeSection: {
+        payload: Prisma.$HomeSectionPayload<ExtArgs>
+        fields: Prisma.HomeSectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HomeSectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HomeSectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          findFirst: {
+            args: Prisma.HomeSectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HomeSectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          findMany: {
+            args: Prisma.HomeSectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>[]
+          }
+          create: {
+            args: Prisma.HomeSectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          createMany: {
+            args: Prisma.HomeSectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HomeSectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>[]
+          }
+          delete: {
+            args: Prisma.HomeSectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          update: {
+            args: Prisma.HomeSectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.HomeSectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HomeSectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.HomeSectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionPayload>
+          }
+          aggregate: {
+            args: Prisma.HomeSectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHomeSection>
+          }
+          groupBy: {
+            args: Prisma.HomeSectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HomeSectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HomeSectionCountArgs<ExtArgs>
+            result: $Utils.Optional<HomeSectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      HomeSectionItem: {
+        payload: Prisma.$HomeSectionItemPayload<ExtArgs>
+        fields: Prisma.HomeSectionItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.HomeSectionItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.HomeSectionItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          findFirst: {
+            args: Prisma.HomeSectionItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.HomeSectionItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          findMany: {
+            args: Prisma.HomeSectionItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>[]
+          }
+          create: {
+            args: Prisma.HomeSectionItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          createMany: {
+            args: Prisma.HomeSectionItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.HomeSectionItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>[]
+          }
+          delete: {
+            args: Prisma.HomeSectionItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          update: {
+            args: Prisma.HomeSectionItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.HomeSectionItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.HomeSectionItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.HomeSectionItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$HomeSectionItemPayload>
+          }
+          aggregate: {
+            args: Prisma.HomeSectionItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateHomeSectionItem>
+          }
+          groupBy: {
+            args: Prisma.HomeSectionItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<HomeSectionItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.HomeSectionItemCountArgs<ExtArgs>
+            result: $Utils.Optional<HomeSectionItemCountAggregateOutputType> | number
+          }
+        }
+      }
+      MarketplaceCategory: {
+        payload: Prisma.$MarketplaceCategoryPayload<ExtArgs>
+        fields: Prisma.MarketplaceCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MarketplaceCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MarketplaceCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.MarketplaceCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MarketplaceCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.MarketplaceCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.MarketplaceCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.MarketplaceCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MarketplaceCategoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>[]
+          }
+          delete: {
+            args: Prisma.MarketplaceCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          update: {
+            args: Prisma.MarketplaceCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.MarketplaceCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MarketplaceCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MarketplaceCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MarketplaceCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.MarketplaceCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMarketplaceCategory>
+          }
+          groupBy: {
+            args: Prisma.MarketplaceCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MarketplaceCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MarketplaceCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<MarketplaceCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1932,6 +2190,37 @@ export namespace Prisma {
    */
   export type PlatformCityCountOutputTypeCountLocalitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ServiceableLocalityWhereInput
+  }
+
+
+  /**
+   * Count Type HomeSectionCountOutputType
+   */
+
+  export type HomeSectionCountOutputType = {
+    items: number
+  }
+
+  export type HomeSectionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | HomeSectionCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * HomeSectionCountOutputType without action
+   */
+  export type HomeSectionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionCountOutputType
+     */
+    select?: HomeSectionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * HomeSectionCountOutputType without action
+   */
+  export type HomeSectionCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HomeSectionItemWhereInput
   }
 
 
@@ -14989,6 +15278,3187 @@ export namespace Prisma {
 
 
   /**
+   * Model HomeSection
+   */
+
+  export type AggregateHomeSection = {
+    _count: HomeSectionCountAggregateOutputType | null
+    _avg: HomeSectionAvgAggregateOutputType | null
+    _sum: HomeSectionSumAggregateOutputType | null
+    _min: HomeSectionMinAggregateOutputType | null
+    _max: HomeSectionMaxAggregateOutputType | null
+  }
+
+  export type HomeSectionAvgAggregateOutputType = {
+    displayOrder: number | null
+  }
+
+  export type HomeSectionSumAggregateOutputType = {
+    displayOrder: number | null
+  }
+
+  export type HomeSectionMinAggregateOutputType = {
+    id: string | null
+    key: string | null
+    layoutType: string | null
+    title: string | null
+    subtitle: string | null
+    viewAllLabel: string | null
+    viewAllRoute: string | null
+    viewAllQuery: string | null
+    ctaQuery: string | null
+    accentColor: string | null
+    badgeIcon: string | null
+    displayOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HomeSectionMaxAggregateOutputType = {
+    id: string | null
+    key: string | null
+    layoutType: string | null
+    title: string | null
+    subtitle: string | null
+    viewAllLabel: string | null
+    viewAllRoute: string | null
+    viewAllQuery: string | null
+    ctaQuery: string | null
+    accentColor: string | null
+    badgeIcon: string | null
+    displayOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HomeSectionCountAggregateOutputType = {
+    id: number
+    key: number
+    layoutType: number
+    title: number
+    subtitle: number
+    viewAllLabel: number
+    viewAllRoute: number
+    viewAllQuery: number
+    ctaQuery: number
+    accentColor: number
+    badgeIcon: number
+    displayOrder: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HomeSectionAvgAggregateInputType = {
+    displayOrder?: true
+  }
+
+  export type HomeSectionSumAggregateInputType = {
+    displayOrder?: true
+  }
+
+  export type HomeSectionMinAggregateInputType = {
+    id?: true
+    key?: true
+    layoutType?: true
+    title?: true
+    subtitle?: true
+    viewAllLabel?: true
+    viewAllRoute?: true
+    viewAllQuery?: true
+    ctaQuery?: true
+    accentColor?: true
+    badgeIcon?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HomeSectionMaxAggregateInputType = {
+    id?: true
+    key?: true
+    layoutType?: true
+    title?: true
+    subtitle?: true
+    viewAllLabel?: true
+    viewAllRoute?: true
+    viewAllQuery?: true
+    ctaQuery?: true
+    accentColor?: true
+    badgeIcon?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HomeSectionCountAggregateInputType = {
+    id?: true
+    key?: true
+    layoutType?: true
+    title?: true
+    subtitle?: true
+    viewAllLabel?: true
+    viewAllRoute?: true
+    viewAllQuery?: true
+    ctaQuery?: true
+    accentColor?: true
+    badgeIcon?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HomeSectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HomeSection to aggregate.
+     */
+    where?: HomeSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSections to fetch.
+     */
+    orderBy?: HomeSectionOrderByWithRelationInput | HomeSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HomeSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HomeSections
+    **/
+    _count?: true | HomeSectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HomeSectionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HomeSectionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HomeSectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HomeSectionMaxAggregateInputType
+  }
+
+  export type GetHomeSectionAggregateType<T extends HomeSectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateHomeSection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHomeSection[P]>
+      : GetScalarType<T[P], AggregateHomeSection[P]>
+  }
+
+
+
+
+  export type HomeSectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HomeSectionWhereInput
+    orderBy?: HomeSectionOrderByWithAggregationInput | HomeSectionOrderByWithAggregationInput[]
+    by: HomeSectionScalarFieldEnum[] | HomeSectionScalarFieldEnum
+    having?: HomeSectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HomeSectionCountAggregateInputType | true
+    _avg?: HomeSectionAvgAggregateInputType
+    _sum?: HomeSectionSumAggregateInputType
+    _min?: HomeSectionMinAggregateInputType
+    _max?: HomeSectionMaxAggregateInputType
+  }
+
+  export type HomeSectionGroupByOutputType = {
+    id: string
+    key: string
+    layoutType: string
+    title: string
+    subtitle: string | null
+    viewAllLabel: string | null
+    viewAllRoute: string | null
+    viewAllQuery: string | null
+    ctaQuery: string | null
+    accentColor: string
+    badgeIcon: string | null
+    displayOrder: number
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: HomeSectionCountAggregateOutputType | null
+    _avg: HomeSectionAvgAggregateOutputType | null
+    _sum: HomeSectionSumAggregateOutputType | null
+    _min: HomeSectionMinAggregateOutputType | null
+    _max: HomeSectionMaxAggregateOutputType | null
+  }
+
+  type GetHomeSectionGroupByPayload<T extends HomeSectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HomeSectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HomeSectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HomeSectionGroupByOutputType[P]>
+            : GetScalarType<T[P], HomeSectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HomeSectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    layoutType?: boolean
+    title?: boolean
+    subtitle?: boolean
+    viewAllLabel?: boolean
+    viewAllRoute?: boolean
+    viewAllQuery?: boolean
+    ctaQuery?: boolean
+    accentColor?: boolean
+    badgeIcon?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    items?: boolean | HomeSection$itemsArgs<ExtArgs>
+    _count?: boolean | HomeSectionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["homeSection"]>
+
+  export type HomeSectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    layoutType?: boolean
+    title?: boolean
+    subtitle?: boolean
+    viewAllLabel?: boolean
+    viewAllRoute?: boolean
+    viewAllQuery?: boolean
+    ctaQuery?: boolean
+    accentColor?: boolean
+    badgeIcon?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["homeSection"]>
+
+  export type HomeSectionSelectScalar = {
+    id?: boolean
+    key?: boolean
+    layoutType?: boolean
+    title?: boolean
+    subtitle?: boolean
+    viewAllLabel?: boolean
+    viewAllRoute?: boolean
+    viewAllQuery?: boolean
+    ctaQuery?: boolean
+    accentColor?: boolean
+    badgeIcon?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HomeSectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | HomeSection$itemsArgs<ExtArgs>
+    _count?: boolean | HomeSectionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type HomeSectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $HomeSectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HomeSection"
+    objects: {
+      items: Prisma.$HomeSectionItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      key: string
+      layoutType: string
+      title: string
+      subtitle: string | null
+      viewAllLabel: string | null
+      viewAllRoute: string | null
+      viewAllQuery: string | null
+      ctaQuery: string | null
+      accentColor: string
+      badgeIcon: string | null
+      displayOrder: number
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["homeSection"]>
+    composites: {}
+  }
+
+  type HomeSectionGetPayload<S extends boolean | null | undefined | HomeSectionDefaultArgs> = $Result.GetResult<Prisma.$HomeSectionPayload, S>
+
+  type HomeSectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<HomeSectionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: HomeSectionCountAggregateInputType | true
+    }
+
+  export interface HomeSectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HomeSection'], meta: { name: 'HomeSection' } }
+    /**
+     * Find zero or one HomeSection that matches the filter.
+     * @param {HomeSectionFindUniqueArgs} args - Arguments to find a HomeSection
+     * @example
+     * // Get one HomeSection
+     * const homeSection = await prisma.homeSection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HomeSectionFindUniqueArgs>(args: SelectSubset<T, HomeSectionFindUniqueArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one HomeSection that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {HomeSectionFindUniqueOrThrowArgs} args - Arguments to find a HomeSection
+     * @example
+     * // Get one HomeSection
+     * const homeSection = await prisma.homeSection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HomeSectionFindUniqueOrThrowArgs>(args: SelectSubset<T, HomeSectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first HomeSection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionFindFirstArgs} args - Arguments to find a HomeSection
+     * @example
+     * // Get one HomeSection
+     * const homeSection = await prisma.homeSection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HomeSectionFindFirstArgs>(args?: SelectSubset<T, HomeSectionFindFirstArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first HomeSection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionFindFirstOrThrowArgs} args - Arguments to find a HomeSection
+     * @example
+     * // Get one HomeSection
+     * const homeSection = await prisma.homeSection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HomeSectionFindFirstOrThrowArgs>(args?: SelectSubset<T, HomeSectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more HomeSections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HomeSections
+     * const homeSections = await prisma.homeSection.findMany()
+     * 
+     * // Get first 10 HomeSections
+     * const homeSections = await prisma.homeSection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const homeSectionWithIdOnly = await prisma.homeSection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HomeSectionFindManyArgs>(args?: SelectSubset<T, HomeSectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a HomeSection.
+     * @param {HomeSectionCreateArgs} args - Arguments to create a HomeSection.
+     * @example
+     * // Create one HomeSection
+     * const HomeSection = await prisma.homeSection.create({
+     *   data: {
+     *     // ... data to create a HomeSection
+     *   }
+     * })
+     * 
+     */
+    create<T extends HomeSectionCreateArgs>(args: SelectSubset<T, HomeSectionCreateArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many HomeSections.
+     * @param {HomeSectionCreateManyArgs} args - Arguments to create many HomeSections.
+     * @example
+     * // Create many HomeSections
+     * const homeSection = await prisma.homeSection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HomeSectionCreateManyArgs>(args?: SelectSubset<T, HomeSectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HomeSections and returns the data saved in the database.
+     * @param {HomeSectionCreateManyAndReturnArgs} args - Arguments to create many HomeSections.
+     * @example
+     * // Create many HomeSections
+     * const homeSection = await prisma.homeSection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HomeSections and only return the `id`
+     * const homeSectionWithIdOnly = await prisma.homeSection.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HomeSectionCreateManyAndReturnArgs>(args?: SelectSubset<T, HomeSectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a HomeSection.
+     * @param {HomeSectionDeleteArgs} args - Arguments to delete one HomeSection.
+     * @example
+     * // Delete one HomeSection
+     * const HomeSection = await prisma.homeSection.delete({
+     *   where: {
+     *     // ... filter to delete one HomeSection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HomeSectionDeleteArgs>(args: SelectSubset<T, HomeSectionDeleteArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one HomeSection.
+     * @param {HomeSectionUpdateArgs} args - Arguments to update one HomeSection.
+     * @example
+     * // Update one HomeSection
+     * const homeSection = await prisma.homeSection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HomeSectionUpdateArgs>(args: SelectSubset<T, HomeSectionUpdateArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more HomeSections.
+     * @param {HomeSectionDeleteManyArgs} args - Arguments to filter HomeSections to delete.
+     * @example
+     * // Delete a few HomeSections
+     * const { count } = await prisma.homeSection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HomeSectionDeleteManyArgs>(args?: SelectSubset<T, HomeSectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HomeSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HomeSections
+     * const homeSection = await prisma.homeSection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HomeSectionUpdateManyArgs>(args: SelectSubset<T, HomeSectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one HomeSection.
+     * @param {HomeSectionUpsertArgs} args - Arguments to update or create a HomeSection.
+     * @example
+     * // Update or create a HomeSection
+     * const homeSection = await prisma.homeSection.upsert({
+     *   create: {
+     *     // ... data to create a HomeSection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HomeSection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HomeSectionUpsertArgs>(args: SelectSubset<T, HomeSectionUpsertArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of HomeSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionCountArgs} args - Arguments to filter HomeSections to count.
+     * @example
+     * // Count the number of HomeSections
+     * const count = await prisma.homeSection.count({
+     *   where: {
+     *     // ... the filter for the HomeSections we want to count
+     *   }
+     * })
+    **/
+    count<T extends HomeSectionCountArgs>(
+      args?: Subset<T, HomeSectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HomeSectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HomeSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HomeSectionAggregateArgs>(args: Subset<T, HomeSectionAggregateArgs>): Prisma.PrismaPromise<GetHomeSectionAggregateType<T>>
+
+    /**
+     * Group by HomeSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HomeSectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HomeSectionGroupByArgs['orderBy'] }
+        : { orderBy?: HomeSectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HomeSectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHomeSectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HomeSection model
+   */
+  readonly fields: HomeSectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HomeSection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HomeSectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    items<T extends HomeSection$itemsArgs<ExtArgs> = {}>(args?: Subset<T, HomeSection$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HomeSection model
+   */ 
+  interface HomeSectionFieldRefs {
+    readonly id: FieldRef<"HomeSection", 'String'>
+    readonly key: FieldRef<"HomeSection", 'String'>
+    readonly layoutType: FieldRef<"HomeSection", 'String'>
+    readonly title: FieldRef<"HomeSection", 'String'>
+    readonly subtitle: FieldRef<"HomeSection", 'String'>
+    readonly viewAllLabel: FieldRef<"HomeSection", 'String'>
+    readonly viewAllRoute: FieldRef<"HomeSection", 'String'>
+    readonly viewAllQuery: FieldRef<"HomeSection", 'String'>
+    readonly ctaQuery: FieldRef<"HomeSection", 'String'>
+    readonly accentColor: FieldRef<"HomeSection", 'String'>
+    readonly badgeIcon: FieldRef<"HomeSection", 'String'>
+    readonly displayOrder: FieldRef<"HomeSection", 'Int'>
+    readonly isActive: FieldRef<"HomeSection", 'Boolean'>
+    readonly createdAt: FieldRef<"HomeSection", 'DateTime'>
+    readonly updatedAt: FieldRef<"HomeSection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HomeSection findUnique
+   */
+  export type HomeSectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSection to fetch.
+     */
+    where: HomeSectionWhereUniqueInput
+  }
+
+  /**
+   * HomeSection findUniqueOrThrow
+   */
+  export type HomeSectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSection to fetch.
+     */
+    where: HomeSectionWhereUniqueInput
+  }
+
+  /**
+   * HomeSection findFirst
+   */
+  export type HomeSectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSection to fetch.
+     */
+    where?: HomeSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSections to fetch.
+     */
+    orderBy?: HomeSectionOrderByWithRelationInput | HomeSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HomeSections.
+     */
+    cursor?: HomeSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HomeSections.
+     */
+    distinct?: HomeSectionScalarFieldEnum | HomeSectionScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSection findFirstOrThrow
+   */
+  export type HomeSectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSection to fetch.
+     */
+    where?: HomeSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSections to fetch.
+     */
+    orderBy?: HomeSectionOrderByWithRelationInput | HomeSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HomeSections.
+     */
+    cursor?: HomeSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HomeSections.
+     */
+    distinct?: HomeSectionScalarFieldEnum | HomeSectionScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSection findMany
+   */
+  export type HomeSectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSections to fetch.
+     */
+    where?: HomeSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSections to fetch.
+     */
+    orderBy?: HomeSectionOrderByWithRelationInput | HomeSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HomeSections.
+     */
+    cursor?: HomeSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSections.
+     */
+    skip?: number
+    distinct?: HomeSectionScalarFieldEnum | HomeSectionScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSection create
+   */
+  export type HomeSectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HomeSection.
+     */
+    data: XOR<HomeSectionCreateInput, HomeSectionUncheckedCreateInput>
+  }
+
+  /**
+   * HomeSection createMany
+   */
+  export type HomeSectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HomeSections.
+     */
+    data: HomeSectionCreateManyInput | HomeSectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HomeSection createManyAndReturn
+   */
+  export type HomeSectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many HomeSections.
+     */
+    data: HomeSectionCreateManyInput | HomeSectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HomeSection update
+   */
+  export type HomeSectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HomeSection.
+     */
+    data: XOR<HomeSectionUpdateInput, HomeSectionUncheckedUpdateInput>
+    /**
+     * Choose, which HomeSection to update.
+     */
+    where: HomeSectionWhereUniqueInput
+  }
+
+  /**
+   * HomeSection updateMany
+   */
+  export type HomeSectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HomeSections.
+     */
+    data: XOR<HomeSectionUpdateManyMutationInput, HomeSectionUncheckedUpdateManyInput>
+    /**
+     * Filter which HomeSections to update
+     */
+    where?: HomeSectionWhereInput
+  }
+
+  /**
+   * HomeSection upsert
+   */
+  export type HomeSectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HomeSection to update in case it exists.
+     */
+    where: HomeSectionWhereUniqueInput
+    /**
+     * In case the HomeSection found by the `where` argument doesn't exist, create a new HomeSection with this data.
+     */
+    create: XOR<HomeSectionCreateInput, HomeSectionUncheckedCreateInput>
+    /**
+     * In case the HomeSection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HomeSectionUpdateInput, HomeSectionUncheckedUpdateInput>
+  }
+
+  /**
+   * HomeSection delete
+   */
+  export type HomeSectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+    /**
+     * Filter which HomeSection to delete.
+     */
+    where: HomeSectionWhereUniqueInput
+  }
+
+  /**
+   * HomeSection deleteMany
+   */
+  export type HomeSectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HomeSections to delete
+     */
+    where?: HomeSectionWhereInput
+  }
+
+  /**
+   * HomeSection.items
+   */
+  export type HomeSection$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    where?: HomeSectionItemWhereInput
+    orderBy?: HomeSectionItemOrderByWithRelationInput | HomeSectionItemOrderByWithRelationInput[]
+    cursor?: HomeSectionItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: HomeSectionItemScalarFieldEnum | HomeSectionItemScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSection without action
+   */
+  export type HomeSectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSection
+     */
+    select?: HomeSectionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model HomeSectionItem
+   */
+
+  export type AggregateHomeSectionItem = {
+    _count: HomeSectionItemCountAggregateOutputType | null
+    _avg: HomeSectionItemAvgAggregateOutputType | null
+    _sum: HomeSectionItemSumAggregateOutputType | null
+    _min: HomeSectionItemMinAggregateOutputType | null
+    _max: HomeSectionItemMaxAggregateOutputType | null
+  }
+
+  export type HomeSectionItemAvgAggregateOutputType = {
+    displayOrder: number | null
+  }
+
+  export type HomeSectionItemSumAggregateOutputType = {
+    displayOrder: number | null
+  }
+
+  export type HomeSectionItemMinAggregateOutputType = {
+    id: string | null
+    sectionId: string | null
+    label: string | null
+    query: string | null
+    bgColor: string | null
+    visualType: string | null
+    visualKey: string | null
+    imageUrl: string | null
+    displayOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HomeSectionItemMaxAggregateOutputType = {
+    id: string | null
+    sectionId: string | null
+    label: string | null
+    query: string | null
+    bgColor: string | null
+    visualType: string | null
+    visualKey: string | null
+    imageUrl: string | null
+    displayOrder: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type HomeSectionItemCountAggregateOutputType = {
+    id: number
+    sectionId: number
+    label: number
+    query: number
+    bgColor: number
+    visualType: number
+    visualKey: number
+    imageUrl: number
+    displayOrder: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type HomeSectionItemAvgAggregateInputType = {
+    displayOrder?: true
+  }
+
+  export type HomeSectionItemSumAggregateInputType = {
+    displayOrder?: true
+  }
+
+  export type HomeSectionItemMinAggregateInputType = {
+    id?: true
+    sectionId?: true
+    label?: true
+    query?: true
+    bgColor?: true
+    visualType?: true
+    visualKey?: true
+    imageUrl?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HomeSectionItemMaxAggregateInputType = {
+    id?: true
+    sectionId?: true
+    label?: true
+    query?: true
+    bgColor?: true
+    visualType?: true
+    visualKey?: true
+    imageUrl?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type HomeSectionItemCountAggregateInputType = {
+    id?: true
+    sectionId?: true
+    label?: true
+    query?: true
+    bgColor?: true
+    visualType?: true
+    visualKey?: true
+    imageUrl?: true
+    displayOrder?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type HomeSectionItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HomeSectionItem to aggregate.
+     */
+    where?: HomeSectionItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSectionItems to fetch.
+     */
+    orderBy?: HomeSectionItemOrderByWithRelationInput | HomeSectionItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: HomeSectionItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSectionItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSectionItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned HomeSectionItems
+    **/
+    _count?: true | HomeSectionItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: HomeSectionItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: HomeSectionItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: HomeSectionItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: HomeSectionItemMaxAggregateInputType
+  }
+
+  export type GetHomeSectionItemAggregateType<T extends HomeSectionItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateHomeSectionItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateHomeSectionItem[P]>
+      : GetScalarType<T[P], AggregateHomeSectionItem[P]>
+  }
+
+
+
+
+  export type HomeSectionItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: HomeSectionItemWhereInput
+    orderBy?: HomeSectionItemOrderByWithAggregationInput | HomeSectionItemOrderByWithAggregationInput[]
+    by: HomeSectionItemScalarFieldEnum[] | HomeSectionItemScalarFieldEnum
+    having?: HomeSectionItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: HomeSectionItemCountAggregateInputType | true
+    _avg?: HomeSectionItemAvgAggregateInputType
+    _sum?: HomeSectionItemSumAggregateInputType
+    _min?: HomeSectionItemMinAggregateInputType
+    _max?: HomeSectionItemMaxAggregateInputType
+  }
+
+  export type HomeSectionItemGroupByOutputType = {
+    id: string
+    sectionId: string
+    label: string
+    query: string
+    bgColor: string
+    visualType: string
+    visualKey: string | null
+    imageUrl: string | null
+    displayOrder: number
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: HomeSectionItemCountAggregateOutputType | null
+    _avg: HomeSectionItemAvgAggregateOutputType | null
+    _sum: HomeSectionItemSumAggregateOutputType | null
+    _min: HomeSectionItemMinAggregateOutputType | null
+    _max: HomeSectionItemMaxAggregateOutputType | null
+  }
+
+  type GetHomeSectionItemGroupByPayload<T extends HomeSectionItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<HomeSectionItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof HomeSectionItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], HomeSectionItemGroupByOutputType[P]>
+            : GetScalarType<T[P], HomeSectionItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type HomeSectionItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sectionId?: boolean
+    label?: boolean
+    query?: boolean
+    bgColor?: boolean
+    visualType?: boolean
+    visualKey?: boolean
+    imageUrl?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    section?: boolean | HomeSectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["homeSectionItem"]>
+
+  export type HomeSectionItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sectionId?: boolean
+    label?: boolean
+    query?: boolean
+    bgColor?: boolean
+    visualType?: boolean
+    visualKey?: boolean
+    imageUrl?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    section?: boolean | HomeSectionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["homeSectionItem"]>
+
+  export type HomeSectionItemSelectScalar = {
+    id?: boolean
+    sectionId?: boolean
+    label?: boolean
+    query?: boolean
+    bgColor?: boolean
+    visualType?: boolean
+    visualKey?: boolean
+    imageUrl?: boolean
+    displayOrder?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type HomeSectionItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    section?: boolean | HomeSectionDefaultArgs<ExtArgs>
+  }
+  export type HomeSectionItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    section?: boolean | HomeSectionDefaultArgs<ExtArgs>
+  }
+
+  export type $HomeSectionItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "HomeSectionItem"
+    objects: {
+      section: Prisma.$HomeSectionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sectionId: string
+      label: string
+      query: string
+      bgColor: string
+      visualType: string
+      visualKey: string | null
+      imageUrl: string | null
+      displayOrder: number
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["homeSectionItem"]>
+    composites: {}
+  }
+
+  type HomeSectionItemGetPayload<S extends boolean | null | undefined | HomeSectionItemDefaultArgs> = $Result.GetResult<Prisma.$HomeSectionItemPayload, S>
+
+  type HomeSectionItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<HomeSectionItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: HomeSectionItemCountAggregateInputType | true
+    }
+
+  export interface HomeSectionItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['HomeSectionItem'], meta: { name: 'HomeSectionItem' } }
+    /**
+     * Find zero or one HomeSectionItem that matches the filter.
+     * @param {HomeSectionItemFindUniqueArgs} args - Arguments to find a HomeSectionItem
+     * @example
+     * // Get one HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HomeSectionItemFindUniqueArgs>(args: SelectSubset<T, HomeSectionItemFindUniqueArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one HomeSectionItem that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {HomeSectionItemFindUniqueOrThrowArgs} args - Arguments to find a HomeSectionItem
+     * @example
+     * // Get one HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HomeSectionItemFindUniqueOrThrowArgs>(args: SelectSubset<T, HomeSectionItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first HomeSectionItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemFindFirstArgs} args - Arguments to find a HomeSectionItem
+     * @example
+     * // Get one HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HomeSectionItemFindFirstArgs>(args?: SelectSubset<T, HomeSectionItemFindFirstArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first HomeSectionItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemFindFirstOrThrowArgs} args - Arguments to find a HomeSectionItem
+     * @example
+     * // Get one HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HomeSectionItemFindFirstOrThrowArgs>(args?: SelectSubset<T, HomeSectionItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more HomeSectionItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all HomeSectionItems
+     * const homeSectionItems = await prisma.homeSectionItem.findMany()
+     * 
+     * // Get first 10 HomeSectionItems
+     * const homeSectionItems = await prisma.homeSectionItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const homeSectionItemWithIdOnly = await prisma.homeSectionItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends HomeSectionItemFindManyArgs>(args?: SelectSubset<T, HomeSectionItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a HomeSectionItem.
+     * @param {HomeSectionItemCreateArgs} args - Arguments to create a HomeSectionItem.
+     * @example
+     * // Create one HomeSectionItem
+     * const HomeSectionItem = await prisma.homeSectionItem.create({
+     *   data: {
+     *     // ... data to create a HomeSectionItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends HomeSectionItemCreateArgs>(args: SelectSubset<T, HomeSectionItemCreateArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many HomeSectionItems.
+     * @param {HomeSectionItemCreateManyArgs} args - Arguments to create many HomeSectionItems.
+     * @example
+     * // Create many HomeSectionItems
+     * const homeSectionItem = await prisma.homeSectionItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends HomeSectionItemCreateManyArgs>(args?: SelectSubset<T, HomeSectionItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many HomeSectionItems and returns the data saved in the database.
+     * @param {HomeSectionItemCreateManyAndReturnArgs} args - Arguments to create many HomeSectionItems.
+     * @example
+     * // Create many HomeSectionItems
+     * const homeSectionItem = await prisma.homeSectionItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many HomeSectionItems and only return the `id`
+     * const homeSectionItemWithIdOnly = await prisma.homeSectionItem.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends HomeSectionItemCreateManyAndReturnArgs>(args?: SelectSubset<T, HomeSectionItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a HomeSectionItem.
+     * @param {HomeSectionItemDeleteArgs} args - Arguments to delete one HomeSectionItem.
+     * @example
+     * // Delete one HomeSectionItem
+     * const HomeSectionItem = await prisma.homeSectionItem.delete({
+     *   where: {
+     *     // ... filter to delete one HomeSectionItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends HomeSectionItemDeleteArgs>(args: SelectSubset<T, HomeSectionItemDeleteArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one HomeSectionItem.
+     * @param {HomeSectionItemUpdateArgs} args - Arguments to update one HomeSectionItem.
+     * @example
+     * // Update one HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends HomeSectionItemUpdateArgs>(args: SelectSubset<T, HomeSectionItemUpdateArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more HomeSectionItems.
+     * @param {HomeSectionItemDeleteManyArgs} args - Arguments to filter HomeSectionItems to delete.
+     * @example
+     * // Delete a few HomeSectionItems
+     * const { count } = await prisma.homeSectionItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends HomeSectionItemDeleteManyArgs>(args?: SelectSubset<T, HomeSectionItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more HomeSectionItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many HomeSectionItems
+     * const homeSectionItem = await prisma.homeSectionItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends HomeSectionItemUpdateManyArgs>(args: SelectSubset<T, HomeSectionItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one HomeSectionItem.
+     * @param {HomeSectionItemUpsertArgs} args - Arguments to update or create a HomeSectionItem.
+     * @example
+     * // Update or create a HomeSectionItem
+     * const homeSectionItem = await prisma.homeSectionItem.upsert({
+     *   create: {
+     *     // ... data to create a HomeSectionItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the HomeSectionItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HomeSectionItemUpsertArgs>(args: SelectSubset<T, HomeSectionItemUpsertArgs<ExtArgs>>): Prisma__HomeSectionItemClient<$Result.GetResult<Prisma.$HomeSectionItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of HomeSectionItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemCountArgs} args - Arguments to filter HomeSectionItems to count.
+     * @example
+     * // Count the number of HomeSectionItems
+     * const count = await prisma.homeSectionItem.count({
+     *   where: {
+     *     // ... the filter for the HomeSectionItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends HomeSectionItemCountArgs>(
+      args?: Subset<T, HomeSectionItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], HomeSectionItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a HomeSectionItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HomeSectionItemAggregateArgs>(args: Subset<T, HomeSectionItemAggregateArgs>): Prisma.PrismaPromise<GetHomeSectionItemAggregateType<T>>
+
+    /**
+     * Group by HomeSectionItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HomeSectionItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends HomeSectionItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: HomeSectionItemGroupByArgs['orderBy'] }
+        : { orderBy?: HomeSectionItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, HomeSectionItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHomeSectionItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the HomeSectionItem model
+   */
+  readonly fields: HomeSectionItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for HomeSectionItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__HomeSectionItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    section<T extends HomeSectionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, HomeSectionDefaultArgs<ExtArgs>>): Prisma__HomeSectionClient<$Result.GetResult<Prisma.$HomeSectionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the HomeSectionItem model
+   */ 
+  interface HomeSectionItemFieldRefs {
+    readonly id: FieldRef<"HomeSectionItem", 'String'>
+    readonly sectionId: FieldRef<"HomeSectionItem", 'String'>
+    readonly label: FieldRef<"HomeSectionItem", 'String'>
+    readonly query: FieldRef<"HomeSectionItem", 'String'>
+    readonly bgColor: FieldRef<"HomeSectionItem", 'String'>
+    readonly visualType: FieldRef<"HomeSectionItem", 'String'>
+    readonly visualKey: FieldRef<"HomeSectionItem", 'String'>
+    readonly imageUrl: FieldRef<"HomeSectionItem", 'String'>
+    readonly displayOrder: FieldRef<"HomeSectionItem", 'Int'>
+    readonly isActive: FieldRef<"HomeSectionItem", 'Boolean'>
+    readonly createdAt: FieldRef<"HomeSectionItem", 'DateTime'>
+    readonly updatedAt: FieldRef<"HomeSectionItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * HomeSectionItem findUnique
+   */
+  export type HomeSectionItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSectionItem to fetch.
+     */
+    where: HomeSectionItemWhereUniqueInput
+  }
+
+  /**
+   * HomeSectionItem findUniqueOrThrow
+   */
+  export type HomeSectionItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSectionItem to fetch.
+     */
+    where: HomeSectionItemWhereUniqueInput
+  }
+
+  /**
+   * HomeSectionItem findFirst
+   */
+  export type HomeSectionItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSectionItem to fetch.
+     */
+    where?: HomeSectionItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSectionItems to fetch.
+     */
+    orderBy?: HomeSectionItemOrderByWithRelationInput | HomeSectionItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HomeSectionItems.
+     */
+    cursor?: HomeSectionItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSectionItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSectionItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HomeSectionItems.
+     */
+    distinct?: HomeSectionItemScalarFieldEnum | HomeSectionItemScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSectionItem findFirstOrThrow
+   */
+  export type HomeSectionItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSectionItem to fetch.
+     */
+    where?: HomeSectionItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSectionItems to fetch.
+     */
+    orderBy?: HomeSectionItemOrderByWithRelationInput | HomeSectionItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for HomeSectionItems.
+     */
+    cursor?: HomeSectionItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSectionItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSectionItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of HomeSectionItems.
+     */
+    distinct?: HomeSectionItemScalarFieldEnum | HomeSectionItemScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSectionItem findMany
+   */
+  export type HomeSectionItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter, which HomeSectionItems to fetch.
+     */
+    where?: HomeSectionItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of HomeSectionItems to fetch.
+     */
+    orderBy?: HomeSectionItemOrderByWithRelationInput | HomeSectionItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing HomeSectionItems.
+     */
+    cursor?: HomeSectionItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` HomeSectionItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` HomeSectionItems.
+     */
+    skip?: number
+    distinct?: HomeSectionItemScalarFieldEnum | HomeSectionItemScalarFieldEnum[]
+  }
+
+  /**
+   * HomeSectionItem create
+   */
+  export type HomeSectionItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a HomeSectionItem.
+     */
+    data: XOR<HomeSectionItemCreateInput, HomeSectionItemUncheckedCreateInput>
+  }
+
+  /**
+   * HomeSectionItem createMany
+   */
+  export type HomeSectionItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many HomeSectionItems.
+     */
+    data: HomeSectionItemCreateManyInput | HomeSectionItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * HomeSectionItem createManyAndReturn
+   */
+  export type HomeSectionItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many HomeSectionItems.
+     */
+    data: HomeSectionItemCreateManyInput | HomeSectionItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * HomeSectionItem update
+   */
+  export type HomeSectionItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a HomeSectionItem.
+     */
+    data: XOR<HomeSectionItemUpdateInput, HomeSectionItemUncheckedUpdateInput>
+    /**
+     * Choose, which HomeSectionItem to update.
+     */
+    where: HomeSectionItemWhereUniqueInput
+  }
+
+  /**
+   * HomeSectionItem updateMany
+   */
+  export type HomeSectionItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update HomeSectionItems.
+     */
+    data: XOR<HomeSectionItemUpdateManyMutationInput, HomeSectionItemUncheckedUpdateManyInput>
+    /**
+     * Filter which HomeSectionItems to update
+     */
+    where?: HomeSectionItemWhereInput
+  }
+
+  /**
+   * HomeSectionItem upsert
+   */
+  export type HomeSectionItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the HomeSectionItem to update in case it exists.
+     */
+    where: HomeSectionItemWhereUniqueInput
+    /**
+     * In case the HomeSectionItem found by the `where` argument doesn't exist, create a new HomeSectionItem with this data.
+     */
+    create: XOR<HomeSectionItemCreateInput, HomeSectionItemUncheckedCreateInput>
+    /**
+     * In case the HomeSectionItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<HomeSectionItemUpdateInput, HomeSectionItemUncheckedUpdateInput>
+  }
+
+  /**
+   * HomeSectionItem delete
+   */
+  export type HomeSectionItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+    /**
+     * Filter which HomeSectionItem to delete.
+     */
+    where: HomeSectionItemWhereUniqueInput
+  }
+
+  /**
+   * HomeSectionItem deleteMany
+   */
+  export type HomeSectionItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which HomeSectionItems to delete
+     */
+    where?: HomeSectionItemWhereInput
+  }
+
+  /**
+   * HomeSectionItem without action
+   */
+  export type HomeSectionItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the HomeSectionItem
+     */
+    select?: HomeSectionItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: HomeSectionItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MarketplaceCategory
+   */
+
+  export type AggregateMarketplaceCategory = {
+    _count: MarketplaceCategoryCountAggregateOutputType | null
+    _avg: MarketplaceCategoryAvgAggregateOutputType | null
+    _sum: MarketplaceCategorySumAggregateOutputType | null
+    _min: MarketplaceCategoryMinAggregateOutputType | null
+    _max: MarketplaceCategoryMaxAggregateOutputType | null
+  }
+
+  export type MarketplaceCategoryAvgAggregateOutputType = {
+    commissionPct: number | null
+    gstSlabPct: number | null
+    displayOrder: number | null
+  }
+
+  export type MarketplaceCategorySumAggregateOutputType = {
+    commissionPct: number | null
+    gstSlabPct: number | null
+    displayOrder: number | null
+  }
+
+  export type MarketplaceCategoryMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    code: string | null
+    emoji: string | null
+    imageUrl: string | null
+    bgColor: string | null
+    description: string | null
+    commissionPct: number | null
+    gstSlabPct: number | null
+    showOnHome: boolean | null
+    displayOrder: number | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketplaceCategoryMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    code: string | null
+    emoji: string | null
+    imageUrl: string | null
+    bgColor: string | null
+    description: string | null
+    commissionPct: number | null
+    gstSlabPct: number | null
+    showOnHome: boolean | null
+    displayOrder: number | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MarketplaceCategoryCountAggregateOutputType = {
+    id: number
+    name: number
+    code: number
+    emoji: number
+    imageUrl: number
+    bgColor: number
+    description: number
+    commissionPct: number
+    gstSlabPct: number
+    showOnHome: number
+    displayOrder: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MarketplaceCategoryAvgAggregateInputType = {
+    commissionPct?: true
+    gstSlabPct?: true
+    displayOrder?: true
+  }
+
+  export type MarketplaceCategorySumAggregateInputType = {
+    commissionPct?: true
+    gstSlabPct?: true
+    displayOrder?: true
+  }
+
+  export type MarketplaceCategoryMinAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    emoji?: true
+    imageUrl?: true
+    bgColor?: true
+    description?: true
+    commissionPct?: true
+    gstSlabPct?: true
+    showOnHome?: true
+    displayOrder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketplaceCategoryMaxAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    emoji?: true
+    imageUrl?: true
+    bgColor?: true
+    description?: true
+    commissionPct?: true
+    gstSlabPct?: true
+    showOnHome?: true
+    displayOrder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MarketplaceCategoryCountAggregateInputType = {
+    id?: true
+    name?: true
+    code?: true
+    emoji?: true
+    imageUrl?: true
+    bgColor?: true
+    description?: true
+    commissionPct?: true
+    gstSlabPct?: true
+    showOnHome?: true
+    displayOrder?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MarketplaceCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketplaceCategory to aggregate.
+     */
+    where?: MarketplaceCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketplaceCategories to fetch.
+     */
+    orderBy?: MarketplaceCategoryOrderByWithRelationInput | MarketplaceCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MarketplaceCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketplaceCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketplaceCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MarketplaceCategories
+    **/
+    _count?: true | MarketplaceCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MarketplaceCategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MarketplaceCategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MarketplaceCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MarketplaceCategoryMaxAggregateInputType
+  }
+
+  export type GetMarketplaceCategoryAggregateType<T extends MarketplaceCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateMarketplaceCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMarketplaceCategory[P]>
+      : GetScalarType<T[P], AggregateMarketplaceCategory[P]>
+  }
+
+
+
+
+  export type MarketplaceCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MarketplaceCategoryWhereInput
+    orderBy?: MarketplaceCategoryOrderByWithAggregationInput | MarketplaceCategoryOrderByWithAggregationInput[]
+    by: MarketplaceCategoryScalarFieldEnum[] | MarketplaceCategoryScalarFieldEnum
+    having?: MarketplaceCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MarketplaceCategoryCountAggregateInputType | true
+    _avg?: MarketplaceCategoryAvgAggregateInputType
+    _sum?: MarketplaceCategorySumAggregateInputType
+    _min?: MarketplaceCategoryMinAggregateInputType
+    _max?: MarketplaceCategoryMaxAggregateInputType
+  }
+
+  export type MarketplaceCategoryGroupByOutputType = {
+    id: string
+    name: string
+    code: string
+    emoji: string
+    imageUrl: string | null
+    bgColor: string
+    description: string | null
+    commissionPct: number
+    gstSlabPct: number
+    showOnHome: boolean
+    displayOrder: number
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: MarketplaceCategoryCountAggregateOutputType | null
+    _avg: MarketplaceCategoryAvgAggregateOutputType | null
+    _sum: MarketplaceCategorySumAggregateOutputType | null
+    _min: MarketplaceCategoryMinAggregateOutputType | null
+    _max: MarketplaceCategoryMaxAggregateOutputType | null
+  }
+
+  type GetMarketplaceCategoryGroupByPayload<T extends MarketplaceCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MarketplaceCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MarketplaceCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MarketplaceCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], MarketplaceCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MarketplaceCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    emoji?: boolean
+    imageUrl?: boolean
+    bgColor?: boolean
+    description?: boolean
+    commissionPct?: boolean
+    gstSlabPct?: boolean
+    showOnHome?: boolean
+    displayOrder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marketplaceCategory"]>
+
+  export type MarketplaceCategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    emoji?: boolean
+    imageUrl?: boolean
+    bgColor?: boolean
+    description?: boolean
+    commissionPct?: boolean
+    gstSlabPct?: boolean
+    showOnHome?: boolean
+    displayOrder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["marketplaceCategory"]>
+
+  export type MarketplaceCategorySelectScalar = {
+    id?: boolean
+    name?: boolean
+    code?: boolean
+    emoji?: boolean
+    imageUrl?: boolean
+    bgColor?: boolean
+    description?: boolean
+    commissionPct?: boolean
+    gstSlabPct?: boolean
+    showOnHome?: boolean
+    displayOrder?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $MarketplaceCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MarketplaceCategory"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      code: string
+      emoji: string
+      imageUrl: string | null
+      bgColor: string
+      description: string | null
+      commissionPct: number
+      gstSlabPct: number
+      showOnHome: boolean
+      displayOrder: number
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["marketplaceCategory"]>
+    composites: {}
+  }
+
+  type MarketplaceCategoryGetPayload<S extends boolean | null | undefined | MarketplaceCategoryDefaultArgs> = $Result.GetResult<Prisma.$MarketplaceCategoryPayload, S>
+
+  type MarketplaceCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MarketplaceCategoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MarketplaceCategoryCountAggregateInputType | true
+    }
+
+  export interface MarketplaceCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MarketplaceCategory'], meta: { name: 'MarketplaceCategory' } }
+    /**
+     * Find zero or one MarketplaceCategory that matches the filter.
+     * @param {MarketplaceCategoryFindUniqueArgs} args - Arguments to find a MarketplaceCategory
+     * @example
+     * // Get one MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MarketplaceCategoryFindUniqueArgs>(args: SelectSubset<T, MarketplaceCategoryFindUniqueArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one MarketplaceCategory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MarketplaceCategoryFindUniqueOrThrowArgs} args - Arguments to find a MarketplaceCategory
+     * @example
+     * // Get one MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MarketplaceCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, MarketplaceCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first MarketplaceCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryFindFirstArgs} args - Arguments to find a MarketplaceCategory
+     * @example
+     * // Get one MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MarketplaceCategoryFindFirstArgs>(args?: SelectSubset<T, MarketplaceCategoryFindFirstArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first MarketplaceCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryFindFirstOrThrowArgs} args - Arguments to find a MarketplaceCategory
+     * @example
+     * // Get one MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MarketplaceCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, MarketplaceCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more MarketplaceCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MarketplaceCategories
+     * const marketplaceCategories = await prisma.marketplaceCategory.findMany()
+     * 
+     * // Get first 10 MarketplaceCategories
+     * const marketplaceCategories = await prisma.marketplaceCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const marketplaceCategoryWithIdOnly = await prisma.marketplaceCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MarketplaceCategoryFindManyArgs>(args?: SelectSubset<T, MarketplaceCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a MarketplaceCategory.
+     * @param {MarketplaceCategoryCreateArgs} args - Arguments to create a MarketplaceCategory.
+     * @example
+     * // Create one MarketplaceCategory
+     * const MarketplaceCategory = await prisma.marketplaceCategory.create({
+     *   data: {
+     *     // ... data to create a MarketplaceCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends MarketplaceCategoryCreateArgs>(args: SelectSubset<T, MarketplaceCategoryCreateArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many MarketplaceCategories.
+     * @param {MarketplaceCategoryCreateManyArgs} args - Arguments to create many MarketplaceCategories.
+     * @example
+     * // Create many MarketplaceCategories
+     * const marketplaceCategory = await prisma.marketplaceCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MarketplaceCategoryCreateManyArgs>(args?: SelectSubset<T, MarketplaceCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MarketplaceCategories and returns the data saved in the database.
+     * @param {MarketplaceCategoryCreateManyAndReturnArgs} args - Arguments to create many MarketplaceCategories.
+     * @example
+     * // Create many MarketplaceCategories
+     * const marketplaceCategory = await prisma.marketplaceCategory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MarketplaceCategories and only return the `id`
+     * const marketplaceCategoryWithIdOnly = await prisma.marketplaceCategory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MarketplaceCategoryCreateManyAndReturnArgs>(args?: SelectSubset<T, MarketplaceCategoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a MarketplaceCategory.
+     * @param {MarketplaceCategoryDeleteArgs} args - Arguments to delete one MarketplaceCategory.
+     * @example
+     * // Delete one MarketplaceCategory
+     * const MarketplaceCategory = await prisma.marketplaceCategory.delete({
+     *   where: {
+     *     // ... filter to delete one MarketplaceCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MarketplaceCategoryDeleteArgs>(args: SelectSubset<T, MarketplaceCategoryDeleteArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one MarketplaceCategory.
+     * @param {MarketplaceCategoryUpdateArgs} args - Arguments to update one MarketplaceCategory.
+     * @example
+     * // Update one MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MarketplaceCategoryUpdateArgs>(args: SelectSubset<T, MarketplaceCategoryUpdateArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more MarketplaceCategories.
+     * @param {MarketplaceCategoryDeleteManyArgs} args - Arguments to filter MarketplaceCategories to delete.
+     * @example
+     * // Delete a few MarketplaceCategories
+     * const { count } = await prisma.marketplaceCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MarketplaceCategoryDeleteManyArgs>(args?: SelectSubset<T, MarketplaceCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MarketplaceCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MarketplaceCategories
+     * const marketplaceCategory = await prisma.marketplaceCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MarketplaceCategoryUpdateManyArgs>(args: SelectSubset<T, MarketplaceCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MarketplaceCategory.
+     * @param {MarketplaceCategoryUpsertArgs} args - Arguments to update or create a MarketplaceCategory.
+     * @example
+     * // Update or create a MarketplaceCategory
+     * const marketplaceCategory = await prisma.marketplaceCategory.upsert({
+     *   create: {
+     *     // ... data to create a MarketplaceCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MarketplaceCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MarketplaceCategoryUpsertArgs>(args: SelectSubset<T, MarketplaceCategoryUpsertArgs<ExtArgs>>): Prisma__MarketplaceCategoryClient<$Result.GetResult<Prisma.$MarketplaceCategoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of MarketplaceCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryCountArgs} args - Arguments to filter MarketplaceCategories to count.
+     * @example
+     * // Count the number of MarketplaceCategories
+     * const count = await prisma.marketplaceCategory.count({
+     *   where: {
+     *     // ... the filter for the MarketplaceCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends MarketplaceCategoryCountArgs>(
+      args?: Subset<T, MarketplaceCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MarketplaceCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MarketplaceCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MarketplaceCategoryAggregateArgs>(args: Subset<T, MarketplaceCategoryAggregateArgs>): Prisma.PrismaPromise<GetMarketplaceCategoryAggregateType<T>>
+
+    /**
+     * Group by MarketplaceCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MarketplaceCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MarketplaceCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MarketplaceCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: MarketplaceCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MarketplaceCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMarketplaceCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MarketplaceCategory model
+   */
+  readonly fields: MarketplaceCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MarketplaceCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MarketplaceCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MarketplaceCategory model
+   */ 
+  interface MarketplaceCategoryFieldRefs {
+    readonly id: FieldRef<"MarketplaceCategory", 'String'>
+    readonly name: FieldRef<"MarketplaceCategory", 'String'>
+    readonly code: FieldRef<"MarketplaceCategory", 'String'>
+    readonly emoji: FieldRef<"MarketplaceCategory", 'String'>
+    readonly imageUrl: FieldRef<"MarketplaceCategory", 'String'>
+    readonly bgColor: FieldRef<"MarketplaceCategory", 'String'>
+    readonly description: FieldRef<"MarketplaceCategory", 'String'>
+    readonly commissionPct: FieldRef<"MarketplaceCategory", 'Float'>
+    readonly gstSlabPct: FieldRef<"MarketplaceCategory", 'Float'>
+    readonly showOnHome: FieldRef<"MarketplaceCategory", 'Boolean'>
+    readonly displayOrder: FieldRef<"MarketplaceCategory", 'Int'>
+    readonly status: FieldRef<"MarketplaceCategory", 'String'>
+    readonly createdAt: FieldRef<"MarketplaceCategory", 'DateTime'>
+    readonly updatedAt: FieldRef<"MarketplaceCategory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MarketplaceCategory findUnique
+   */
+  export type MarketplaceCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter, which MarketplaceCategory to fetch.
+     */
+    where: MarketplaceCategoryWhereUniqueInput
+  }
+
+  /**
+   * MarketplaceCategory findUniqueOrThrow
+   */
+  export type MarketplaceCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter, which MarketplaceCategory to fetch.
+     */
+    where: MarketplaceCategoryWhereUniqueInput
+  }
+
+  /**
+   * MarketplaceCategory findFirst
+   */
+  export type MarketplaceCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter, which MarketplaceCategory to fetch.
+     */
+    where?: MarketplaceCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketplaceCategories to fetch.
+     */
+    orderBy?: MarketplaceCategoryOrderByWithRelationInput | MarketplaceCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketplaceCategories.
+     */
+    cursor?: MarketplaceCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketplaceCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketplaceCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketplaceCategories.
+     */
+    distinct?: MarketplaceCategoryScalarFieldEnum | MarketplaceCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * MarketplaceCategory findFirstOrThrow
+   */
+  export type MarketplaceCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter, which MarketplaceCategory to fetch.
+     */
+    where?: MarketplaceCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketplaceCategories to fetch.
+     */
+    orderBy?: MarketplaceCategoryOrderByWithRelationInput | MarketplaceCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MarketplaceCategories.
+     */
+    cursor?: MarketplaceCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketplaceCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketplaceCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MarketplaceCategories.
+     */
+    distinct?: MarketplaceCategoryScalarFieldEnum | MarketplaceCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * MarketplaceCategory findMany
+   */
+  export type MarketplaceCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter, which MarketplaceCategories to fetch.
+     */
+    where?: MarketplaceCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MarketplaceCategories to fetch.
+     */
+    orderBy?: MarketplaceCategoryOrderByWithRelationInput | MarketplaceCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MarketplaceCategories.
+     */
+    cursor?: MarketplaceCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MarketplaceCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MarketplaceCategories.
+     */
+    skip?: number
+    distinct?: MarketplaceCategoryScalarFieldEnum | MarketplaceCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * MarketplaceCategory create
+   */
+  export type MarketplaceCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * The data needed to create a MarketplaceCategory.
+     */
+    data: XOR<MarketplaceCategoryCreateInput, MarketplaceCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * MarketplaceCategory createMany
+   */
+  export type MarketplaceCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MarketplaceCategories.
+     */
+    data: MarketplaceCategoryCreateManyInput | MarketplaceCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarketplaceCategory createManyAndReturn
+   */
+  export type MarketplaceCategoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many MarketplaceCategories.
+     */
+    data: MarketplaceCategoryCreateManyInput | MarketplaceCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MarketplaceCategory update
+   */
+  export type MarketplaceCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * The data needed to update a MarketplaceCategory.
+     */
+    data: XOR<MarketplaceCategoryUpdateInput, MarketplaceCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which MarketplaceCategory to update.
+     */
+    where: MarketplaceCategoryWhereUniqueInput
+  }
+
+  /**
+   * MarketplaceCategory updateMany
+   */
+  export type MarketplaceCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MarketplaceCategories.
+     */
+    data: XOR<MarketplaceCategoryUpdateManyMutationInput, MarketplaceCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which MarketplaceCategories to update
+     */
+    where?: MarketplaceCategoryWhereInput
+  }
+
+  /**
+   * MarketplaceCategory upsert
+   */
+  export type MarketplaceCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * The filter to search for the MarketplaceCategory to update in case it exists.
+     */
+    where: MarketplaceCategoryWhereUniqueInput
+    /**
+     * In case the MarketplaceCategory found by the `where` argument doesn't exist, create a new MarketplaceCategory with this data.
+     */
+    create: XOR<MarketplaceCategoryCreateInput, MarketplaceCategoryUncheckedCreateInput>
+    /**
+     * In case the MarketplaceCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MarketplaceCategoryUpdateInput, MarketplaceCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * MarketplaceCategory delete
+   */
+  export type MarketplaceCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+    /**
+     * Filter which MarketplaceCategory to delete.
+     */
+    where: MarketplaceCategoryWhereUniqueInput
+  }
+
+  /**
+   * MarketplaceCategory deleteMany
+   */
+  export type MarketplaceCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MarketplaceCategories to delete
+     */
+    where?: MarketplaceCategoryWhereInput
+  }
+
+  /**
+   * MarketplaceCategory without action
+   */
+  export type MarketplaceCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MarketplaceCategory
+     */
+    select?: MarketplaceCategorySelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -15260,6 +18730,65 @@ export namespace Prisma {
   };
 
   export type MarketingBannerScalarFieldEnum = (typeof MarketingBannerScalarFieldEnum)[keyof typeof MarketingBannerScalarFieldEnum]
+
+
+  export const HomeSectionScalarFieldEnum: {
+    id: 'id',
+    key: 'key',
+    layoutType: 'layoutType',
+    title: 'title',
+    subtitle: 'subtitle',
+    viewAllLabel: 'viewAllLabel',
+    viewAllRoute: 'viewAllRoute',
+    viewAllQuery: 'viewAllQuery',
+    ctaQuery: 'ctaQuery',
+    accentColor: 'accentColor',
+    badgeIcon: 'badgeIcon',
+    displayOrder: 'displayOrder',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HomeSectionScalarFieldEnum = (typeof HomeSectionScalarFieldEnum)[keyof typeof HomeSectionScalarFieldEnum]
+
+
+  export const HomeSectionItemScalarFieldEnum: {
+    id: 'id',
+    sectionId: 'sectionId',
+    label: 'label',
+    query: 'query',
+    bgColor: 'bgColor',
+    visualType: 'visualType',
+    visualKey: 'visualKey',
+    imageUrl: 'imageUrl',
+    displayOrder: 'displayOrder',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type HomeSectionItemScalarFieldEnum = (typeof HomeSectionItemScalarFieldEnum)[keyof typeof HomeSectionItemScalarFieldEnum]
+
+
+  export const MarketplaceCategoryScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    code: 'code',
+    emoji: 'emoji',
+    imageUrl: 'imageUrl',
+    bgColor: 'bgColor',
+    description: 'description',
+    commissionPct: 'commissionPct',
+    gstSlabPct: 'gstSlabPct',
+    showOnHome: 'showOnHome',
+    displayOrder: 'displayOrder',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MarketplaceCategoryScalarFieldEnum = (typeof MarketplaceCategoryScalarFieldEnum)[keyof typeof MarketplaceCategoryScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16712,6 +20241,304 @@ export namespace Prisma {
     impressionCount?: IntWithAggregatesFilter<"MarketingBanner"> | number
     createdAt?: DateTimeWithAggregatesFilter<"MarketingBanner"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"MarketingBanner"> | Date | string
+  }
+
+  export type HomeSectionWhereInput = {
+    AND?: HomeSectionWhereInput | HomeSectionWhereInput[]
+    OR?: HomeSectionWhereInput[]
+    NOT?: HomeSectionWhereInput | HomeSectionWhereInput[]
+    id?: StringFilter<"HomeSection"> | string
+    key?: StringFilter<"HomeSection"> | string
+    layoutType?: StringFilter<"HomeSection"> | string
+    title?: StringFilter<"HomeSection"> | string
+    subtitle?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllLabel?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllRoute?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllQuery?: StringNullableFilter<"HomeSection"> | string | null
+    ctaQuery?: StringNullableFilter<"HomeSection"> | string | null
+    accentColor?: StringFilter<"HomeSection"> | string
+    badgeIcon?: StringNullableFilter<"HomeSection"> | string | null
+    displayOrder?: IntFilter<"HomeSection"> | number
+    isActive?: BoolFilter<"HomeSection"> | boolean
+    createdAt?: DateTimeFilter<"HomeSection"> | Date | string
+    updatedAt?: DateTimeFilter<"HomeSection"> | Date | string
+    items?: HomeSectionItemListRelationFilter
+  }
+
+  export type HomeSectionOrderByWithRelationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    layoutType?: SortOrder
+    title?: SortOrder
+    subtitle?: SortOrderInput | SortOrder
+    viewAllLabel?: SortOrderInput | SortOrder
+    viewAllRoute?: SortOrderInput | SortOrder
+    viewAllQuery?: SortOrderInput | SortOrder
+    ctaQuery?: SortOrderInput | SortOrder
+    accentColor?: SortOrder
+    badgeIcon?: SortOrderInput | SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    items?: HomeSectionItemOrderByRelationAggregateInput
+  }
+
+  export type HomeSectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: HomeSectionWhereInput | HomeSectionWhereInput[]
+    OR?: HomeSectionWhereInput[]
+    NOT?: HomeSectionWhereInput | HomeSectionWhereInput[]
+    layoutType?: StringFilter<"HomeSection"> | string
+    title?: StringFilter<"HomeSection"> | string
+    subtitle?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllLabel?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllRoute?: StringNullableFilter<"HomeSection"> | string | null
+    viewAllQuery?: StringNullableFilter<"HomeSection"> | string | null
+    ctaQuery?: StringNullableFilter<"HomeSection"> | string | null
+    accentColor?: StringFilter<"HomeSection"> | string
+    badgeIcon?: StringNullableFilter<"HomeSection"> | string | null
+    displayOrder?: IntFilter<"HomeSection"> | number
+    isActive?: BoolFilter<"HomeSection"> | boolean
+    createdAt?: DateTimeFilter<"HomeSection"> | Date | string
+    updatedAt?: DateTimeFilter<"HomeSection"> | Date | string
+    items?: HomeSectionItemListRelationFilter
+  }, "id" | "key">
+
+  export type HomeSectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    layoutType?: SortOrder
+    title?: SortOrder
+    subtitle?: SortOrderInput | SortOrder
+    viewAllLabel?: SortOrderInput | SortOrder
+    viewAllRoute?: SortOrderInput | SortOrder
+    viewAllQuery?: SortOrderInput | SortOrder
+    ctaQuery?: SortOrderInput | SortOrder
+    accentColor?: SortOrder
+    badgeIcon?: SortOrderInput | SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HomeSectionCountOrderByAggregateInput
+    _avg?: HomeSectionAvgOrderByAggregateInput
+    _max?: HomeSectionMaxOrderByAggregateInput
+    _min?: HomeSectionMinOrderByAggregateInput
+    _sum?: HomeSectionSumOrderByAggregateInput
+  }
+
+  export type HomeSectionScalarWhereWithAggregatesInput = {
+    AND?: HomeSectionScalarWhereWithAggregatesInput | HomeSectionScalarWhereWithAggregatesInput[]
+    OR?: HomeSectionScalarWhereWithAggregatesInput[]
+    NOT?: HomeSectionScalarWhereWithAggregatesInput | HomeSectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HomeSection"> | string
+    key?: StringWithAggregatesFilter<"HomeSection"> | string
+    layoutType?: StringWithAggregatesFilter<"HomeSection"> | string
+    title?: StringWithAggregatesFilter<"HomeSection"> | string
+    subtitle?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    viewAllLabel?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    viewAllRoute?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    viewAllQuery?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    ctaQuery?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    accentColor?: StringWithAggregatesFilter<"HomeSection"> | string
+    badgeIcon?: StringNullableWithAggregatesFilter<"HomeSection"> | string | null
+    displayOrder?: IntWithAggregatesFilter<"HomeSection"> | number
+    isActive?: BoolWithAggregatesFilter<"HomeSection"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"HomeSection"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HomeSection"> | Date | string
+  }
+
+  export type HomeSectionItemWhereInput = {
+    AND?: HomeSectionItemWhereInput | HomeSectionItemWhereInput[]
+    OR?: HomeSectionItemWhereInput[]
+    NOT?: HomeSectionItemWhereInput | HomeSectionItemWhereInput[]
+    id?: StringFilter<"HomeSectionItem"> | string
+    sectionId?: StringFilter<"HomeSectionItem"> | string
+    label?: StringFilter<"HomeSectionItem"> | string
+    query?: StringFilter<"HomeSectionItem"> | string
+    bgColor?: StringFilter<"HomeSectionItem"> | string
+    visualType?: StringFilter<"HomeSectionItem"> | string
+    visualKey?: StringNullableFilter<"HomeSectionItem"> | string | null
+    imageUrl?: StringNullableFilter<"HomeSectionItem"> | string | null
+    displayOrder?: IntFilter<"HomeSectionItem"> | number
+    isActive?: BoolFilter<"HomeSectionItem"> | boolean
+    createdAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+    updatedAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+    section?: XOR<HomeSectionRelationFilter, HomeSectionWhereInput>
+  }
+
+  export type HomeSectionItemOrderByWithRelationInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    label?: SortOrder
+    query?: SortOrder
+    bgColor?: SortOrder
+    visualType?: SortOrder
+    visualKey?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    section?: HomeSectionOrderByWithRelationInput
+  }
+
+  export type HomeSectionItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: HomeSectionItemWhereInput | HomeSectionItemWhereInput[]
+    OR?: HomeSectionItemWhereInput[]
+    NOT?: HomeSectionItemWhereInput | HomeSectionItemWhereInput[]
+    sectionId?: StringFilter<"HomeSectionItem"> | string
+    label?: StringFilter<"HomeSectionItem"> | string
+    query?: StringFilter<"HomeSectionItem"> | string
+    bgColor?: StringFilter<"HomeSectionItem"> | string
+    visualType?: StringFilter<"HomeSectionItem"> | string
+    visualKey?: StringNullableFilter<"HomeSectionItem"> | string | null
+    imageUrl?: StringNullableFilter<"HomeSectionItem"> | string | null
+    displayOrder?: IntFilter<"HomeSectionItem"> | number
+    isActive?: BoolFilter<"HomeSectionItem"> | boolean
+    createdAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+    updatedAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+    section?: XOR<HomeSectionRelationFilter, HomeSectionWhereInput>
+  }, "id">
+
+  export type HomeSectionItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    label?: SortOrder
+    query?: SortOrder
+    bgColor?: SortOrder
+    visualType?: SortOrder
+    visualKey?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: HomeSectionItemCountOrderByAggregateInput
+    _avg?: HomeSectionItemAvgOrderByAggregateInput
+    _max?: HomeSectionItemMaxOrderByAggregateInput
+    _min?: HomeSectionItemMinOrderByAggregateInput
+    _sum?: HomeSectionItemSumOrderByAggregateInput
+  }
+
+  export type HomeSectionItemScalarWhereWithAggregatesInput = {
+    AND?: HomeSectionItemScalarWhereWithAggregatesInput | HomeSectionItemScalarWhereWithAggregatesInput[]
+    OR?: HomeSectionItemScalarWhereWithAggregatesInput[]
+    NOT?: HomeSectionItemScalarWhereWithAggregatesInput | HomeSectionItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    sectionId?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    label?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    query?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    bgColor?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    visualType?: StringWithAggregatesFilter<"HomeSectionItem"> | string
+    visualKey?: StringNullableWithAggregatesFilter<"HomeSectionItem"> | string | null
+    imageUrl?: StringNullableWithAggregatesFilter<"HomeSectionItem"> | string | null
+    displayOrder?: IntWithAggregatesFilter<"HomeSectionItem"> | number
+    isActive?: BoolWithAggregatesFilter<"HomeSectionItem"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"HomeSectionItem"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"HomeSectionItem"> | Date | string
+  }
+
+  export type MarketplaceCategoryWhereInput = {
+    AND?: MarketplaceCategoryWhereInput | MarketplaceCategoryWhereInput[]
+    OR?: MarketplaceCategoryWhereInput[]
+    NOT?: MarketplaceCategoryWhereInput | MarketplaceCategoryWhereInput[]
+    id?: StringFilter<"MarketplaceCategory"> | string
+    name?: StringFilter<"MarketplaceCategory"> | string
+    code?: StringFilter<"MarketplaceCategory"> | string
+    emoji?: StringFilter<"MarketplaceCategory"> | string
+    imageUrl?: StringNullableFilter<"MarketplaceCategory"> | string | null
+    bgColor?: StringFilter<"MarketplaceCategory"> | string
+    description?: StringNullableFilter<"MarketplaceCategory"> | string | null
+    commissionPct?: FloatFilter<"MarketplaceCategory"> | number
+    gstSlabPct?: FloatFilter<"MarketplaceCategory"> | number
+    showOnHome?: BoolFilter<"MarketplaceCategory"> | boolean
+    displayOrder?: IntFilter<"MarketplaceCategory"> | number
+    status?: StringFilter<"MarketplaceCategory"> | string
+    createdAt?: DateTimeFilter<"MarketplaceCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketplaceCategory"> | Date | string
+  }
+
+  export type MarketplaceCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    emoji?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    bgColor?: SortOrder
+    description?: SortOrderInput | SortOrder
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    showOnHome?: SortOrder
+    displayOrder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketplaceCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    name?: string
+    code?: string
+    AND?: MarketplaceCategoryWhereInput | MarketplaceCategoryWhereInput[]
+    OR?: MarketplaceCategoryWhereInput[]
+    NOT?: MarketplaceCategoryWhereInput | MarketplaceCategoryWhereInput[]
+    emoji?: StringFilter<"MarketplaceCategory"> | string
+    imageUrl?: StringNullableFilter<"MarketplaceCategory"> | string | null
+    bgColor?: StringFilter<"MarketplaceCategory"> | string
+    description?: StringNullableFilter<"MarketplaceCategory"> | string | null
+    commissionPct?: FloatFilter<"MarketplaceCategory"> | number
+    gstSlabPct?: FloatFilter<"MarketplaceCategory"> | number
+    showOnHome?: BoolFilter<"MarketplaceCategory"> | boolean
+    displayOrder?: IntFilter<"MarketplaceCategory"> | number
+    status?: StringFilter<"MarketplaceCategory"> | string
+    createdAt?: DateTimeFilter<"MarketplaceCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"MarketplaceCategory"> | Date | string
+  }, "id" | "name" | "code">
+
+  export type MarketplaceCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    emoji?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    bgColor?: SortOrder
+    description?: SortOrderInput | SortOrder
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    showOnHome?: SortOrder
+    displayOrder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MarketplaceCategoryCountOrderByAggregateInput
+    _avg?: MarketplaceCategoryAvgOrderByAggregateInput
+    _max?: MarketplaceCategoryMaxOrderByAggregateInput
+    _min?: MarketplaceCategoryMinOrderByAggregateInput
+    _sum?: MarketplaceCategorySumOrderByAggregateInput
+  }
+
+  export type MarketplaceCategoryScalarWhereWithAggregatesInput = {
+    AND?: MarketplaceCategoryScalarWhereWithAggregatesInput | MarketplaceCategoryScalarWhereWithAggregatesInput[]
+    OR?: MarketplaceCategoryScalarWhereWithAggregatesInput[]
+    NOT?: MarketplaceCategoryScalarWhereWithAggregatesInput | MarketplaceCategoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    name?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    code?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    emoji?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    imageUrl?: StringNullableWithAggregatesFilter<"MarketplaceCategory"> | string | null
+    bgColor?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    description?: StringNullableWithAggregatesFilter<"MarketplaceCategory"> | string | null
+    commissionPct?: FloatWithAggregatesFilter<"MarketplaceCategory"> | number
+    gstSlabPct?: FloatWithAggregatesFilter<"MarketplaceCategory"> | number
+    showOnHome?: BoolWithAggregatesFilter<"MarketplaceCategory"> | boolean
+    displayOrder?: IntWithAggregatesFilter<"MarketplaceCategory"> | number
+    status?: StringWithAggregatesFilter<"MarketplaceCategory"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MarketplaceCategory"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MarketplaceCategory"> | Date | string
   }
 
   export type MerchantCreateInput = {
@@ -18306,6 +22133,359 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HomeSectionCreateInput = {
+    id?: string
+    key: string
+    layoutType?: string
+    title: string
+    subtitle?: string | null
+    viewAllLabel?: string | null
+    viewAllRoute?: string | null
+    viewAllQuery?: string | null
+    ctaQuery?: string | null
+    accentColor?: string
+    badgeIcon?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: HomeSectionItemCreateNestedManyWithoutSectionInput
+  }
+
+  export type HomeSectionUncheckedCreateInput = {
+    id?: string
+    key: string
+    layoutType?: string
+    title: string
+    subtitle?: string | null
+    viewAllLabel?: string | null
+    viewAllRoute?: string | null
+    viewAllQuery?: string | null
+    ctaQuery?: string | null
+    accentColor?: string
+    badgeIcon?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: HomeSectionItemUncheckedCreateNestedManyWithoutSectionInput
+  }
+
+  export type HomeSectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: HomeSectionItemUpdateManyWithoutSectionNestedInput
+  }
+
+  export type HomeSectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: HomeSectionItemUncheckedUpdateManyWithoutSectionNestedInput
+  }
+
+  export type HomeSectionCreateManyInput = {
+    id?: string
+    key: string
+    layoutType?: string
+    title: string
+    subtitle?: string | null
+    viewAllLabel?: string | null
+    viewAllRoute?: string | null
+    viewAllQuery?: string | null
+    ctaQuery?: string | null
+    accentColor?: string
+    badgeIcon?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionItemCreateInput = {
+    id?: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    section: HomeSectionCreateNestedOneWithoutItemsInput
+  }
+
+  export type HomeSectionItemUncheckedCreateInput = {
+    id?: string
+    sectionId: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    section?: HomeSectionUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type HomeSectionItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionItemCreateManyInput = {
+    id?: string
+    sectionId: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionId?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketplaceCategoryCreateInput = {
+    id?: string
+    name: string
+    code: string
+    emoji?: string
+    imageUrl?: string | null
+    bgColor?: string
+    description?: string | null
+    commissionPct?: number
+    gstSlabPct?: number
+    showOnHome?: boolean
+    displayOrder?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketplaceCategoryUncheckedCreateInput = {
+    id?: string
+    name: string
+    code: string
+    emoji?: string
+    imageUrl?: string | null
+    bgColor?: string
+    description?: string | null
+    commissionPct?: number
+    gstSlabPct?: number
+    showOnHome?: boolean
+    displayOrder?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketplaceCategoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bgColor?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPct?: FloatFieldUpdateOperationsInput | number
+    gstSlabPct?: FloatFieldUpdateOperationsInput | number
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketplaceCategoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bgColor?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPct?: FloatFieldUpdateOperationsInput | number
+    gstSlabPct?: FloatFieldUpdateOperationsInput | number
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketplaceCategoryCreateManyInput = {
+    id?: string
+    name: string
+    code: string
+    emoji?: string
+    imageUrl?: string | null
+    bgColor?: string
+    description?: string | null
+    commissionPct?: number
+    gstSlabPct?: number
+    showOnHome?: boolean
+    displayOrder?: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MarketplaceCategoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bgColor?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPct?: FloatFieldUpdateOperationsInput | number
+    gstSlabPct?: FloatFieldUpdateOperationsInput | number
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MarketplaceCategoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    emoji?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    bgColor?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPct?: FloatFieldUpdateOperationsInput | number
+    gstSlabPct?: FloatFieldUpdateOperationsInput | number
+    showOnHome?: BoolFieldUpdateOperationsInput | boolean
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19428,6 +23608,199 @@ export namespace Prisma {
     impressionCount?: SortOrder
   }
 
+  export type HomeSectionItemListRelationFilter = {
+    every?: HomeSectionItemWhereInput
+    some?: HomeSectionItemWhereInput
+    none?: HomeSectionItemWhereInput
+  }
+
+  export type HomeSectionItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type HomeSectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    layoutType?: SortOrder
+    title?: SortOrder
+    subtitle?: SortOrder
+    viewAllLabel?: SortOrder
+    viewAllRoute?: SortOrder
+    viewAllQuery?: SortOrder
+    ctaQuery?: SortOrder
+    accentColor?: SortOrder
+    badgeIcon?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionAvgOrderByAggregateInput = {
+    displayOrder?: SortOrder
+  }
+
+  export type HomeSectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    layoutType?: SortOrder
+    title?: SortOrder
+    subtitle?: SortOrder
+    viewAllLabel?: SortOrder
+    viewAllRoute?: SortOrder
+    viewAllQuery?: SortOrder
+    ctaQuery?: SortOrder
+    accentColor?: SortOrder
+    badgeIcon?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    layoutType?: SortOrder
+    title?: SortOrder
+    subtitle?: SortOrder
+    viewAllLabel?: SortOrder
+    viewAllRoute?: SortOrder
+    viewAllQuery?: SortOrder
+    ctaQuery?: SortOrder
+    accentColor?: SortOrder
+    badgeIcon?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionSumOrderByAggregateInput = {
+    displayOrder?: SortOrder
+  }
+
+  export type HomeSectionRelationFilter = {
+    is?: HomeSectionWhereInput
+    isNot?: HomeSectionWhereInput
+  }
+
+  export type HomeSectionItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    label?: SortOrder
+    query?: SortOrder
+    bgColor?: SortOrder
+    visualType?: SortOrder
+    visualKey?: SortOrder
+    imageUrl?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionItemAvgOrderByAggregateInput = {
+    displayOrder?: SortOrder
+  }
+
+  export type HomeSectionItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    label?: SortOrder
+    query?: SortOrder
+    bgColor?: SortOrder
+    visualType?: SortOrder
+    visualKey?: SortOrder
+    imageUrl?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    sectionId?: SortOrder
+    label?: SortOrder
+    query?: SortOrder
+    bgColor?: SortOrder
+    visualType?: SortOrder
+    visualKey?: SortOrder
+    imageUrl?: SortOrder
+    displayOrder?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type HomeSectionItemSumOrderByAggregateInput = {
+    displayOrder?: SortOrder
+  }
+
+  export type MarketplaceCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    emoji?: SortOrder
+    imageUrl?: SortOrder
+    bgColor?: SortOrder
+    description?: SortOrder
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    showOnHome?: SortOrder
+    displayOrder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketplaceCategoryAvgOrderByAggregateInput = {
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    displayOrder?: SortOrder
+  }
+
+  export type MarketplaceCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    emoji?: SortOrder
+    imageUrl?: SortOrder
+    bgColor?: SortOrder
+    description?: SortOrder
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    showOnHome?: SortOrder
+    displayOrder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketplaceCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    emoji?: SortOrder
+    imageUrl?: SortOrder
+    bgColor?: SortOrder
+    description?: SortOrder
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    showOnHome?: SortOrder
+    displayOrder?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MarketplaceCategorySumOrderByAggregateInput = {
+    commissionPct?: SortOrder
+    gstSlabPct?: SortOrder
+    displayOrder?: SortOrder
+  }
+
   export type OutletCreateNestedManyWithoutMerchantInput = {
     create?: XOR<OutletCreateWithoutMerchantInput, OutletUncheckedCreateWithoutMerchantInput> | OutletCreateWithoutMerchantInput[] | OutletUncheckedCreateWithoutMerchantInput[]
     connectOrCreate?: OutletCreateOrConnectWithoutMerchantInput | OutletCreateOrConnectWithoutMerchantInput[]
@@ -19904,6 +24277,62 @@ export namespace Prisma {
     delete?: PlatformCityWhereInput | boolean
     connect?: PlatformCityWhereUniqueInput
     update?: XOR<XOR<PlatformCityUpdateToOneWithWhereWithoutLocalitiesInput, PlatformCityUpdateWithoutLocalitiesInput>, PlatformCityUncheckedUpdateWithoutLocalitiesInput>
+  }
+
+  export type HomeSectionItemCreateNestedManyWithoutSectionInput = {
+    create?: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput> | HomeSectionItemCreateWithoutSectionInput[] | HomeSectionItemUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: HomeSectionItemCreateOrConnectWithoutSectionInput | HomeSectionItemCreateOrConnectWithoutSectionInput[]
+    createMany?: HomeSectionItemCreateManySectionInputEnvelope
+    connect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+  }
+
+  export type HomeSectionItemUncheckedCreateNestedManyWithoutSectionInput = {
+    create?: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput> | HomeSectionItemCreateWithoutSectionInput[] | HomeSectionItemUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: HomeSectionItemCreateOrConnectWithoutSectionInput | HomeSectionItemCreateOrConnectWithoutSectionInput[]
+    createMany?: HomeSectionItemCreateManySectionInputEnvelope
+    connect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+  }
+
+  export type HomeSectionItemUpdateManyWithoutSectionNestedInput = {
+    create?: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput> | HomeSectionItemCreateWithoutSectionInput[] | HomeSectionItemUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: HomeSectionItemCreateOrConnectWithoutSectionInput | HomeSectionItemCreateOrConnectWithoutSectionInput[]
+    upsert?: HomeSectionItemUpsertWithWhereUniqueWithoutSectionInput | HomeSectionItemUpsertWithWhereUniqueWithoutSectionInput[]
+    createMany?: HomeSectionItemCreateManySectionInputEnvelope
+    set?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    disconnect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    delete?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    connect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    update?: HomeSectionItemUpdateWithWhereUniqueWithoutSectionInput | HomeSectionItemUpdateWithWhereUniqueWithoutSectionInput[]
+    updateMany?: HomeSectionItemUpdateManyWithWhereWithoutSectionInput | HomeSectionItemUpdateManyWithWhereWithoutSectionInput[]
+    deleteMany?: HomeSectionItemScalarWhereInput | HomeSectionItemScalarWhereInput[]
+  }
+
+  export type HomeSectionItemUncheckedUpdateManyWithoutSectionNestedInput = {
+    create?: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput> | HomeSectionItemCreateWithoutSectionInput[] | HomeSectionItemUncheckedCreateWithoutSectionInput[]
+    connectOrCreate?: HomeSectionItemCreateOrConnectWithoutSectionInput | HomeSectionItemCreateOrConnectWithoutSectionInput[]
+    upsert?: HomeSectionItemUpsertWithWhereUniqueWithoutSectionInput | HomeSectionItemUpsertWithWhereUniqueWithoutSectionInput[]
+    createMany?: HomeSectionItemCreateManySectionInputEnvelope
+    set?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    disconnect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    delete?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    connect?: HomeSectionItemWhereUniqueInput | HomeSectionItemWhereUniqueInput[]
+    update?: HomeSectionItemUpdateWithWhereUniqueWithoutSectionInput | HomeSectionItemUpdateWithWhereUniqueWithoutSectionInput[]
+    updateMany?: HomeSectionItemUpdateManyWithWhereWithoutSectionInput | HomeSectionItemUpdateManyWithWhereWithoutSectionInput[]
+    deleteMany?: HomeSectionItemScalarWhereInput | HomeSectionItemScalarWhereInput[]
+  }
+
+  export type HomeSectionCreateNestedOneWithoutItemsInput = {
+    create?: XOR<HomeSectionCreateWithoutItemsInput, HomeSectionUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: HomeSectionCreateOrConnectWithoutItemsInput
+    connect?: HomeSectionWhereUniqueInput
+  }
+
+  export type HomeSectionUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<HomeSectionCreateWithoutItemsInput, HomeSectionUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: HomeSectionCreateOrConnectWithoutItemsInput
+    upsert?: HomeSectionUpsertWithoutItemsInput
+    connect?: HomeSectionWhereUniqueInput
+    update?: XOR<XOR<HomeSectionUpdateToOneWithWhereWithoutItemsInput, HomeSectionUpdateWithoutItemsInput>, HomeSectionUncheckedUpdateWithoutItemsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -21922,6 +26351,166 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HomeSectionItemCreateWithoutSectionInput = {
+    id?: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionItemUncheckedCreateWithoutSectionInput = {
+    id?: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionItemCreateOrConnectWithoutSectionInput = {
+    where: HomeSectionItemWhereUniqueInput
+    create: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput>
+  }
+
+  export type HomeSectionItemCreateManySectionInputEnvelope = {
+    data: HomeSectionItemCreateManySectionInput | HomeSectionItemCreateManySectionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type HomeSectionItemUpsertWithWhereUniqueWithoutSectionInput = {
+    where: HomeSectionItemWhereUniqueInput
+    update: XOR<HomeSectionItemUpdateWithoutSectionInput, HomeSectionItemUncheckedUpdateWithoutSectionInput>
+    create: XOR<HomeSectionItemCreateWithoutSectionInput, HomeSectionItemUncheckedCreateWithoutSectionInput>
+  }
+
+  export type HomeSectionItemUpdateWithWhereUniqueWithoutSectionInput = {
+    where: HomeSectionItemWhereUniqueInput
+    data: XOR<HomeSectionItemUpdateWithoutSectionInput, HomeSectionItemUncheckedUpdateWithoutSectionInput>
+  }
+
+  export type HomeSectionItemUpdateManyWithWhereWithoutSectionInput = {
+    where: HomeSectionItemScalarWhereInput
+    data: XOR<HomeSectionItemUpdateManyMutationInput, HomeSectionItemUncheckedUpdateManyWithoutSectionInput>
+  }
+
+  export type HomeSectionItemScalarWhereInput = {
+    AND?: HomeSectionItemScalarWhereInput | HomeSectionItemScalarWhereInput[]
+    OR?: HomeSectionItemScalarWhereInput[]
+    NOT?: HomeSectionItemScalarWhereInput | HomeSectionItemScalarWhereInput[]
+    id?: StringFilter<"HomeSectionItem"> | string
+    sectionId?: StringFilter<"HomeSectionItem"> | string
+    label?: StringFilter<"HomeSectionItem"> | string
+    query?: StringFilter<"HomeSectionItem"> | string
+    bgColor?: StringFilter<"HomeSectionItem"> | string
+    visualType?: StringFilter<"HomeSectionItem"> | string
+    visualKey?: StringNullableFilter<"HomeSectionItem"> | string | null
+    imageUrl?: StringNullableFilter<"HomeSectionItem"> | string | null
+    displayOrder?: IntFilter<"HomeSectionItem"> | number
+    isActive?: BoolFilter<"HomeSectionItem"> | boolean
+    createdAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+    updatedAt?: DateTimeFilter<"HomeSectionItem"> | Date | string
+  }
+
+  export type HomeSectionCreateWithoutItemsInput = {
+    id?: string
+    key: string
+    layoutType?: string
+    title: string
+    subtitle?: string | null
+    viewAllLabel?: string | null
+    viewAllRoute?: string | null
+    viewAllQuery?: string | null
+    ctaQuery?: string | null
+    accentColor?: string
+    badgeIcon?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionUncheckedCreateWithoutItemsInput = {
+    id?: string
+    key: string
+    layoutType?: string
+    title: string
+    subtitle?: string | null
+    viewAllLabel?: string | null
+    viewAllRoute?: string | null
+    viewAllQuery?: string | null
+    ctaQuery?: string | null
+    accentColor?: string
+    badgeIcon?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionCreateOrConnectWithoutItemsInput = {
+    where: HomeSectionWhereUniqueInput
+    create: XOR<HomeSectionCreateWithoutItemsInput, HomeSectionUncheckedCreateWithoutItemsInput>
+  }
+
+  export type HomeSectionUpsertWithoutItemsInput = {
+    update: XOR<HomeSectionUpdateWithoutItemsInput, HomeSectionUncheckedUpdateWithoutItemsInput>
+    create: XOR<HomeSectionCreateWithoutItemsInput, HomeSectionUncheckedCreateWithoutItemsInput>
+    where?: HomeSectionWhereInput
+  }
+
+  export type HomeSectionUpdateToOneWithWhereWithoutItemsInput = {
+    where?: HomeSectionWhereInput
+    data: XOR<HomeSectionUpdateWithoutItemsInput, HomeSectionUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type HomeSectionUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionUncheckedUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    layoutType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    viewAllQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaQuery?: NullableStringFieldUpdateOperationsInput | string | null
+    accentColor?: StringFieldUpdateOperationsInput | string
+    badgeIcon?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OutletCreateManyMerchantInput = {
     id?: string
     name: string
@@ -22278,6 +26867,62 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type HomeSectionItemCreateManySectionInput = {
+    id?: string
+    label: string
+    query: string
+    bgColor?: string
+    visualType?: string
+    visualKey?: string | null
+    imageUrl?: string | null
+    displayOrder?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type HomeSectionItemUpdateWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionItemUncheckedUpdateWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type HomeSectionItemUncheckedUpdateManyWithoutSectionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    query?: StringFieldUpdateOperationsInput | string
+    bgColor?: StringFieldUpdateOperationsInput | string
+    visualType?: StringFieldUpdateOperationsInput | string
+    visualKey?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    displayOrder?: IntFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -22299,6 +26944,10 @@ export namespace Prisma {
      * @deprecated Use PlatformCityCountOutputTypeDefaultArgs instead
      */
     export type PlatformCityCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCityCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use HomeSectionCountOutputTypeDefaultArgs instead
+     */
+    export type HomeSectionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HomeSectionCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use MerchantDefaultArgs instead
      */
@@ -22347,6 +26996,18 @@ export namespace Prisma {
      * @deprecated Use MarketingBannerDefaultArgs instead
      */
     export type MarketingBannerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MarketingBannerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use HomeSectionDefaultArgs instead
+     */
+    export type HomeSectionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HomeSectionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use HomeSectionItemDefaultArgs instead
+     */
+    export type HomeSectionItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = HomeSectionItemDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MarketplaceCategoryDefaultArgs instead
+     */
+    export type MarketplaceCategoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MarketplaceCategoryDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany
