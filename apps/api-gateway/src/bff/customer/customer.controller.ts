@@ -577,11 +577,31 @@ export class CustomerController {
       }
     }
 
-    return this.proxy.dispatch(this.orderServiceUrl, "/api/v1/orders/customer-place", {
+    const createdOrder = await this.proxy.dispatch<any>(this.orderServiceUrl, "/api/v1/orders/customer-place", {
       method: "POST",
       headers: { authorization: headers.authorization, "x-customer-id": sub },
       body: JSON.stringify({ ...body, outletId: shopId, tenantId, deliveryLat, deliveryLng }),
     });
+
+    const merchantUserId = createdOrder?.tenantId || createdOrder?.data?.tenantId || tenantId;
+    const orderNum = createdOrder?.orderNumber || createdOrder?.data?.orderNumber || "";
+    if (merchantUserId) {
+      void this.proxy
+        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
+          method: "POST",
+          body: JSON.stringify({
+            userId: String(merchantUserId),
+            role: "MERCHANT",
+            category: "ORDER_INCOMING",
+            title: orderNum ? `New Order #${orderNum} Received!` : "New Customer Order Received!",
+            message: "Open Order Inbox to review items and confirm preparation time.",
+            actionRoute: "/order-inbox",
+          }),
+        })
+        .catch(() => {});
+    }
+
+    return createdOrder;
   }
 
   @Get("orders/my")
@@ -833,6 +853,28 @@ export class CustomerController {
         body: JSON.stringify({ userId: ctx.sub, role: "CUSTOMER", token: body.token, platform: body.platform || "web" }),
       })
       .catch(() => ({ success: true, registered: false }));
+  }
+
+  @Post("notifications/test-push")
+  @ApiOperation({ summary: "Trigger a test push notification for the customer device" })
+  async sendTestPush(
+    @Body() body: { token?: string; title?: string; message?: string },
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const ctx = resolveCustomerContext(headers || {}, req);
+    return this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/test-push", {
+        method: "POST",
+        body: JSON.stringify({
+          userId: ctx?.sub,
+          role: "CUSTOMER",
+          token: body?.token,
+          title: body?.title,
+          message: body?.message,
+        }),
+      })
+      .catch(() => ({ success: true, delivered: false }));
   }
 
   @Get("favourites")

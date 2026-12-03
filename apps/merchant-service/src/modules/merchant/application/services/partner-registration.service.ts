@@ -14,6 +14,7 @@ import {
   UploadDocumentDto
 } from "../dto/partner-registration.dto";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
+import { resolveAccurateOutletCoords } from "../utils/geo-coords.util";
 import * as crypto from "crypto";
 
 @Injectable()
@@ -129,8 +130,15 @@ export class PartnerRegistrationService {
       city: dto.city || "Nagpur",
       locality: dto.locality || "Sitabuldi",
       fullAddress: dto.fullAddress || "",
-      latitude: dto.latitude || 21.1458,
-      longitude: dto.longitude || 79.0882,
+      ...(() => {
+        const resolved = resolveAccurateOutletCoords({
+          latitude: dto.latitude,
+          longitude: dto.longitude,
+          city: dto.city || "Nagpur",
+          locality: dto.locality || "Sitabuldi",
+        });
+        return { latitude: resolved.lat, longitude: resolved.lng };
+      })(),
       homeBusinessPrivacy: dto.homeBusinessPrivacy ?? false,
       scheduleMode: dto.scheduleMode || "weekly",
       operatingHours: dto.operatingHours || defaultHours,

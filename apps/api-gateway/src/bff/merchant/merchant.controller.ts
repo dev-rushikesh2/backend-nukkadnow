@@ -456,6 +456,24 @@ export class MerchantController {
       afterState: { status: "ACCEPTED", prepTimeMinutes: body?.prepTimeMinutes },
     });
 
+    const customerId = res?.customerId || res?.data?.customerId;
+    const orderNum = res?.orderNumber || res?.data?.orderNumber || id.slice(-6);
+    if (customerId) {
+      void this.proxy
+        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
+          method: "POST",
+          body: JSON.stringify({
+            userId: String(customerId),
+            role: "CUSTOMER",
+            category: "ORDER_UPDATE",
+            title: `Order #${orderNum} Accepted!`,
+            message: "The shop has accepted your order and started preparing it.",
+            actionRoute: `/orders/${id}`,
+          }),
+        })
+        .catch(() => {});
+    }
+
     return res;
   }
 
@@ -479,6 +497,24 @@ export class MerchantController {
       targetLabel: `Order ${id.slice(-8)}`,
       afterState: { status: "READY" },
     });
+
+    const customerId = res?.customerId || res?.data?.customerId;
+    const orderNum = res?.orderNumber || res?.data?.orderNumber || id.slice(-6);
+    if (customerId) {
+      void this.proxy
+        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
+          method: "POST",
+          body: JSON.stringify({
+            userId: String(customerId),
+            role: "CUSTOMER",
+            category: "ORDER_READY",
+            title: `Order #${orderNum} Ready!`,
+            message: "Your order is packed and ready for pickup or dispatch.",
+            actionRoute: `/orders/${id}`,
+          }),
+        })
+        .catch(() => {});
+    }
 
     return res;
   }
@@ -504,6 +540,25 @@ export class MerchantController {
       targetLabel: `Order ${id.slice(-8)}`,
       afterState: { status: body?.status },
     });
+
+    const customerId = res?.customerId || res?.data?.customerId;
+    const orderNum = res?.orderNumber || res?.data?.orderNumber || id.slice(-6);
+    const nextStatus = String(body?.status || "").replace(/_/g, " ");
+    if (customerId && nextStatus) {
+      void this.proxy
+        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
+          method: "POST",
+          body: JSON.stringify({
+            userId: String(customerId),
+            role: "CUSTOMER",
+            category: "ORDER_UPDATE",
+            title: `Order #${orderNum}: ${nextStatus}`,
+            message: `Your order status is now ${nextStatus}.`,
+            actionRoute: `/orders/${id}`,
+          }),
+        })
+        .catch(() => {});
+    }
 
     return res;
   }
@@ -1211,6 +1266,68 @@ export class MerchantController {
         }
       )
       .catch(() => []);
+  }
+
+  @Post("notifications/register-token")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Register merchant web/mobile push device token" })
+  async registerPushToken(
+    @Body() body: { token?: string; platform?: string },
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    if (!body?.token || !tenantId) {
+      return { success: true, registered: false };
+    }
+    return this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/device-tokens", {
+        method: "POST",
+        body: JSON.stringify({
+          userId: tenantId,
+          role: "MERCHANT",
+          token: body.token,
+          platform: body.platform || "web",
+        }),
+      })
+      .catch(() => ({ success: true, registered: false }));
+  }
+
+  @Post("notifications/test-push")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Dispatch a test push notification for the merchant device" })
+  async sendMerchantTestPush(
+    @Body() body: { token?: string; title?: string; message?: string },
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    return this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/test-push", {
+        method: "POST",
+        body: JSON.stringify({
+          userId: tenantId,
+          role: "MERCHANT",
+          token: body?.token,
+          title: body?.title || "NukkadNow Merchant Alert 🔔",
+          message: body?.message || "Your Merchant Push Alerts are connected!",
+        }),
+      })
+      .catch(() => ({ success: true, delivered: false }));
+  }
+
+  @Patch("notifications/read-all")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Mark all merchant notifications as read" })
+  async markNotificationsReadAll(@Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    await this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/read-all", {
+        method: "PATCH",
+        body: JSON.stringify({ userId: tenantId, role: "MERCHANT" }),
+      })
+      .catch(() => {});
+    return { success: true };
   }
 
   @Get("variants")

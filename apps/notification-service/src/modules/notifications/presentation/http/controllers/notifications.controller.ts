@@ -3,6 +3,7 @@ import { ApiTags, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import { NotificationService } from "../../../application/services/notification.service";
 import { CreateTemplateDto, SendNotificationDto } from "../../../application/dto/notification.dto";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
+import { FcmPushAdapter } from "../../../infrastructure/external-clients/fcm-push.adapter";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
 
 @ApiTags("Notifications & Messaging")
@@ -10,8 +11,57 @@ import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
 export class NotificationsController {
   constructor(
     private readonly notifService: NotificationService,
-    private readonly prisma: PrismaService
+    private readonly prisma: PrismaService,
+    private readonly fcmPush: FcmPushAdapter
   ) {}
+
+  private async dispatchPushTokens(params: {
+    userId?: string;
+    role?: string;
+    title: string;
+    body: string;
+    data?: Record<string, string>;
+    explicitToken?: string;
+  }) {
+    const tokensSet = new Set<string>();
+    if (params.explicitToken) {
+      tokensSet.add(params.explicitToken);
+    }
+
+    const where: any = {};
+    if (params.userId) where.userId = params.userId;
+    if (params.role && params.role !== "ALL") where.role = params.role.toUpperCase();
+
+    if (params.userId || params.role) {
+      const stored = await this.prisma.pushDeviceToken
+        .findMany({
+          where,
+          orderBy: { updatedAt: "desc" },
+          take: 50,
+        })
+        .catch(() => []);
+      for (const row of stored) {
+        if (row?.token) tokensSet.add(row.token);
+      }
+    }
+
+    let sent = 0;
+    let lastProvider = "FCM_NONE";
+    for (const token of tokensSet) {
+      const res = await this.fcmPush
+        .sendPush({
+          token,
+          title: params.title,
+          body: params.body,
+          data: params.data,
+        })
+        .catch((err: any) => ({ success: false, provider: "FIREBASE_FCM", error: err?.message }));
+      lastProvider = res?.provider || lastProvider;
+      if (res?.success) sent++;
+    }
+
+    return { attempted: tokensSet.size, sent, provider: lastProvider };
+  }
 
   @Post("admin/broadcast")
   @ApiOperation({ summary: "Admin: Send a platform-wide broadcast notification" })
@@ -37,13 +87,16 @@ export class NotificationsController {
           ? "CUSTOMER"
           : "ALL";
 
+    const title = body?.title || "Platform Announcement";
+    const message = body?.message || "";
+
     const job = await this.prisma.notificationJob.create({
       data: {
         id: UniqueIdentifier.generateV7(),
         recipient: body?.audience || "ALL_PLATFORM_USERS",
         role,
-        title: body?.title || "Platform Announcement",
-        message: body?.message || "",
+        title,
+        message,
         channel: (body?.channel || "PUSH").toUpperCase(),
         templateId: template.id,
         cityCode: body?.cityCode || "GLOBAL",
@@ -52,7 +105,131 @@ export class NotificationsController {
       },
     });
 
-    return { success: true, data: job };
+    const pushSummary = await this.dispatchPushTokens({
+      role,
+      title,
+      body: message || title,
+      data: {
+        jobId: job.id,
+        category: "BROADCAST",
+        actionRoute: role === "MERCHANT" ? "/notifications" : "/notifications",
+      },
+    });
+
+    return { success: true, data: { ...job, pushSummary } };
+  }
+
+  @Post("test-push")
+  @ApiOperation({ summary: "Send a test push notification to user or merchant device" })
+  async testPush(
+    @Body() body: { userId?: string; role?: string; token?: string; title?: string; message?: string }
+  ) {
+    const role = (body?.role || "CUSTOMER").toUpperCase();
+    const title = body?.title || "NukkadNow Push Test 🔔";
+    const message = body?.message || "Your real-time push notifications are working!";
+
+    const template = await this.prisma.notificationTemplate.upsert({
+      where: { code: "SYSTEM_TEST_PUSH" },
+      create: {
+        id: UniqueIdentifier.generateV7(),
+        code: "SYSTEM_TEST_PUSH",
+        channel: "PUSH",
+        templateBody: message,
+      },
+      update: {},
+    });
+
+    const job = await this.prisma.notificationJob.create({
+      data: {
+        id: UniqueIdentifier.generateV7(),
+        recipient: body?.userId || body?.token || role,
+        userId: body?.userId || null,
+        role,
+        title,
+        message,
+        channel: "PUSH",
+        templateId: template.id,
+        cityCode: "GLOBAL",
+        status: "DISPATCHED",
+        sentAt: new Date(),
+      },
+    });
+
+    const pushSummary = await this.dispatchPushTokens({
+      userId: body?.userId,
+      role,
+      explicitToken: body?.token,
+      title,
+      body: message,
+      data: {
+        jobId: job.id,
+        category: "TEST_PUSH",
+        actionRoute: "/notifications",
+      },
+    });
+
+    return { success: true, data: { jobId: job.id, ...pushSummary } };
+  }
+
+  @Post("send-user-push")
+  @ApiOperation({ summary: "Internal: Persist notification feed item and dispatch FCM push to target user/merchant" })
+  async sendUserPush(
+    @Body()
+    body: {
+      userId?: string;
+      role?: string;
+      title: string;
+      message: string;
+      category?: string;
+      actionRoute?: string;
+      data?: Record<string, string>;
+    }
+  ) {
+    const role = (body?.role || "CUSTOMER").toUpperCase();
+    const title = body?.title || "NukkadNow Update";
+    const message = body?.message || "";
+
+    const template = await this.prisma.notificationTemplate.upsert({
+      where: { code: "ORDER_REALTIME_ALERT" },
+      create: {
+        id: UniqueIdentifier.generateV7(),
+        code: "ORDER_REALTIME_ALERT",
+        channel: "PUSH",
+        templateBody: message,
+      },
+      update: {},
+    });
+
+    const job = await this.prisma.notificationJob.create({
+      data: {
+        id: UniqueIdentifier.generateV7(),
+        recipient: body?.userId || role,
+        userId: body?.userId || null,
+        role,
+        title,
+        message,
+        channel: "PUSH",
+        templateId: template.id,
+        cityCode: "GLOBAL",
+        status: "DISPATCHED",
+        sentAt: new Date(),
+      },
+    });
+
+    const pushSummary = await this.dispatchPushTokens({
+      userId: body?.userId,
+      role,
+      title,
+      body: message,
+      data: {
+        jobId: job.id,
+        category: body?.category || "ORDER_UPDATE",
+        actionRoute: body?.actionRoute || (role === "MERCHANT" ? "/order-inbox" : "/orders"),
+        ...(body?.data || {}),
+      },
+    });
+
+    return { success: true, data: { jobId: job.id, ...pushSummary } };
   }
 
   @Get("feed")

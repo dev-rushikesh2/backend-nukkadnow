@@ -251,5 +251,23 @@ Hardened all 11 microservice schemas with municipal geographic partitioning, DPD
   - `POST /api/v1/admin/system/gateway-ping`: Live diagnostic latency ping for Razorpay, UPI Switch, SMS, and SES.
   - `GET /api/v1/admin/system/siem-alerts`: SIEM intrusion detection, suspicious geo-velocity and security alerts feed.
 
+#### 8. Post-Pilot Capabilities & Growth CMS APIs (Dec 2026)
+- **Customer Home Sections & Discovery CMS (`merchant-service`):**
+  - Added `HomeSection` (`home_sections`) and `HomeSectionItem` (`home_section_items`) Prisma models and `HomeSectionsController` (`/api/v1/home-sections`, `/public`, `/seed-defaults`, `/:sectionId/items`, `/items/:itemId`) with `OnModuleInit` schema creation and starter seeding (*What do you need today?*, *Gharghuti Businesses*, *More Local Needs & Services*, *Discover Local Services*).
+- **Marketplace Categories CMS (`merchant-service` & `api-gateway`):**
+  - Added `MarketplaceCategory` (`marketplace_categories`) Prisma model and `MarketplaceCategoriesController` (`/api/v1/categories`, `/public?homeOnly=true`, `/:id/commission`, `/:id/status`) so Admins manage homepage quick filters, commissions, and GST slabs.
+  - Updated Customer BFF `GET /api/v1/customer/categories` (`customer.controller.ts`) to prefer active Admin-managed categories enriched with live catalog product counts, and added `GET /api/v1/customer/home-sections`.
+- **Marketing Banners (`merchant-service`):**
+  - Added `MarketingBanner` (`marketing_banners`) Prisma model and `MarketingBannerController` (`/api/v1/marketing/banners`, `/public`, `/:id/track`) with city targeting and impression/click counters.
+- **Master Catalog Starter Packs (`catalog-service`):**
+  - Enhanced `master-catalog.data.ts` and `master-catalog.service.ts` with verified real Unsplash product photography and atomic merchant bulk-adoption APIs (`POST /api/v1/catalog/master/adopt`, `/seed-packs`).
+- **Compressed Store Document Storage & Auth/CORS Hardening:**
+  - Added `MerchantDocumentStorageService` and `MerchantStorageController` with `NestExpressApplication.useBodyParser` limits for KYC/product media uploads.
+  - Enforced registered/approved merchant OTP verification checks, enabled production SMTP email OTP delivery, added eager Redis initialization, and expanded Gateway CORS (`apps/api-gateway/src/main.ts`) for partner, user, admin, and Capacitor APK origins.
+- **Commerce Services, Geo Expansion & Production Infrastructure:**
+  - Added `PayoutSettlement` (`payment-service`), `SubscriptionPlan` & `CommissionRule` CRUD (`subscription-service`), product-specific reviews (`review-support-service`), FCM push templates (`notification-service`), OSM geocoding/reverse-geocoding helpers, and seeded **Nashik**, **Mumbai**, and **Aurangabad** territories.
+  - Added multi-stage Dockerfiles (Node 24.x, shared `pnpm` layer, OpenSSL for Prisma), Traefik routing (`api.nukkadnow.logixspire.tech`), and automated Dokploy CI/CD pipelines (`docs/COMMERCE_DOKPLOY_DEPLOYMENT_MASTERCLASS.md`).
+
+
 
 

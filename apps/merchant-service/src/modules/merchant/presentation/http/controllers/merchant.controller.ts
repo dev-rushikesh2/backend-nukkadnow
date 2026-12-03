@@ -18,6 +18,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagg
 import { MerchantService } from "../../../application/services/merchant.service";
 import { AuditLogService } from "../../../application/services/audit-log.service";
 import { CreateMerchantDto, CreateOutletDto, UpdateOperatingHoursDto } from "../../../application/dto/merchant.dto";
+import { resolveAccurateOutletCoords, haversineKm } from "../../../application/utils/geo-coords.util";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
 
@@ -1245,7 +1246,15 @@ export class MerchantController {
         const shopCity = profileMeta.city || o.city;
         const shopLocality = o.locality || "";
         const shopPincode = profileMeta.pincode || o.pincode || "";
-        const distKm = hasCoords ? calcKm(parsedLat, parsedLng, o.latitude, o.longitude) : null;
+        const accurateCoords = resolveAccurateOutletCoords({
+          latitude: o.latitude,
+          longitude: o.longitude,
+          profileLat: profileMeta.latitude ?? deliveryMeta.latitude,
+          profileLng: profileMeta.longitude ?? deliveryMeta.longitude,
+          city: shopCity,
+          locality: shopLocality,
+        });
+        const distKm = hasCoords ? haversineKm(parsedLat, parsedLng, accurateCoords.lat, accurateCoords.lng) : null;
         const catLower = shopCategory.toLowerCase();
         const categoryType = catLower.includes("fruit") || catLower.includes("veg")
           ? "fruits-veg"
@@ -1279,8 +1288,8 @@ export class MerchantController {
           city: shopCity,
           pincode: shopPincode,
           fullAddress: o.isAddressPublic ? (profileMeta.addressStreet || o.addressLine) : `${shopLocality}, ${shopCity}`,
-          latitude: o.latitude,
-          longitude: o.longitude,
+          latitude: accurateCoords.lat,
+          longitude: accurateCoords.lng,
           homeBusinessPrivacy: o.sellerMode === "HOME_BASED" || !o.isAddressPublic,
           image: profileMeta.logoUrl || "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=400",
           coverImage: profileMeta.coverUrl || "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200",
@@ -1337,6 +1346,15 @@ export class MerchantController {
     const geo: any = (o.serviceAreas?.[0]?.geoJson as any) || {};
     const profileMeta: any = geo.profile || {};
     const deliveryMeta: any = geo.deliverySettings || {};
+    const shopCity = profileMeta.city || o.city;
+    const accurateCoords = resolveAccurateOutletCoords({
+      latitude: o.latitude,
+      longitude: o.longitude,
+      profileLat: profileMeta.latitude ?? deliveryMeta.latitude,
+      profileLng: profileMeta.longitude ?? deliveryMeta.longitude,
+      city: shopCity,
+      locality: o.locality,
+    });
 
     return {
       id: o.id,
@@ -1352,10 +1370,10 @@ export class MerchantController {
       hours: "09:00 AM – 09:00 PM",
       fullAddress: o.isAddressPublic ? (profileMeta.addressStreet || o.addressLine) : `${o.locality}, ${o.city}`,
       locality: o.locality,
-      city: profileMeta.city || o.city,
+      city: shopCity,
       pincode: profileMeta.pincode || o.pincode || "",
-      latitude: o.latitude,
-      longitude: o.longitude,
+      latitude: accurateCoords.lat,
+      longitude: accurateCoords.lng,
       phone: profileMeta.phone || o.merchant?.contactPhone || "",
       about: profileMeta.tagline || o.merchant?.description || "Trusted neighbourhood store on NukkadNow.",
       image: profileMeta.logoUrl || "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=400",

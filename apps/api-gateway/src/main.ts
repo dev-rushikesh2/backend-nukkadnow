@@ -61,6 +61,12 @@ async function bootstrap() {
   const allowedOrigins = process.env.ALLOWED_ORIGINS
     ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
     : [
+        "https://admin.nukkadnow.rushi.cloud",
+        "https://partner.nukkadnow.rushi.cloud",
+        "https://user.nukkadnow.rushi.cloud",
+        "https://merchant.nukkadnow.rushi.cloud",
+        "https://nukkadnow.rushi.cloud",
+        "https://api.nukkadnow.rushi.cloud",
         "https://admin.nukkadnow.logixspire.tech",
         "https://partner.nukkadnow.logixspire.tech",
         "https://user.nukkadnow.logixspire.tech",
