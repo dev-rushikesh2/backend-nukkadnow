@@ -4,6 +4,9 @@
   "description": "NukkadNow Testing - Fixtures, Builders, Testcontainers & Contract Harnesses",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "clean": "rimraf dist"

@@ -1,20 +1,59 @@
-**/node_modules
+# Dependencies & package manager artifacts
 node_modules
-**/dist
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+
+# Build outputs & caches
 dist
-.git
+**/dist
+build
+**/build
 .turbo
 **/.turbo
+.next
+**/.next
+*.tsbuildinfo
+
+# Generated Prisma clients (regenerated inside Linux/Alpine builder) and local SQLite dbs
+apps/**/prisma/client
+**/prisma/client
+apps/**/prisma/*.db
+apps/**/prisma/*.db-journal
+
+# Logs, test coverage & temp artifacts
 logs
 **/logs
 *.log
 coverage
 **/coverage
+.nyc_output
+tmp
+temp
+
+# Environment & local secrets (preserve templates)
 .env
 **/.env
 .env.*
 **/.env.*
 !.env.example
 !apps/**/.env.example
-apps/**/prisma/*.db
-apps/**/prisma/*.db-journal
+
+# Local upload/runtime storage folders (anchored to preserve src/**/storage source code)
+/storage
+apps/*/storage
+/uploads
+apps/*/uploads
+
+# VCS, IDE, docs & test suites
+.git
+.gitignore
+.github
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+docs
+tests
+**/*.md
+!README.md

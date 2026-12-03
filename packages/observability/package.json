@@ -4,6 +4,9 @@
   "description": "NukkadNow Observability - Structured JSON Logging, OpenTelemetry Tracing, RED Metrics",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "clean": "rimraf dist"
