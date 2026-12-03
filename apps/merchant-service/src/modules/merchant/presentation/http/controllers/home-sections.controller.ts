@@ -222,12 +222,9 @@ const DEFAULT_HOME_SECTIONS: SeedSection[] = [
     badgeIcon: "star",
     displayOrder: 1,
     items: [
-      { label: "Tea Time", query: "tea snacks", bgColor: "#FFF7ED", visualType: "daily", visualKey: "tea" },
       { label: "Breakfast / Morning Nasta", query: "breakfast poha bread", bgColor: "#FDF2F8", visualType: "daily", visualKey: "breakfast" },
-      { label: "Lunch", query: "lunch rice dal", bgColor: "#ECFDF5", visualType: "daily", visualKey: "lunch" },
-      { label: "Dinner", query: "dinner atta spice", bgColor: "#F5F3FF", visualType: "daily", visualKey: "dinner" },
-      { label: "Evening Snacks", query: "snacks namkeen", bgColor: "#FFF1F2", visualType: "daily", visualKey: "snacks" },
-      { label: "Fresh Needs", query: "vegetables fruits", bgColor: "#FEFCE8", visualType: "daily", visualKey: "fresh" },
+      { label: "Lunch & Dinner", query: "lunch dinner rice dal atta spice thali", bgColor: "#ECFDF5", visualType: "daily", visualKey: "lunch" },
+      { label: "Tea & Snacks", query: "tea snacks namkeen biscuits", bgColor: "#FFF7ED", visualType: "daily", visualKey: "tea" },
       { label: "Grocery & Kitchen", query: "grocery", bgColor: "#FDF2F8", visualType: "category", visualKey: "Grocery basket" },
       { label: "Dairy & Bakery", query: "dairy bakery", bgColor: "#FFF7ED", visualType: "category", visualKey: "Dairy & milk" },
       { label: "Fruits & Vegetables", query: "fruits vegetables", bgColor: "#ECFDF5", visualType: "category", visualKey: "Vegetables & Fruits" },
@@ -261,10 +258,8 @@ const DEFAULT_HOME_SECTIONS: SeedSection[] = [
       { label: "Handmade Jewellery", query: "handmade jewellery", bgColor: "#FFF7ED", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=300&q=80" },
       { label: "Handmade Gifts", query: "handmade gifts candles", bgColor: "#FDF2F8", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=300&q=80" },
       { label: "Tiffin & Meals", query: "tiffin meals thali", bgColor: "#F5F3FF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=80" },
-      { label: "Beauty Services", query: "beauty services salon", bgColor: "#FFF7ED", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1782034493928-d8410275cfcd?auto=format&fit=crop&w=300&q=80" },
       { label: "Plants & Nursery", query: "plants nursery", bgColor: "#FDF2F8", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=300&q=80" },
       { label: "Home Tuition", query: "home tuition classes", bgColor: "#F5F3FF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=300&q=80" },
-      { label: "Baby & Kids", query: "baby kids toys", bgColor: "#FFF7ED", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1648311203209-da34f7d0d800?auto=format&fit=crop&w=300&q=80" },
       { label: "Festival Specials", query: "festival diwali pooja", bgColor: "#FDF2F8", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1572798089532-487718bc9d26?auto=format&fit=crop&w=300&q=80" },
     ],
   },
@@ -284,15 +279,9 @@ const DEFAULT_HOME_SECTIONS: SeedSection[] = [
       { label: "Kitchenware & Hardware", query: "kitchenware hardware", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1716757025967-5548360464b4?auto=format&fit=crop&w=400&q=80" },
       { label: "Beauty & Grooming", query: "beauty grooming", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1782034493928-d8410275cfcd?auto=format&fit=crop&w=400&q=80" },
       { label: "Repair & Maintenance", query: "repair hardware", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1780385187605-7324343d3f76?auto=format&fit=crop&w=400&q=80" },
-      { label: "Laundry & Tailoring", query: "laundry tailoring", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1541883115841-18e1015eef8e?auto=format&fit=crop&w=400&q=80" },
-      { label: "Elderly & Accessibility Needs", query: "elderly care", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1758686253677-d3af6c15186e?auto=format&fit=crop&w=400&q=80" },
-      { label: "Baby & Maternity", query: "baby care", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1739984730991-3a592bc6f12d?auto=format&fit=crop&w=400&q=80" },
-      { label: "Books & Learning", query: "books stationery", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80" },
+      { label: "Laundry & Dry Cleaning", query: "laundry dry cleaning", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1541883115841-18e1015eef8e?auto=format&fit=crop&w=400&q=80" },
       { label: "Sports & Hobbies", query: "sports hobbies", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=400&q=80" },
       { label: "Gifts & Celebrations", query: "gifts celebration", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1778686568681-699398da3b65?auto=format&fit=crop&w=400&q=80" },
-      { label: "Religious & Festival Needs", query: "pooja festival", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1572798089532-487718bc9d26?auto=format&fit=crop&w=400&q=80" },
-      { label: "Local Home Businesses", query: "home chef handmade", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80" },
-      { label: "Local Services (Plumber, Electrician)", query: "plumber electrician service", bgColor: "#FFFFFF", visualType: "image", imageUrl: "https://images.unsplash.com/photo-1745847768380-2caeadbb3b71?auto=format&fit=crop&w=400&q=80" },
     ],
   },
   {
@@ -313,6 +302,7 @@ const DEFAULT_HOME_SECTIONS: SeedSection[] = [
 export class HomeSectionsController implements OnModuleInit {
   private readonly logger = new Logger(HomeSectionsController.name);
   private schemaEnsured = false;
+  private defaultsReconciled = false;
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -377,10 +367,130 @@ export class HomeSectionsController implements OnModuleInit {
     this.schemaEnsured = true;
   }
 
+  private async reconcileDuplicateDefaultTiles(): Promise<void> {
+    if (this.defaultsReconciled) return;
+    this.defaultsReconciled = true;
+
+    const dailySection = await this.prisma.homeSection.findUnique({
+      where: { key: "daily-needs" },
+      include: { items: { orderBy: [{ displayOrder: "asc" }, { createdAt: "asc" }] } },
+    });
+
+    if (dailySection) {
+      const items = dailySection.items || [];
+      const byLabel = (lbl: string) => items.find((i) => i.label.trim().toLowerCase() === lbl.toLowerCase());
+
+      // 1. Merge Lunch + Dinner -> Lunch & Dinner
+      const lunch = byLabel("Lunch");
+      const dinner = byLabel("Dinner");
+      const lunchDinner = byLabel("Lunch & Dinner");
+      if (!lunchDinner && (lunch || dinner)) {
+        const keep = lunch || dinner!;
+        await this.prisma.homeSectionItem.update({
+          where: { id: keep.id },
+          data: {
+            label: "Lunch & Dinner",
+            query: "lunch dinner rice dal atta spice thali",
+            visualType: "daily",
+            visualKey: "lunch",
+          },
+        });
+        if (lunch && dinner) {
+          await this.prisma.homeSectionItem.delete({ where: { id: dinner.id } }).catch(() => {});
+        }
+      } else if (lunchDinner) {
+        if (lunch) await this.prisma.homeSectionItem.delete({ where: { id: lunch.id } }).catch(() => {});
+        if (dinner) await this.prisma.homeSectionItem.delete({ where: { id: dinner.id } }).catch(() => {});
+      }
+
+      // 2. Merge Tea Time + Evening Snacks -> Tea & Snacks
+      const tea = byLabel("Tea Time");
+      const snacks = byLabel("Evening Snacks");
+      const teaSnacks = byLabel("Tea & Snacks");
+      if (!teaSnacks && (tea || snacks)) {
+        const keep = tea || snacks!;
+        await this.prisma.homeSectionItem.update({
+          where: { id: keep.id },
+          data: {
+            label: "Tea & Snacks",
+            query: "tea snacks namkeen biscuits",
+            visualType: "daily",
+            visualKey: "tea",
+          },
+        });
+        if (tea && snacks) {
+          await this.prisma.homeSectionItem.delete({ where: { id: snacks.id } }).catch(() => {});
+        }
+      } else if (teaSnacks) {
+        if (tea) await this.prisma.homeSectionItem.delete({ where: { id: tea.id } }).catch(() => {});
+        if (snacks) await this.prisma.homeSectionItem.delete({ where: { id: snacks.id } }).catch(() => {});
+      }
+
+      // 3. Deduplicate Fresh Needs vs Fruits & Vegetables -> keep only Fruits & Vegetables
+      const freshNeeds = byLabel("Fresh Needs");
+      const fruitsVeg = byLabel("Fruits & Vegetables");
+      if (freshNeeds && fruitsVeg) {
+        await this.prisma.homeSectionItem.delete({ where: { id: freshNeeds.id } }).catch(() => {});
+      } else if (freshNeeds && !fruitsVeg) {
+        await this.prisma.homeSectionItem.update({
+          where: { id: freshNeeds.id },
+          data: {
+            label: "Fruits & Vegetables",
+            query: "fruits vegetables",
+            visualType: "category",
+            visualKey: "Vegetables & Fruits",
+          },
+        });
+      }
+    }
+
+    // 4. Clean cross-section duplicate legacy seed tiles
+    const gharghuti = await this.prisma.homeSection.findUnique({
+      where: { key: "gharghuti-businesses" },
+      include: { items: true },
+    });
+    if (gharghuti) {
+      for (const dupLabel of ["Baby & Kids", "Beauty Services"]) {
+        const dup = (gharghuti.items || []).find((i) => i.label.trim().toLowerCase() === dupLabel.toLowerCase());
+        if (dup) await this.prisma.homeSectionItem.delete({ where: { id: dup.id } }).catch(() => {});
+      }
+    }
+
+    const localServices = await this.prisma.homeSection.findUnique({
+      where: { key: "more-local-services" },
+      include: { items: true },
+    });
+    if (localServices) {
+      const laundryTailor = (localServices.items || []).find(
+        (i) => i.label.trim().toLowerCase() === "laundry & tailoring"
+      );
+      if (laundryTailor) {
+        await this.prisma.homeSectionItem.update({
+          where: { id: laundryTailor.id },
+          data: { label: "Laundry & Dry Cleaning", query: "laundry dry cleaning" },
+        }).catch(() => {});
+      }
+      for (const dupLabel of [
+        "Elderly & Accessibility Needs",
+        "Baby & Maternity",
+        "Books & Learning",
+        "Religious & Festival Needs",
+        "Local Home Businesses",
+        "Local Services (Plumber, Electrician)",
+      ]) {
+        const dup = (localServices.items || []).find((i) => i.label.trim().toLowerCase() === dupLabel.toLowerCase());
+        if (dup) await this.prisma.homeSectionItem.delete({ where: { id: dup.id } }).catch(() => {});
+      }
+    }
+  }
+
   private async seedMissingDefaults(): Promise<number> {
     await this.ensureSchema();
     const existingCount = await this.prisma.homeSection.count();
-    if (existingCount > 0) return 0;
+    if (existingCount > 0) {
+      await this.reconcileDuplicateDefaultTiles();
+      return 0;
+    }
 
     let created = 0;
     for (const sec of DEFAULT_HOME_SECTIONS) {
