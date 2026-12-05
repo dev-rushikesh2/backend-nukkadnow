@@ -176,37 +176,76 @@ export class identityController {
     return { success: true, data: { deleted: true } };
   }
 
+  private normalizeAddrKey(fullAddress?: string | null, city?: string | null, pincode?: string | null): string {
+    return `${String(fullAddress || "").trim().toLowerCase().replace(/\s+/g, " ")}|${String(city || "").trim().toLowerCase()}|${String(pincode || "").trim()}`;
+  }
+
   @Get("addresses")
   @ApiOperation({ summary: "List customer saved delivery addresses" })
   async listMyAddresses(@Headers() headers: Record<string, any>, @Req() req: any) {
     const userId = this.resolveCustomerId(req, headers);
-    const list = await this.prisma.customerAddress.findMany({
+    const rawList = await this.prisma.customerAddress.findMany({
       where: { userId },
       orderBy: [{ isDefault: "desc" }, { id: "desc" }],
+    });
+    const seen = new Set<string>();
+    const list = rawList.filter((addr) => {
+      const key = this.normalizeAddrKey(addr.fullAddress, addr.city, addr.pincode);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
     });
     return { success: true, data: list };
   }
 
   @Post("addresses")
-  @ApiOperation({ summary: "Create a customer delivery address" })
+  @ApiOperation({ summary: "Create or reuse a matching customer delivery address" })
   async createMyAddress(@Body() body: any, @Headers() headers: Record<string, any>, @Req() req: any) {
     const userId = this.resolveCustomerId(req, headers);
     const makeDefault = Boolean(body?.isDefault);
+    const normalizedLine = String(body?.fullAddress || "").trim();
+    const city = String(body?.city || "Akola").trim();
+    const pincode = String(body?.pincode || "444001").trim();
+    const addrType = String(body?.type || "Home");
+    const targetKey = this.normalizeAddrKey(normalizedLine, city, pincode);
+
+    const existingList = await this.prisma.customerAddress.findMany({
+      where: { userId },
+      orderBy: [{ isDefault: "desc" }, { id: "desc" }],
+    });
+    const duplicate = existingList.find(
+      (a) => this.normalizeAddrKey(a.fullAddress, a.city, a.pincode) === targetKey
+    );
+
     if (makeDefault) {
       await this.prisma.customerAddress.updateMany({ where: { userId }, data: { isDefault: false } });
     }
-    const existingCount = await this.prisma.customerAddress.count({ where: { userId } });
+
+    if (duplicate) {
+      const updated = await this.prisma.customerAddress.update({
+        where: { id: duplicate.id },
+        data: {
+          type: addrType,
+          landmark: body?.landmark ? String(body.landmark).trim() : duplicate.landmark,
+          latitude: body?.latitude !== undefined ? Number(body.latitude) : duplicate.latitude,
+          longitude: body?.longitude !== undefined ? Number(body.longitude) : duplicate.longitude,
+          isDefault: makeDefault || duplicate.isDefault,
+        },
+      });
+      return { success: true, data: updated };
+    }
+
     const created = await this.prisma.customerAddress.create({
       data: {
         userId,
-        type: String(body?.type || "Home"),
-        fullAddress: String(body?.fullAddress || "").trim(),
+        type: addrType,
+        fullAddress: normalizedLine,
         landmark: body?.landmark ? String(body.landmark).trim() : null,
-        city: String(body?.city || "Akola"),
-        pincode: String(body?.pincode || "444001"),
+        city,
+        pincode,
         latitude: body?.latitude !== undefined ? Number(body.latitude) : null,
         longitude: body?.longitude !== undefined ? Number(body.longitude) : null,
-        isDefault: makeDefault || existingCount === 0,
+        isDefault: makeDefault || existingList.length === 0,
       },
     });
     return { success: true, data: created };
