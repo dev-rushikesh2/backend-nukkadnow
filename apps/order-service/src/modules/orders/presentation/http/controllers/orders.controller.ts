@@ -178,8 +178,18 @@ export class OrdersController {
         customerPhone: firstMeta.customerPhone || "",
         deliveryAddress: firstMeta.deliveryAddress || "",
         pickupToken: firstMeta.pickupToken || "",
+        token: firstMeta.pickupToken || "",
         paymentMode: firstMeta.paymentMethod || "UPI",
-        fulfilmentType: o.fulfillmentType === "STORE_PICKUP" ? "Self Pickup" : "Home Delivery",
+        paymentMethod: firstMeta.paymentMethod || "UPI",
+        qrSource: firstMeta.qrSource || "",
+        fulfilmentType:
+          o.fulfillmentType === "WALK_IN"
+            ? "Walk-in"
+            : firstMeta.qrSource
+              ? "Table QR"
+              : o.fulfillmentType === "STORE_PICKUP"
+                ? "Self Pickup"
+                : "Home Delivery",
         notes: firstMeta.notes || "",
         staffNotes,
         items: (o.items || []).map((it) => ({
@@ -229,11 +239,30 @@ export class OrdersController {
     }
 
     const itemsInput: any[] = Array.isArray(body?.items) ? body.items : [];
+    const resolveItemUnitPaise = (it: any) =>
+      Math.max(
+        0,
+        Math.round(
+          Number(
+            it.unitPricePaise ??
+              it.pricePaise ??
+              (it.price !== undefined && it.price !== null ? Number(it.price) * 100 : 0)
+          ) || 0
+        )
+      );
+
+    const computedItemsPaise = itemsInput.reduce(
+      (sum, it) => sum + resolveItemUnitPaise(it) * Math.max(1, Number(it.quantity) || 1),
+      0
+    );
     const totalPaise =
-      body?.totalAmountPaise ??
-      itemsInput.reduce((sum, it) => sum + Number(it.unitPricePaise || it.pricePaise || 0) * Number(it.quantity || 1), 0);
+      body?.totalAmountPaise !== undefined
+        ? Math.max(0, Number(body.totalAmountPaise) || 0)
+        : computedItemsPaise;
 
     const orderNumber = `WLK-${Date.now().toString().slice(-6)}`;
+    const pickupToken = String(body?.token || `Q-${Math.floor(10 + Math.random() * 89)}`);
+    const paymentMethod = String(body?.paymentMethod || body?.paymentMode || "Cash");
     const { resolvedVariantIds, adjustments } = await this.resolveCatalogInventoryItems(
       itemsInput,
       -1,
@@ -254,21 +283,39 @@ export class OrdersController {
             outletId,
             status: "CONFIRMED",
             totalAmountPaise: Math.max(0, Number(totalPaise) || 0),
-            paymentStatus: body?.paymentStatus || "PAID",
+            paymentStatus: body?.paymentStatus || (paymentMethod.toLowerCase().includes("udhaar") ? "PENDING" : "PAID"),
             fulfillmentType: "WALK_IN",
             items: {
-              create: itemsInput.map((it, idx) => ({
-                productId: it.productId || it.id || "pos-item",
-                variantId: resolvedVariantIds.get(idx) || it.variantId || it.id || "pos-var",
-                title: it.title || it.name || "Counter Item",
-                quantity: Math.max(1, Number(it.quantity) || 1),
-                unitPricePaise: Math.max(0, Number(it.unitPricePaise ?? it.pricePaise) || 0),
-                totalPricePaise:
-                  Math.max(0, Number(it.unitPricePaise ?? it.pricePaise) || 0) * Math.max(1, Number(it.quantity) || 1),
-              })),
+              create: itemsInput.map((it, idx) => {
+                const unitPaise = resolveItemUnitPaise(it);
+                const qty = Math.max(1, Number(it.quantity) || 1);
+                return {
+                  productId: it.productId || it.id || "pos-item",
+                  variantId: resolvedVariantIds.get(idx) || it.variantId || it.id || "pos-var",
+                  title: it.title || it.name || "Counter Item",
+                  quantity: qty,
+                  unitPricePaise: unitPaise,
+                  totalPricePaise: unitPaise * qty,
+                };
+              }),
+            },
+            events: {
+              create: {
+                eventType: "ORDER_PLACED",
+                fromStatus: null,
+                toStatus: "CONFIRMED",
+                metadata: {
+                  customerName: body?.customerName || "Walk-in Guest",
+                  customerPhone: body?.customerPhone || "",
+                  paymentMethod,
+                  pickupToken,
+                  discount: Number(body?.discount ?? 0),
+                  notes: body?.notes || `POS Counter Ticket ${pickupToken}`,
+                },
+              },
             },
           },
-          include: { items: true },
+          include: { items: true, events: true },
         });
 
         await tx.transactionalOutbox.create({
@@ -617,6 +664,7 @@ export class OrdersController {
                   paymentMethod: body?.paymentMethod || "UPI",
                   notes: body?.notes || "",
                   pickupToken,
+                  qrSource: body?.qrSource ? String(body.qrSource) : "",
                 },
               },
             },

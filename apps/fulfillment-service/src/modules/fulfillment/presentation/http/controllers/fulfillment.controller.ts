@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body, Param, Query } from "@nestjs/common";
+import { Controller, Post, Get, Patch, Body, Param, Query } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
 import { FulfillmentService } from "../../../application/services/fulfillment.service";
 import { CreateSlotDto, ReserveSlotDto, GenerateTokenDto } from "../../../application/dto/fulfillment.dto";
@@ -39,6 +39,23 @@ export class FulfillmentController {
   @ApiOperation({ summary: "Configure capacity time slots for an outlet" })
   async createSlot(@Body() dto: CreateSlotDto) {
     return this.fulfillmentService.createSlot(dto);
+  }
+
+  @Patch("slots/:slotId")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update capacity slot block status or maxCapacity" })
+  async updateSlot(
+    @Param("slotId") slotId: string,
+    @Body() body: { isBlocked?: boolean; maxCapacity?: number }
+  ) {
+    const updated = await this.prisma.capacitySlot.update({
+      where: { id: slotId },
+      data: {
+        ...(body.isBlocked !== undefined && { isBlocked: Boolean(body.isBlocked) }),
+        ...(body.maxCapacity !== undefined && { maxCapacity: Math.max(0, Number(body.maxCapacity)) }),
+      },
+    });
+    return { success: true, data: updated };
   }
 
   @Get("slots")

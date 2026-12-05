@@ -284,7 +284,15 @@ export class CustomerController {
 
   @Get("outlets/:id/feed")
   @ApiOperation({ summary: "Get outlet storefront — profile, products, reviews" })
-  async getOutletFeed(@Param("id") id: string) {
+  async getOutletFeed(@Param("id") id: string, @Query("source") source?: string) {
+    if (source && source.trim()) {
+      void this.proxy
+        .dispatch(this.merchantServiceUrl, `/api/v1/merchants/outlets/${encodeURIComponent(id)}/qr-event`, {
+          method: "POST",
+          body: JSON.stringify({ type: "SCAN", sourceTag: source.trim() }),
+        })
+        .catch(() => {});
+    }
     const [outlet, rawProducts, reviews, summaries] = await Promise.all([
       this.proxy.dispatch<any>(this.merchantServiceUrl, `/api/v1/merchants/outlets/public/${encodeURIComponent(id)}`),
       this.proxy
@@ -689,6 +697,15 @@ export class CustomerController {
         deliveryLng,
       }),
     });
+
+    if (body?.qrSource && shopId) {
+      void this.proxy
+        .dispatch(this.merchantServiceUrl, `/api/v1/merchants/outlets/${encodeURIComponent(shopId)}/qr-event`, {
+          method: "POST",
+          body: JSON.stringify({ type: "ORDER", sourceTag: String(body.qrSource) }),
+        })
+        .catch(() => {});
+    }
 
     this.notifyMerchantNewOrder(createdOrder, tenantId, shopId);
     return createdOrder;

@@ -417,10 +417,18 @@ export class MerchantController {
       targetId: res?.id || res?.orderId,
       targetLabel: `Walk-in Order ${res?.orderNumber || res?.id || ""}`.trim(),
       afterState: {
-        totalPaise: res?.totalPaise ?? body?.totalPaise,
+        totalPaise: res?.data?.totalAmountPaise ?? res?.totalPaise ?? body?.totalAmountPaise,
         itemsCount: Array.isArray(body?.items) ? body.items.length : undefined,
-        paymentMethod: body?.paymentMethod,
+        paymentMethod: body?.paymentMethod || body?.paymentMode,
       },
+    });
+
+    this.realtime?.emitOrderStatusUpdated({
+      id: res?.data?.id,
+      orderNumber: res?.data?.orderNumber,
+      tenantId,
+      outletId: resolvedOutletId,
+      status: "CONFIRMED",
     });
 
     return res;
@@ -1104,6 +1112,20 @@ export class MerchantController {
     });
   }
 
+  @Post("subscriptions/subscribe")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("billing:manage")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Subscribe or change merchant SaaS plan tier" })
+  async subscribePlan(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.subscriptionServiceUrl, `/api/v1/subscriptions/subscribe`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId },
+      body: JSON.stringify(body),
+    });
+  }
+
   @Get("billing")
   @UseGuards(StaffPermissionGuard)
   @RequirePermission("billing:manage", "billing:view_invoices")
@@ -1328,6 +1350,24 @@ export class MerchantController {
       {
         method: "GET",
         headers: { authorization: headers.authorization, "x-tenant-id": tenantId },
+      }
+    );
+  }
+
+  @Patch("pickup-slots/:slotId")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("capacity:manage")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update merchant pickup slot status or capacity" })
+  async updatePickupSlot(@Param("slotId") slotId: string, @Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(
+      this.fulfillmentServiceUrl,
+      `/api/v1/fulfillment/slots/${encodeURIComponent(slotId)}`,
+      {
+        method: "PATCH",
+        headers: this.buildForwardHeaders(headers, tenantId, req),
+        body: JSON.stringify(body),
       }
     );
   }

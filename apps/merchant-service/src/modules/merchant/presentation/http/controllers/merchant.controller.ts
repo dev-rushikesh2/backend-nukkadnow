@@ -386,6 +386,49 @@ export class MerchantController {
     return { success: true, data: { standees: cleanStandees } };
   }
 
+  @Post("outlets/:outletId/qr-event")
+  @ApiOperation({ summary: "Record a customer QR standee scan or QR order attribution" })
+  async recordQrEvent(
+    @Param("outletId") outletId: string,
+    @Body() body: { type?: "SCAN" | "ORDER"; sourceTag?: string }
+  ) {
+    const outlet = await this.prisma.outlet.findUnique({
+      where: { id: outletId },
+      include: { serviceAreas: true },
+    });
+    if (!outlet) return { success: true, recorded: false };
+
+    const area = outlet.serviceAreas?.[0];
+    if (!area) return { success: true, recorded: false };
+
+    const existingGeo: any = (area.geoJson as any) || {};
+    const standees: any[] = Array.isArray(existingGeo.qrStandees) ? [...existingGeo.qrStandees] : [];
+    if (standees.length === 0) return { success: true, recorded: false };
+
+    const requestedTag = String(body?.sourceTag || "").trim().toUpperCase();
+    const evType = String(body?.type || "SCAN").toUpperCase();
+    const nowLabel = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+    let matchedIdx = standees.findIndex(
+      (s) => String(s?.sourceTag || "").trim().toUpperCase() === requestedTag
+    );
+    if (matchedIdx < 0) matchedIdx = 0;
+
+    standees[matchedIdx] = {
+      ...standees[matchedIdx],
+      scanCount: Number(standees[matchedIdx]?.scanCount || 0) + (evType === "SCAN" ? 1 : 0),
+      orderCount: Number(standees[matchedIdx]?.orderCount || 0) + (evType === "ORDER" ? 1 : 0),
+      lastScannedAt: evType === "SCAN" ? nowLabel : standees[matchedIdx]?.lastScannedAt,
+    };
+
+    await this.prisma.serviceArea.update({
+      where: { id: area.id },
+      data: { geoJson: { ...existingGeo, qrStandees: standees } },
+    });
+
+    return { success: true, recorded: true };
+  }
+
   @Get(":id/delivery-settings")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get tenant delivery geofence, pricing, pincodes, and riders" })
