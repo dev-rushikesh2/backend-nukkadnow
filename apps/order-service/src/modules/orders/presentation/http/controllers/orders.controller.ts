@@ -8,7 +8,9 @@ import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma
 @ApiTags("Orders & Checkout")
 @Controller("api/v1/orders")
 export class OrdersController {
-  private readonly catalogServiceUrl = process.env.CATALOG_SERVICE_URL || "http://localhost:4003";
+  private readonly catalogServiceUrl =
+    process.env.CATALOG_SERVICE_URL ||
+    (process.env.NODE_ENV === "production" ? "http://catalog-service:4003" : "http://localhost:4003");
 
   constructor(
     private readonly orderService: OrderService,

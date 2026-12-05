@@ -245,7 +245,9 @@ export class CatalogService {
   // --- Realtime Inventory & Stock Operations ---
 
   private async notifyDiscoveryAvailability(outletId: string, tenantId?: string): Promise<void> {
-    const discoveryUrl = process.env.DISCOVERY_SERVICE_URL || "http://localhost:4004";
+    const discoveryUrl =
+      process.env.DISCOVERY_SERVICE_URL ||
+      (process.env.NODE_ENV === "production" ? "http://discovery-service:4004" : "http://localhost:4004");
     try {
       const stocks = await this.stockRepo.findByOutletId(outletId);
       const hasActiveStock = stocks.some((s) => s.availableQuantity > 0);

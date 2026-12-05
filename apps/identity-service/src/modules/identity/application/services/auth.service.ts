@@ -621,7 +621,9 @@ export class AuthService {
     cleanTarget: string
   ): Promise<{ reachable: boolean; data: any }> {
     try {
-      const merchantUrl = process.env.MERCHANT_SERVICE_URL || "http://localhost:4002";
+      const merchantUrl =
+        process.env.MERCHANT_SERVICE_URL ||
+        (process.env.NODE_ENV === "production" ? "http://merchant-service:4002" : "http://localhost:4002");
       const q = isEmail ? `email=${encodeURIComponent(cleanTarget)}` : `phone=${encodeURIComponent(cleanTarget)}`;
       const res = await fetch(`${merchantUrl}/api/v1/merchants/internal/lookup?${q}`);
       if (!res.ok) {
@@ -676,7 +678,9 @@ export class AuthService {
     const rawOtp = await this.otpManager.requestOtp(cleanTarget);
 
     if (isEmail && rawOtp) {
-      const notifUrl = process.env.NOTIFICATION_SERVICE_URL || "http://localhost:4009";
+      const notifUrl =
+        process.env.NOTIFICATION_SERVICE_URL ||
+        (process.env.NODE_ENV === "production" ? "http://notification-service:4009" : "http://localhost:4009");
       await fetch(`${notifUrl}/api/v1/notifications/send-email-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

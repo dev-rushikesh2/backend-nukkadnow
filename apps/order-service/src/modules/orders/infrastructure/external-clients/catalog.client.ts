@@ -4,7 +4,9 @@ import { StructuredLogger } from "@nukkadnow/observability";
 @Injectable()
 export class CatalogClient {
   private readonly logger = new StructuredLogger("catalog-client");
-  private readonly baseUrl = process.env.CATALOG_SERVICE_URL || "http://localhost:4003";
+  private readonly baseUrl =
+    process.env.CATALOG_SERVICE_URL ||
+    (process.env.NODE_ENV === "production" ? "http://catalog-service:4003" : "http://localhost:4003");
 
   async reserveStock(variantId: string, quantity: number, orderId: string): Promise<boolean> {
     try {

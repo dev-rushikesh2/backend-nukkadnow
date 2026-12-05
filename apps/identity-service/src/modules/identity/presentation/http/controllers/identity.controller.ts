@@ -63,7 +63,9 @@ export class identityController {
     ]);
     if (!user) throw new NotFoundException("Customer profile not found");
 
-    const orderServiceUrl = process.env.ORDER_SERVICE_URL || "http://localhost:4005";
+    const orderServiceUrl =
+      process.env.ORDER_SERVICE_URL ||
+      (process.env.NODE_ENV === "production" ? "http://order-service:4005" : "http://localhost:4005");
     let totalOrders = 0;
     try {
       const ordRes = await fetch(`${orderServiceUrl}/api/v1/orders/admin?customerId=${encodeURIComponent(userId)}&limit=100`);

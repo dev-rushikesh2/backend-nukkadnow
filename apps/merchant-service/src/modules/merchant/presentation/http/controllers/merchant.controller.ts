@@ -272,7 +272,9 @@ export class MerchantController {
   /** Fire-and-forget: keep discovery search document in sync after any profile update */
   private async syncProfileToDiscovery(merchantId: string, primaryOutletId?: string): Promise<void> {
     if (!primaryOutletId) return;
-    const discoveryUrl = process.env.DISCOVERY_SERVICE_URL || "http://localhost:4004";
+    const discoveryUrl =
+      process.env.DISCOVERY_SERVICE_URL ||
+      (process.env.NODE_ENV === "production" ? "http://discovery-service:4004" : "http://localhost:4004");
     try {
       const merchant = await this.prisma.merchant.findUnique({
         where: { id: merchantId },

@@ -5,9 +5,15 @@ import { PrismaService } from "../../infrastructure/persistence/prisma/prisma.se
 @Injectable()
 export class OrderOutboxRelayService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new StructuredLogger("order-outbox-relay");
-  private readonly analyticsUrl = process.env.ANALYTICS_SERVICE_URL || "http://localhost:4011";
-  private readonly fulfillmentUrl = process.env.FULFILLMENT_SERVICE_URL || "http://localhost:4006";
-  private readonly paymentUrl = process.env.PAYMENT_SERVICE_URL || "http://localhost:4007";
+  private readonly analyticsUrl =
+    process.env.ANALYTICS_SERVICE_URL ||
+    (process.env.NODE_ENV === "production" ? "http://analytics-service:4011" : "http://localhost:4011");
+  private readonly fulfillmentUrl =
+    process.env.FULFILLMENT_SERVICE_URL ||
+    (process.env.NODE_ENV === "production" ? "http://fulfillment-service:4006" : "http://localhost:4006");
+  private readonly paymentUrl =
+    process.env.PAYMENT_SERVICE_URL ||
+    (process.env.NODE_ENV === "production" ? "http://payment-service:4007" : "http://localhost:4007");
   private timer: NodeJS.Timeout | null = null;
   private isFlushing = false;
 
