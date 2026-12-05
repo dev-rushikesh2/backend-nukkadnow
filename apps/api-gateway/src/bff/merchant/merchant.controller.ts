@@ -10,12 +10,14 @@ import {
   Query,
   Headers,
   Req,
+  Optional,
   UseGuards,
   UnauthorizedException,
   ForbiddenException,
 } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from "@nestjs/swagger";
 import { ProxyDispatcherService } from "../../clients/proxy-dispatcher.service";
+import { RealtimeGateway } from "../../realtime/socket.gateway";
 import {
   StaffPermissionGuard,
   RequirePermission,
@@ -57,7 +59,10 @@ export class MerchantController {
   private readonly subscriptionServiceUrl = process.env.SUBSCRIPTION_SERVICE_URL || "http://localhost:4008";
   private readonly notificationServiceUrl = process.env.NOTIFICATION_SERVICE_URL || "http://localhost:4009";
 
-  constructor(private readonly proxy: ProxyDispatcherService) {}
+  constructor(
+    private readonly proxy: ProxyDispatcherService,
+    @Optional() private readonly realtime?: RealtimeGateway
+  ) {}
 
   private async resolveAuthorizedOutletId(
     tenantId: string,
@@ -474,6 +479,14 @@ export class MerchantController {
         .catch(() => {});
     }
 
+    this.realtime?.emitOrderStatusUpdated({
+      id: res?.data?.id || id,
+      orderNumber: orderNum,
+      tenantId,
+      outletId: res?.data?.outletId || outletId,
+      status: "PREPARING",
+    });
+
     return res;
   }
 
@@ -515,6 +528,14 @@ export class MerchantController {
         })
         .catch(() => {});
     }
+
+    this.realtime?.emitOrderStatusUpdated({
+      id: res?.data?.id || id,
+      orderNumber: orderNum,
+      tenantId,
+      outletId: res?.data?.outletId || outletId,
+      status: "READY",
+    });
 
     return res;
   }
@@ -560,7 +581,43 @@ export class MerchantController {
         .catch(() => {});
     }
 
+    this.realtime?.emitOrderStatusUpdated({
+      id: res?.data?.id || id,
+      orderNumber: orderNum,
+      tenantId,
+      outletId: res?.data?.outletId || outletId,
+      status: res?.data?.status || body?.status,
+    });
+
     return res;
+  }
+
+  @Post("orders/:id/verify-token")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("orders:status_prep_ready", "orders:accept", "orders:manage")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Verify customer pickup/delivery token for order handover" })
+  async verifyOrderToken(@Param("id") id: string, @Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch<any>(this.orderServiceUrl, `/api/v1/orders/${encodeURIComponent(id)}/verify-token`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId },
+      body: JSON.stringify(body),
+    });
+  }
+
+  @Post("orders/:id/notes")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("orders:status_prep_ready", "orders:accept", "orders:manage")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Add an internal staff note to an order" })
+  async addOrderNote(@Param("id") id: string, @Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch<any>(this.orderServiceUrl, `/api/v1/orders/${encodeURIComponent(id)}/notes`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId },
+      body: JSON.stringify(body),
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -654,6 +711,31 @@ export class MerchantController {
       return list.filter((p) => p.category === category);
     }
     return list;
+  }
+
+  @Post("catalog/media")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("catalog:create_edit")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Upload compressed product photo to persistent merchant media storage" })
+  async uploadProductMedia(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId } = resolveTenantContext(headers, req);
+    const saved = await this.proxy.dispatch<any>(this.merchantServiceUrl, "/api/v1/merchants/storage/product-media", {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId },
+      body: JSON.stringify({
+        tenantId,
+        productName: body?.productName,
+        fileName: body?.fileName || "product.jpg",
+        mimeType: body?.mimeType || "image/jpeg",
+        fileContentBase64: body?.fileContentBase64,
+      }),
+    });
+
+    const publicBase = (process.env.PUBLIC_API_URL || "https://api.nukkadnow.rushi.cloud").replace(/\/+$/, "");
+    const relativeUrl = String(saved?.relativeUrl || "");
+    const imageUrl = relativeUrl.startsWith("http") ? relativeUrl : `${publicBase}${relativeUrl}`;
+    return { ...saved, imageUrl };
   }
 
   @Post("catalog/products")
@@ -1266,6 +1348,14 @@ export class MerchantController {
         }
       )
       .catch(() => []);
+  }
+
+  @Get("notifications/vapid-public-key")
+  @ApiOperation({ summary: "Get VAPID public key for merchant browser/PWA WebPush subscription" })
+  async getMerchantVapidPublicKey() {
+    return this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/vapid-public-key")
+      .catch(() => ({ publicKey: "" }));
   }
 
   @Post("notifications/register-token")

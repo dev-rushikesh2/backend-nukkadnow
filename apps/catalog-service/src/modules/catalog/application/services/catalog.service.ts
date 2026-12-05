@@ -118,6 +118,7 @@ export class CatalogService {
       description: dto.description,
       category: dto.category,
       subCategory: dto.subCategory,
+      imageUrl: dto.imageUrl?.trim() || undefined,
       isAvailable: true,
       variants,
       createdAt: new Date(),
@@ -166,6 +167,7 @@ export class CatalogService {
       description: product.description,
       category: product.category,
       subCategory: product.subCategory,
+      imageUrl: product.imageUrl || undefined,
       isAvailable: product.isAvailable,
       variants: variantViews,
     };

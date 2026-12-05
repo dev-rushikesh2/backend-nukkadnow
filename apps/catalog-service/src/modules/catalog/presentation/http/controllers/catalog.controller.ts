@@ -263,6 +263,7 @@ export class CatalogController {
         ...(body?.description !== undefined ? { description: String(body.description) } : {}),
         ...(body?.category !== undefined ? { category: String(body.category) } : {}),
         ...(body?.subCategory !== undefined ? { subCategory: body.subCategory ? String(body.subCategory) : null } : {}),
+        ...(body?.imageUrl !== undefined ? { imageUrl: body.imageUrl ? String(body.imageUrl).trim() : null } : {}),
         ...(body?.isAvailable !== undefined ? { isAvailable: Boolean(body.isAvailable) } : {}),
       },
       include: { variants: { include: { stockBalance: true } } },

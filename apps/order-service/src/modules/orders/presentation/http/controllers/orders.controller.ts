@@ -154,12 +154,40 @@ export class OrdersController {
 
     const pageNum = Math.max(1, Number(page) || 1);
     const take = Math.min(100, Math.max(1, Number(limit) || 50));
-    const items = await this.prisma.order.findMany({
+    const rows = await this.prisma.order.findMany({
       where,
-      include: { items: true, events: true },
+      include: { items: true, events: { orderBy: { occurredAt: "asc" } } },
       orderBy: { createdAt: "desc" },
       skip: (pageNum - 1) * take,
       take,
+    });
+
+    const items = rows.map((o) => {
+      const firstMeta: any = (o.events?.[0]?.metadata as any) || {};
+      const totalAmount = Math.round(o.totalAmountPaise / 100);
+      const staffNotes = (o.events || [])
+        .filter((e) => e.eventType === "STAFF_NOTE_ADDED")
+        .map((e) => String((e.metadata as any)?.note || ""))
+        .filter(Boolean);
+      return {
+        ...o,
+        amount: totalAmount,
+        totalAmount,
+        itemsCount: Array.isArray(o.items) ? o.items.reduce((s, it) => s + Number(it.quantity || 1), 0) : 0,
+        customerName: firstMeta.customerName || "Online Customer",
+        customerPhone: firstMeta.customerPhone || "",
+        deliveryAddress: firstMeta.deliveryAddress || "",
+        pickupToken: firstMeta.pickupToken || "",
+        paymentMode: firstMeta.paymentMethod || "UPI",
+        fulfilmentType: o.fulfillmentType === "STORE_PICKUP" ? "Self Pickup" : "Home Delivery",
+        notes: firstMeta.notes || "",
+        staffNotes,
+        items: (o.items || []).map((it) => ({
+          ...it,
+          name: it.title,
+          price: Math.round(it.unitPricePaise / 100),
+        })),
+      };
     });
 
     const liveStatuses = new Set([
@@ -579,6 +607,8 @@ export class OrdersController {
                   shopName: body?.shopName || "NukkadNow Store",
                   shopImage: body?.shopImage || "",
                   shopPhone: body?.shopPhone || "",
+                  customerName: body?.customerName || "Online Customer",
+                  customerPhone: body?.customerPhone || "",
                   categories: body?.categories || "Local Store",
                   deliveryAddress: body?.deliveryAddress || "",
                   itemTotal: Number(body?.itemTotal ?? Math.round(totalPaise / 100)),
@@ -665,6 +695,10 @@ export class OrdersController {
     }
     const firstMeta: any = (order.events?.[0]?.metadata as any) || {};
     const totalAmount = Math.round(order.totalAmountPaise / 100);
+    const staffNotes = (order.events || [])
+      .filter((e) => e.eventType === "STAFF_NOTE_ADDED")
+      .map((e) => String((e.metadata as any)?.note || ""))
+      .filter(Boolean);
     const items = order.items.map((it) => ({
       id: it.id,
       productId: it.productId,
@@ -683,7 +717,10 @@ export class OrdersController {
       data: {
         ...order,
         items,
+        amount: totalAmount,
         totalAmount,
+        customerName: firstMeta.customerName || "Online Customer",
+        customerPhone: firstMeta.customerPhone || "",
         shopName: firstMeta.shopName || "NukkadNow Store",
         shopImage: firstMeta.shopImage || "",
         shopPhone: firstMeta.shopPhone || "",
@@ -692,6 +729,9 @@ export class OrdersController {
         pickupToken: firstMeta.pickupToken,
         deliveryAddress: firstMeta.deliveryAddress || "",
         paymentMethod: firstMeta.paymentMethod || "UPI",
+        paymentMode: firstMeta.paymentMethod || "UPI",
+        notes: firstMeta.notes || "",
+        staffNotes,
         pricing: {
           itemTotal: firstMeta.itemTotal ?? computedItemTotal,
           discount: firstMeta.discount ?? 0,
@@ -869,5 +909,82 @@ export class OrdersController {
     }
 
     return { success: true, data: updated };
+  }
+
+  @Post(":id/verify-token")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Verify customer pickup/delivery token for an order" })
+  async verifyOrderToken(
+    @Param("id") id: string,
+    @Body() body: { token?: string },
+    @Headers("x-tenant-id") headerTenantId?: string,
+    @Req() req?: any
+  ) {
+    const callerTenantId = headerTenantId || req?.user?.tenantId;
+    const order = await this.prisma.order.findFirst({
+      where: { OR: [{ id }, { orderNumber: id }] },
+      include: { events: { orderBy: { occurredAt: "asc" } } },
+    });
+    if (!order) throw new NotFoundException(`Order '${id}' not found`);
+    if (callerTenantId && order.tenantId !== callerTenantId) {
+      throw new ForbiddenException("Cross-tenant access forbidden");
+    }
+
+    const firstMeta: any = (order.events?.[0]?.metadata as any) || {};
+    const expected = String(firstMeta.pickupToken || "").trim().toUpperCase();
+    const entered = String(body?.token || "").trim().toUpperCase();
+    const normalizedExpected = expected.replace(/^T-/, "");
+    const normalizedEntered = entered.replace(/^T-/, "");
+    const verified = Boolean(entered && expected && (entered === expected || normalizedEntered === normalizedExpected));
+
+    if (verified) {
+      await this.prisma.orderEvent.create({
+        data: {
+          orderId: order.id,
+          eventType: "PICKUP_TOKEN_VERIFIED",
+          fromStatus: order.status,
+          toStatus: order.status,
+          metadata: { verifiedAt: new Date().toISOString() },
+        },
+      });
+    }
+
+    return {
+      success: true,
+      verified,
+      message: verified ? "Token verified cleanly." : "Invalid pickup token. Please confirm with customer.",
+    };
+  }
+
+  @Post(":id/notes")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Append an internal merchant staff note to an order" })
+  async addOrderStaffNote(
+    @Param("id") id: string,
+    @Body() body: { note?: string },
+    @Headers("x-tenant-id") headerTenantId?: string,
+    @Req() req?: any
+  ) {
+    const callerTenantId = headerTenantId || req?.user?.tenantId;
+    const note = String(body?.note || "").trim();
+    if (!note) throw new BadRequestException("Note cannot be empty");
+
+    const order = await this.prisma.order.findFirst({ where: { OR: [{ id }, { orderNumber: id }] } });
+    if (!order) throw new NotFoundException(`Order '${id}' not found`);
+    if (callerTenantId && order.tenantId !== callerTenantId) {
+      throw new ForbiddenException("Cross-tenant access forbidden");
+    }
+
+    await this.prisma.orderEvent.create({
+      data: {
+        orderId: order.id,
+        eventType: "STAFF_NOTE_ADDED",
+        fromStatus: order.status,
+        toStatus: order.status,
+        metadata: { note, createdAt: new Date().toISOString() },
+      },
+    });
+
+    return { success: true, notes: note };
   }
 }

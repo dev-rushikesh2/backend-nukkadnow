@@ -4,6 +4,7 @@ import { NotificationService } from "../../../application/services/notification.
 import { CreateTemplateDto, SendNotificationDto } from "../../../application/dto/notification.dto";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
 import { FcmPushAdapter } from "../../../infrastructure/external-clients/fcm-push.adapter";
+import { WebPushAdapter } from "../../../infrastructure/external-clients/web-push.adapter";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
 
 @ApiTags("Notifications & Messaging")
@@ -12,8 +13,15 @@ export class NotificationsController {
   constructor(
     private readonly notifService: NotificationService,
     private readonly prisma: PrismaService,
-    private readonly fcmPush: FcmPushAdapter
+    private readonly fcmPush: FcmPushAdapter,
+    private readonly webPush: WebPushAdapter
   ) {}
+
+  @Get("vapid-public-key")
+  @ApiOperation({ summary: "Get VAPID public key for browser/PWA WebPush subscription" })
+  getVapidPublicKey() {
+    return { publicKey: this.webPush.getPublicKey() };
+  }
 
   private async dispatchPushTokens(params: {
     userId?: string;
@@ -45,15 +53,48 @@ export class NotificationsController {
       }
     }
 
+    const category = String(params.data?.category || "").toUpperCase();
+    const isOrderAlert = category.includes("ORDER");
+    const isMerchant = (params.role || "").toUpperCase() === "MERCHANT";
+    const channelId = isMerchant ? "nukkadnow_orders_high_priority" : "nukkadnow_customer_alerts";
+    const sound = isOrderAlert ? "order_received" : "default";
+
     let sent = 0;
     let lastProvider = "FCM_NONE";
     for (const token of tokensSet) {
+      if (token.startsWith("webpush:")) {
+        try {
+          const subscription = JSON.parse(token.slice("webpush:".length));
+          const wp = await this.webPush.sendWebPush(subscription, {
+            title: params.title,
+            body: params.body,
+            category: params.data?.category,
+            actionRoute: params.data?.actionRoute || (isMerchant ? "/order-inbox" : "/orders"),
+            tag: params.data?.jobId || `nk-${Date.now()}`,
+            sound,
+          });
+          lastProvider = "WEB_PUSH_VAPID";
+          if (wp.success) {
+            sent++;
+          } else if (wp.status === 404 || wp.status === 410) {
+            await this.prisma.pushDeviceToken.delete({ where: { token } }).catch(() => {});
+          }
+        } catch {}
+        continue;
+      }
+
+      if (token.startsWith("cap_mer_") || token.startsWith("fcm_mer_") || token.startsWith("fcm_web_")) {
+        continue;
+      }
+
       const res = await this.fcmPush
         .sendPush({
           token,
           title: params.title,
           body: params.body,
           data: params.data,
+          channelId,
+          sound,
         })
         .catch((err: any) => ({ success: false, provider: "FIREBASE_FCM", error: err?.message }));
       lastProvider = res?.provider || lastProvider;
@@ -249,15 +290,25 @@ export class NotificationsController {
       take: 50,
     });
 
-    return jobs.map((j: any) => ({
-      id: j.id,
-      title: j.title || "NukkadNow Update",
-      message: j.message || j.template?.templateBody || "",
-      channel: j.channel,
-      cityCode: j.cityCode,
-      isRead: j.isRead,
-      createdAt: j.createdAt,
-    }));
+    return jobs.map((j: any) => {
+      const templateCode = String(j.template?.code || "").toUpperCase();
+      const isOrderAlert = templateCode.includes("ORDER") || String(j.title || "").toLowerCase().includes("order");
+      return {
+        id: j.id,
+        title: j.title || "NukkadNow Update",
+        message: j.message || j.template?.templateBody || "",
+        category: isOrderAlert ? "ORDER_INCOMING" : templateCode || "GENERAL",
+        actionRoute: isOrderAlert
+          ? targetRole === "MERCHANT"
+            ? "/order-inbox"
+            : "/orders"
+          : "/notifications",
+        channel: j.channel,
+        cityCode: j.cityCode,
+        isRead: j.isRead,
+        createdAt: j.createdAt,
+      };
+    });
   }
 
   @Patch("read-all")

@@ -73,6 +73,11 @@ export class CreateProductDto {
   @IsOptional()
   subCategory?: string;
 
+  @ApiProperty({ example: "https://api.nukkadnow.rushi.cloud/api/v1/storage/merchant-docs/...", required: false })
+  @IsString()
+  @IsOptional()
+  imageUrl?: string;
+
   @ApiProperty({ type: [CreateVariantDto] })
   @IsArray()
   @ValidateNested({ each: true })

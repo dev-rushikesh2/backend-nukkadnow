@@ -10,11 +10,13 @@ import {
   Query,
   Headers,
   Req,
+  Optional,
   UnauthorizedException,
   ForbiddenException,
 } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from "@nestjs/swagger";
 import { ProxyDispatcherService } from "../../clients/proxy-dispatcher.service";
+import { RealtimeGateway } from "../../realtime/socket.gateway";
 import { searchLocationsWithOsm, reverseGeocodeWithOsm } from "../shared/locations.helper";
 import * as jwt from "jsonwebtoken";
 
@@ -46,8 +48,17 @@ function resolveProductImage(rawUrl?: string | null, name?: string, category?: s
   const text = `${name || ""} ${subCategory || ""} ${category || ""}`.toLowerCase();
   const isActuallyRice = /\b(rice|chawal|basmati|kolam|poha|tandul)\b/.test(text);
 
-  if (cleaned && cleaned.startsWith("http") && (!cleaned.includes(staleRiceId) || isActuallyRice)) {
-    return cleaned;
+  if (cleaned) {
+    if (cleaned.startsWith("/api/v1/storage/")) {
+      const publicBase = (process.env.PUBLIC_API_URL || "https://api.nukkadnow.rushi.cloud").replace(/\/+$/, "");
+      return `${publicBase}${cleaned}`;
+    }
+    if (cleaned.startsWith("data:image/")) {
+      return cleaned;
+    }
+    if (cleaned.startsWith("http") && (!cleaned.includes(staleRiceId) || isActuallyRice)) {
+      return cleaned;
+    }
   }
 
   if (/pickle|achar|lonche/.test(text)) return "https://images.unsplash.com/photo-1519147683487-66e0c2d0b5a0?auto=format&fit=crop&w=500&q=80";
@@ -151,7 +162,50 @@ export class CustomerController {
   private readonly paymentServiceUrl = process.env.PAYMENT_SERVICE_URL as string;
   private readonly notificationServiceUrl = process.env.NOTIFICATION_SERVICE_URL || "http://localhost:4009";
 
-  constructor(private readonly proxy: ProxyDispatcherService) {}
+  constructor(
+    private readonly proxy: ProxyDispatcherService,
+    @Optional() private readonly realtime?: RealtimeGateway
+  ) {}
+
+  private notifyMerchantNewOrder(orderResult: any, fallbackTenantId?: string, fallbackOutletId?: string): void {
+    const orderObj = orderResult?.data || orderResult || {};
+    const tenantId = orderObj?.tenantId || fallbackTenantId;
+    const outletId = orderObj?.outletId || fallbackOutletId;
+    const orderNum = orderObj?.orderNumber || "";
+
+    if (this.realtime && (outletId || tenantId)) {
+      this.realtime.emitOrderCreated({
+        id: orderObj?.id,
+        orderNumber: orderNum,
+        tenantId: tenantId ? String(tenantId) : undefined,
+        outletId: outletId ? String(outletId) : undefined,
+        status: orderObj?.status || "CONFIRMED",
+        totalAmount: orderObj?.totalAmount ?? (orderObj?.totalAmountPaise ? Math.round(Number(orderObj.totalAmountPaise) / 100) : 0),
+        customerName: orderObj?.customerName,
+      });
+    }
+
+    if (tenantId) {
+      void this.proxy
+        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
+          method: "POST",
+          body: JSON.stringify({
+            userId: String(tenantId),
+            role: "MERCHANT",
+            category: "ORDER_INCOMING",
+            title: orderNum ? `New Order #${orderNum} Received!` : "New Customer Order Received!",
+            message: "Open Order Inbox to review items and confirm preparation time.",
+            actionRoute: "/order-inbox",
+            data: {
+              orderId: String(orderObj?.id || ""),
+              orderNumber: String(orderNum || ""),
+              sound: "order_received",
+            },
+          }),
+        })
+        .catch(() => {});
+    }
+  }
 
   // -------------------------------------------------------------------------
   // Customer Location Search & Reverse Geocoding (Swiggy / Zomato / Blinkit)
@@ -536,11 +590,25 @@ export class CustomerController {
       "x-customer-id": sub,
     };
     if (idempotencyKey) extraHeaders["idempotency-key"] = idempotencyKey;
-    return this.proxy.dispatch(this.orderServiceUrl, "/api/v1/orders/checkout", {
+    const res = await this.proxy.dispatch<any>(this.orderServiceUrl, "/api/v1/orders/checkout", {
       method: "POST",
       headers: extraHeaders,
       body: JSON.stringify(body),
     });
+    this.notifyMerchantNewOrder(res, body?.tenantId, body?.outletId || body?.shopId);
+    return res;
+  }
+
+  @Post("checkout/initiate")
+  @ApiBearerAuth()
+  async initiateCheckout(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    return this.placeOrder({ ...body, paymentMethod: body?.paymentMethod || "ONLINE" }, headers, req);
+  }
+
+  @Post("checkout/cod")
+  @ApiBearerAuth()
+  async codCheckout(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    return this.placeOrder({ ...body, paymentMethod: "COD" }, headers, req);
   }
 
   @Post("orders")
@@ -551,21 +619,49 @@ export class CustomerController {
     let tenantId = body?.tenantId;
     const shopId = body?.shopId || body?.outletId;
     if (!tenantId && shopId) {
-      const outlet = await this.proxy
+      const publicOutlet = await this.proxy
         .dispatch<any>(this.merchantServiceUrl, `/api/v1/merchants/outlets/public/${encodeURIComponent(shopId)}`)
         .catch(() => null);
-      tenantId = outlet?.merchantId || shopId;
+      if (publicOutlet?.merchantId) {
+        tenantId = publicOutlet.merchantId;
+      } else {
+        const directOutlet = await this.proxy
+          .dispatch<any>(this.merchantServiceUrl, `/api/v1/merchants/outlets/${encodeURIComponent(shopId)}`)
+          .catch(() => null);
+        tenantId = directOutlet?.merchantId || directOutlet?.tenantId;
+      }
+      if (!tenantId && Array.isArray(body?.items) && body.items[0]?.productId) {
+        const prod = await this.proxy
+          .dispatch<any>(this.catalogServiceUrl, `/api/v1/catalog/products/${encodeURIComponent(body.items[0].productId)}`)
+          .catch(() => null);
+        tenantId = prod?.tenantId;
+      }
+      if (!tenantId) tenantId = shopId;
     }
 
+    let customerName = body?.customerName;
+    let customerPhone = body?.customerPhone;
     let deliveryLat = body?.deliveryLat;
     let deliveryLng = body?.deliveryLng;
-    if ((deliveryLat === undefined || deliveryLng === undefined) && headers?.authorization) {
-      const addrRes = await this.proxy
-        .dispatch<any>(this.identityServiceUrl, "/api/v1/identity/addresses", {
-          method: "GET",
-          headers: { authorization: headers.authorization },
-        })
-        .catch(() => null);
+    if (headers?.authorization && (!customerName || !customerPhone || deliveryLat === undefined || deliveryLng === undefined)) {
+      const [addrRes, meRes] = await Promise.all([
+        deliveryLat === undefined || deliveryLng === undefined
+          ? this.proxy
+              .dispatch<any>(this.identityServiceUrl, "/api/v1/identity/addresses", {
+                method: "GET",
+                headers: { authorization: headers.authorization },
+              })
+              .catch(() => null)
+          : Promise.resolve(null),
+        !customerName || !customerPhone
+          ? this.proxy
+              .dispatch<any>(this.identityServiceUrl, "/api/v1/identity/profile", {
+                method: "GET",
+                headers: { authorization: headers.authorization },
+              })
+              .catch(() => null)
+          : Promise.resolve(null),
+      ]);
       const addrs: any[] = Array.isArray(addrRes?.data) ? addrRes.data : [];
       const chosen =
         (body?.addressId ? addrs.find((a) => String(a.id) === String(body.addressId)) : null) ||
@@ -575,32 +671,26 @@ export class CustomerController {
         deliveryLat = chosen.latitude;
         deliveryLng = chosen.longitude;
       }
+      const userObj = meRes?.data || meRes?.user || meRes || {};
+      customerName = customerName || userObj.fullName || userObj.name || "Online Customer";
+      customerPhone = customerPhone || userObj.phoneNumber || userObj.phone || "";
     }
 
     const createdOrder = await this.proxy.dispatch<any>(this.orderServiceUrl, "/api/v1/orders/customer-place", {
       method: "POST",
       headers: { authorization: headers.authorization, "x-customer-id": sub },
-      body: JSON.stringify({ ...body, outletId: shopId, tenantId, deliveryLat, deliveryLng }),
+      body: JSON.stringify({
+        ...body,
+        outletId: shopId,
+        tenantId,
+        customerName,
+        customerPhone,
+        deliveryLat,
+        deliveryLng,
+      }),
     });
 
-    const merchantUserId = createdOrder?.tenantId || createdOrder?.data?.tenantId || tenantId;
-    const orderNum = createdOrder?.orderNumber || createdOrder?.data?.orderNumber || "";
-    if (merchantUserId) {
-      void this.proxy
-        .dispatch(this.notificationServiceUrl, "/api/v1/notifications/send-user-push", {
-          method: "POST",
-          body: JSON.stringify({
-            userId: String(merchantUserId),
-            role: "MERCHANT",
-            category: "ORDER_INCOMING",
-            title: orderNum ? `New Order #${orderNum} Received!` : "New Customer Order Received!",
-            message: "Open Order Inbox to review items and confirm preparation time.",
-            actionRoute: "/order-inbox",
-          }),
-        })
-        .catch(() => {});
-    }
-
+    this.notifyMerchantNewOrder(createdOrder, tenantId, shopId);
     return createdOrder;
   }
 
@@ -839,6 +929,14 @@ export class CustomerController {
       })
       .catch(() => {});
     return { success: true };
+  }
+
+  @Get("notifications/vapid-public-key")
+  @ApiOperation({ summary: "Get VAPID public key for customer web push" })
+  async getCustomerVapidPublicKey() {
+    return this.proxy
+      .dispatch(this.notificationServiceUrl, "/api/v1/notifications/vapid-public-key")
+      .catch(() => ({ publicKey: "" }));
   }
 
   @Post("notifications/register-token")

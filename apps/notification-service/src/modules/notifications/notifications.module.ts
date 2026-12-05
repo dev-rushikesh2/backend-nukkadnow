@@ -9,6 +9,7 @@ import { Msg91SmsAdapter } from "./infrastructure/external-clients/msg91-sms.ada
 import { WhatsAppCloudAdapter } from "./infrastructure/external-clients/whatsapp-cloud.adapter";
 import { SmtpEmailAdapter } from "./infrastructure/external-clients/smtp-email.adapter";
 import { FcmPushAdapter } from "./infrastructure/external-clients/fcm-push.adapter";
+import { WebPushAdapter } from "./infrastructure/external-clients/web-push.adapter";
 import { NotificationChannelFactory } from "./infrastructure/external-clients/channel-factory.service";
 
 @Module({
@@ -21,12 +22,13 @@ import { NotificationChannelFactory } from "./infrastructure/external-clients/ch
     WhatsAppCloudAdapter,
     SmtpEmailAdapter,
     FcmPushAdapter,
+    WebPushAdapter,
     NotificationChannelFactory,
     {
       provide: NotificationRepositoryPort,
       useClass: PrismaNotificationRepository,
     },
   ],
-  exports: [NotificationService, SmtpEmailAdapter, FcmPushAdapter, PrismaService],
+  exports: [NotificationService, SmtpEmailAdapter, FcmPushAdapter, WebPushAdapter, PrismaService],
 })
 export class NotificationsModule {}

@@ -13,6 +13,8 @@ export interface SendPushOptions {
   body: string;
   data?: Record<string, string>;
   imageUrl?: string;
+  channelId?: string;
+  sound?: string;
 }
 
 @Injectable()
@@ -128,10 +130,13 @@ export class FcmPushAdapter implements ChannelDispatchPort {
         ...(options.token ? { token: options.token } : { topic: options.topic || "all" }),
         android: {
           priority: "high",
+          ttl: 60_000,
           notification: {
-            sound: "default",
-            clickAction: "FLUTTER_NOTIFICATION_CLICK",
-            channelId: "nukkadnow_orders_high_priority",
+            sound: options.sound || "order_received",
+            channelId: options.channelId || "nukkadnow_orders_high_priority",
+            visibility: "public",
+            defaultVibrateTimings: false,
+            vibrateTimingsMillis: [0, 350, 150, 450],
           },
         },
         apns: {
