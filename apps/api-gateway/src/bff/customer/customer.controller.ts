@@ -17,7 +17,7 @@ import {
 import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from "@nestjs/swagger";
 import { ProxyDispatcherService } from "../../clients/proxy-dispatcher.service";
 import { RealtimeGateway } from "../../realtime/socket.gateway";
-import { searchLocationsWithOsm, reverseGeocodeWithOsm } from "../shared/locations.helper";
+import { searchLocationsWithOsm, reverseGeocodeWithOsm, getRoadRouteWithOsm } from "../shared/locations.helper";
 import * as jwt from "jsonwebtoken";
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
@@ -780,18 +780,27 @@ export class CustomerController {
     const storeLng = Number(outlet?.longitude ?? 77.0082);
     const destLat = Number(order?.deliveryLat ?? (storeLat + 0.008).toFixed(5));
     const destLng = Number(order?.deliveryLng ?? (storeLng + 0.009).toFixed(5));
-    const riderLat = Number(((storeLat + destLat) / 2).toFixed(5));
-    const riderLng = Number(((storeLng + destLng) / 2).toFixed(5));
+    const roadRoute = await getRoadRouteWithOsm(storeLat, storeLng, destLat, destLng);
+    const routePath = roadRoute.routePath;
+    const statusUpper = String(order?.status || "CONFIRMED").toUpperCase();
+    const progressRatio = ["COMPLETED", "DELIVERED"].includes(statusUpper)
+      ? 1
+      : ["READY", "READY_FOR_PICKUP", "OUT_FOR_DELIVERY"].includes(statusUpper)
+        ? 0.55
+        : 0.25;
+    const riderIdx = Math.min(routePath.length - 1, Math.max(0, Math.floor((routePath.length - 1) * progressRatio)));
+    const [riderLat, riderLng] = routePath[riderIdx] || [storeLat, storeLng];
     const firstRider = Array.isArray(outlet?.deliverySettings?.riders) && outlet.deliverySettings.riders.length > 0
       ? outlet.deliverySettings.riders[0]
       : null;
 
-    const etaDate = new Date(Date.now() + 25 * 60000);
+    const etaMinutes = Math.max(8, roadRoute.durationMinutes + (progressRatio < 0.5 ? 12 : 4));
+    const etaDate = new Date(Date.now() + etaMinutes * 60000);
     const estimatedDelivery = etaDate.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
     return {
       orderId: order?.orderNumber || id,
-      status: order?.status || "CONFIRMED",
+      status: statusUpper,
       deliveryTaskStatus: taskRes?.data?.status || null,
       fulfillmentType: order?.fulfillmentType || "MERCHANT_DELIVERY",
       shopName: order?.shopName || outlet?.name || "NukkadNow Store",
@@ -799,8 +808,8 @@ export class CustomerController {
       itemCount: Array.isArray(order?.items) ? order.items.reduce((s: number, it: any) => s + Number(it.quantity || 1), 0) : 1,
       totalAmount: order?.totalAmount ?? 0,
       estimatedDelivery,
-      etaMinutes: 25,
-      distanceKm: "1.4 km",
+      etaMinutes,
+      distanceKm: roadRoute.distanceKm,
       shopImage: order?.shopImage || outlet?.image || "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=200",
       deliveryAddress: order?.deliveryAddress || outlet?.fullAddress || "",
       rider: {
@@ -821,11 +830,7 @@ export class CustomerController {
       storeCoords: [storeLat, storeLng],
       destCoords: [destLat, destLng],
       riderCoords: [riderLat, riderLng],
-      routePath: [
-        [storeLat, storeLng],
-        [riderLat, riderLng],
-        [destLat, destLng],
-      ],
+      routePath,
     };
   }
 

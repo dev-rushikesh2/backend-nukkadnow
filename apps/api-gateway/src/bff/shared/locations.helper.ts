@@ -245,3 +245,94 @@ export async function reverseGeocodeWithOsm(opts: {
     },
   };
 }
+
+export interface RoadRouteResult {
+  routePath: [number, number][];
+  distanceKm: string;
+  durationMinutes: number;
+  source: "osrm" | "fallback";
+}
+
+const roadRouteCache = new Map<string, RoadRouteResult>();
+
+function calcHaversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export async function getRoadRouteWithOsm(
+  fromLat: number,
+  fromLng: number,
+  toLat: number,
+  toLng: number,
+): Promise<RoadRouteResult> {
+  const samePoint = Math.abs(fromLat - toLat) < 0.00005 && Math.abs(fromLng - toLng) < 0.00005;
+  if (samePoint || [fromLat, fromLng, toLat, toLng].some((n) => !Number.isFinite(n))) {
+    return {
+      routePath: [
+        [fromLat, fromLng],
+        [toLat, toLng],
+      ],
+      distanceKm: "0.1 km",
+      durationMinutes: 5,
+      source: "fallback",
+    };
+  }
+
+  const key = `${fromLat.toFixed(4)},${fromLng.toFixed(4)}->${toLat.toFixed(4)},${toLng.toFixed(4)}`;
+  const cached = roadRouteCache.get(key);
+  if (cached) return cached;
+
+  try {
+    const url = `https://router.project-osrm.org/route/v1/driving/${fromLng},${fromLat};${toLng},${toLat}?overview=full&geometries=geojson`;
+    const res = await fetch(url, {
+      headers: { "User-Agent": "NukkadNow-Platform/1.0 (route-engine)" },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (res.ok) {
+      const json: any = await res.json();
+      const route = Array.isArray(json?.routes) ? json.routes[0] : null;
+      const rawCoords = route?.geometry?.coordinates;
+      if (Array.isArray(rawCoords) && rawCoords.length >= 2) {
+        const routePath: [number, number][] = rawCoords.map((pt: any) => [
+          Number(Number(pt[1]).toFixed(6)),
+          Number(Number(pt[0]).toFixed(6)),
+        ]);
+        const meters = Number(route.distance ?? 0);
+        const seconds = Number(route.duration ?? 0);
+        const result: RoadRouteResult = {
+          routePath,
+          distanceKm: `${Math.max(0.1, meters / 1000).toFixed(1)} km`,
+          durationMinutes: Math.max(3, Math.round(seconds / 60)),
+          source: "osrm",
+        };
+        if (roadRouteCache.size >= 250) {
+          const oldest = roadRouteCache.keys().next().value;
+          if (oldest) roadRouteCache.delete(oldest);
+        }
+        roadRouteCache.set(key, result);
+        return result;
+      }
+    }
+  } catch {
+    // Graceful fallback to straight segment below when OSRM is unreachable
+  }
+
+  const approxKm = Math.max(0.2, calcHaversineKm(fromLat, fromLng, toLat, toLng) * 1.25);
+  return {
+    routePath: [
+      [fromLat, fromLng],
+      [Number(((fromLat + toLat) / 2).toFixed(5)), Number(((fromLng + toLng) / 2).toFixed(5))],
+      [toLat, toLng],
+    ],
+    distanceKm: `${approxKm.toFixed(1)} km`,
+    durationMinutes: Math.max(5, Math.round(approxKm * 4)),
+    source: "fallback",
+  };
+}
