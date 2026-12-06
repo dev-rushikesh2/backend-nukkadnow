@@ -2,6 +2,11 @@ import { Controller, Post, Get, Patch, Body, Param, Query, Headers, Req, Unautho
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
 import { OrderService } from "../../../application/services/order.service";
 import { OrderOutboxRelayService } from "../../../application/services/order-outbox-relay.service";
+import {
+  OrderAutoProgressService,
+  extractOrderAutoTimer,
+  normalizeTargetFinalStatus,
+} from "../../../application/services/order-auto-progress.service";
 import { AddToCartDto, CheckoutDto, AcceptOrderDto } from "../../../application/dto/order.dto";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
 
@@ -15,6 +20,7 @@ export class OrdersController {
   constructor(
     private readonly orderService: OrderService,
     private readonly outboxRelay: OrderOutboxRelayService,
+    private readonly autoProgress: OrderAutoProgressService,
     private readonly prisma: PrismaService
   ) {}
 
@@ -156,26 +162,28 @@ export class OrdersController {
 
     const pageNum = Math.max(1, Number(page) || 1);
     const take = Math.min(100, Math.max(1, Number(limit) || 50));
-    const rows = await this.prisma.order.findMany({
+    const rawRows = await this.prisma.order.findMany({
       where,
       include: { items: true, events: { orderBy: { occurredAt: "asc" } } },
       orderBy: { createdAt: "desc" },
       skip: (pageNum - 1) * take,
       take,
     });
+    const rows = await Promise.all(rawRows.map((o) => this.autoProgress.processOrderIfDue(o)));
 
     const items = rows.map((o) => {
       const firstMeta: any = (o.events?.[0]?.metadata as any) || {};
       const totalAmount = Math.round(o.totalAmountPaise / 100);
       const staffNotes = (o.events || [])
-        .filter((e) => e.eventType === "STAFF_NOTE_ADDED")
-        .map((e) => String((e.metadata as any)?.note || ""))
+        .filter((e: any) => e.eventType === "STAFF_NOTE_ADDED")
+        .map((e: any) => String((e.metadata as any)?.note || ""))
         .filter(Boolean);
+      const autoTimer = extractOrderAutoTimer(o.status, o.events || []);
       return {
         ...o,
         amount: totalAmount,
         totalAmount,
-        itemsCount: Array.isArray(o.items) ? o.items.reduce((s, it) => s + Number(it.quantity || 1), 0) : 0,
+        itemsCount: Array.isArray(o.items) ? o.items.reduce((s: number, it: any) => s + Number(it.quantity || 1), 0) : 0,
         customerName: firstMeta.customerName || "Online Customer",
         customerPhone: firstMeta.customerPhone || "",
         deliveryAddress: firstMeta.deliveryAddress || "",
@@ -184,6 +192,11 @@ export class OrdersController {
         paymentMode: firstMeta.paymentMethod || "UPI",
         paymentMethod: firstMeta.paymentMethod || "UPI",
         qrSource: firstMeta.qrSource || "",
+        autoTimer,
+        prepMinutes: autoTimer?.prepMinutes ?? null,
+        autoAdvance: Boolean(autoTimer?.enabled),
+        readyAt: autoTimer?.readyAt ?? null,
+        targetFinalStatus: autoTimer?.targetFinalStatus ?? null,
         fulfilmentType:
           o.fulfillmentType === "WALK_IN"
             ? "Walk-in"
@@ -194,7 +207,7 @@ export class OrdersController {
                 : "Home Delivery",
         notes: firstMeta.notes || "",
         staffNotes,
-        items: (o.items || []).map((it) => ({
+        items: (o.items || []).map((it: any) => ({
           ...it,
           name: it.title,
           price: Math.round(it.unitPricePaise / 100),
@@ -514,15 +527,17 @@ export class OrdersController {
     const where: any = { customerId };
     if (status && status !== "ALL") where.status = status.toUpperCase();
 
-    const rows = await this.prisma.order.findMany({
+    const rawRows = await this.prisma.order.findMany({
       where,
       include: { items: true, events: { orderBy: { occurredAt: "asc" } } },
       orderBy: { createdAt: "desc" },
       take: 100,
     });
+    const rows = await Promise.all(rawRows.map((o) => this.autoProgress.processOrderIfDue(o)));
 
     const data = rows.map((o) => {
       const firstMeta: any = (o.events?.[0]?.metadata as any) || {};
+      const autoTimer = extractOrderAutoTimer(o.status, o.events || []);
       const statusLower = o.status.toLowerCase();
       const uiStatus =
         o.status === "COMPLETED"
@@ -535,6 +550,7 @@ export class OrdersController {
         PENDING_PAYMENT: "Order Placed",
         PREPARING: "Being Prepared",
         READY: o.fulfillmentType === "STORE_PICKUP" ? "Ready for Pickup" : "Out for Delivery",
+        OUT_FOR_DELIVERY: "On the Way",
         COMPLETED: "Delivered / Completed",
         CANCELLED: "Cancelled",
       };
@@ -554,7 +570,10 @@ export class OrdersController {
         fulfillmentType: o.fulfillmentType,
         pickupToken: firstMeta.pickupToken,
         deliveryAddress: firstMeta.deliveryAddress,
-        items: o.items.map((it) => ({
+        autoTimer,
+        prepMinutes: autoTimer?.prepMinutes ?? null,
+        readyAt: autoTimer?.readyAt ?? null,
+        items: o.items.map((it: any) => ({
           id: it.id,
           productId: it.productId,
           name: it.title,
@@ -732,24 +751,26 @@ export class OrdersController {
     @Headers("x-customer-id") callerCustomerId?: string,
     @Headers("x-tenant-id") callerTenantId?: string
   ) {
-    const order = await this.prisma.order.findFirst({
+    const rawOrder = await this.prisma.order.findFirst({
       where: { OR: [{ id }, { orderNumber: id }] },
       include: { items: true, events: { orderBy: { occurredAt: "asc" } } },
     });
-    if (!order) throw new NotFoundException(`Order '${id}' not found`);
-    if (callerCustomerId && order.customerId !== callerCustomerId) {
+    if (!rawOrder) throw new NotFoundException(`Order '${id}' not found`);
+    if (callerCustomerId && rawOrder.customerId !== callerCustomerId) {
       throw new ForbiddenException("Cross-customer order access forbidden");
     }
-    if (callerTenantId && order.tenantId !== callerTenantId) {
+    if (callerTenantId && rawOrder.tenantId !== callerTenantId) {
       throw new ForbiddenException("Cross-tenant order access forbidden");
     }
+    const order = await this.autoProgress.processOrderIfDue(rawOrder);
+    const autoTimer = extractOrderAutoTimer(order.status, order.events || []);
     const firstMeta: any = (order.events?.[0]?.metadata as any) || {};
     const totalAmount = Math.round(order.totalAmountPaise / 100);
     const staffNotes = (order.events || [])
-      .filter((e) => e.eventType === "STAFF_NOTE_ADDED")
-      .map((e) => String((e.metadata as any)?.note || ""))
+      .filter((e: any) => e.eventType === "STAFF_NOTE_ADDED")
+      .map((e: any) => String((e.metadata as any)?.note || ""))
       .filter(Boolean);
-    const items = order.items.map((it) => ({
+    const items = order.items.map((it: any) => ({
       id: it.id,
       productId: it.productId,
       name: it.title,
@@ -760,7 +781,7 @@ export class OrdersController {
       unitPricePaise: it.unitPricePaise,
       totalPricePaise: it.totalPricePaise,
     }));
-    const computedItemTotal = items.reduce((s, it) => s + it.price * it.quantity, 0);
+    const computedItemTotal = items.reduce((s: number, it: any) => s + it.price * it.quantity, 0);
 
     return {
       success: true,
@@ -782,6 +803,11 @@ export class OrdersController {
         paymentMode: firstMeta.paymentMethod || "UPI",
         notes: firstMeta.notes || "",
         staffNotes,
+        autoTimer,
+        prepMinutes: autoTimer?.prepMinutes ?? null,
+        autoAdvance: Boolean(autoTimer?.enabled),
+        readyAt: autoTimer?.readyAt ?? null,
+        targetFinalStatus: autoTimer?.targetFinalStatus ?? null,
         pricing: {
           itemTotal: firstMeta.itemTotal ?? computedItemTotal,
           discount: firstMeta.discount ?? 0,
@@ -794,16 +820,22 @@ export class OrdersController {
 
   @Post(":id/accept")
   @ApiBearerAuth()
-  @ApiOperation({ summary: "Merchant accepts confirmed order with prep estimate" })
+  @ApiOperation({ summary: "Merchant accepts confirmed order with prep estimate & optional auto-progression timer" })
   async acceptOrder(
     @Param("id") id: string,
     @Body() dto: AcceptOrderDto,
     @Headers("x-tenant-id") headerTenantId?: string,
     @Req() req?: any
   ) {
+    const mins = Math.min(180, Math.max(1, Number(dto?.estimatedMinutes ?? dto?.prepTimeMinutes ?? dto?.prepMinutes ?? 15) || 15));
     return this.updateStatus(
       id,
-      { status: "PREPARING", prepMinutes: Number(dto?.estimatedMinutes ?? dto?.prepTimeMinutes ?? dto?.prepMinutes ?? 15) || 15 },
+      {
+        status: "PREPARING",
+        prepMinutes: mins,
+        autoAdvance: dto?.autoAdvance !== false,
+        targetFinalStatus: dto?.targetFinalStatus || "READY",
+      },
       headerTenantId,
       req
     );
@@ -817,15 +849,23 @@ export class OrdersController {
     @Headers("x-tenant-id") headerTenantId?: string,
     @Req() req?: any
   ) {
-    return this.updateStatus(id, { status: "READY" }, headerTenantId, req);
+    return this.updateStatus(id, { status: "READY", autoAdvance: false }, headerTenantId, req);
   }
 
   @Patch(":id/status")
   @ApiBearerAuth()
-  @ApiOperation({ summary: "Merchant updates order status" })
+  @ApiOperation({ summary: "Merchant updates order status and/or auto-progression timer" })
   async updateStatus(
     @Param("id") id: string,
-    @Body() body: { status: string; prepMinutes?: number },
+    @Body()
+    body: {
+      status?: string;
+      prepMinutes?: number;
+      estimatedMinutes?: number;
+      prepTimeMinutes?: number;
+      autoAdvance?: boolean;
+      targetFinalStatus?: string;
+    },
     @Headers("x-tenant-id") headerTenantId?: string,
     @Req() req?: any
   ) {
@@ -914,20 +954,40 @@ export class OrdersController {
         return { updated: full!, cancelledNow: false, completedNow: claim.count > 0 };
       }
 
+      const resolvedMins = body?.prepMinutes ?? body?.estimatedMinutes ?? body?.prepTimeMinutes;
+      const shouldEnableTimer =
+        body?.autoAdvance === true ||
+        (nextStatus === "PREPARING" && resolvedMins !== undefined && body?.autoAdvance !== false);
+      const mins = Math.min(180, Math.max(1, Number(resolvedMins || 15) || 15));
+      const startedAt = new Date().toISOString();
+      const readyAt = new Date(Date.now() + mins * 60_000).toISOString();
+      const eventMetadata = shouldEnableTimer
+        ? {
+            prepMinutes: mins,
+            autoAdvance: true,
+            startedAt,
+            readyAt,
+            targetFinalStatus: normalizeTargetFinalStatus(body?.targetFinalStatus),
+          }
+        : {
+            prepMinutes: resolvedMins,
+            ...(body?.autoAdvance === false ? { autoAdvance: false } : {}),
+          };
+
       const ord = await tx.order.update({
         where: { id: order.id },
         data: {
           status: nextStatus,
           events: {
             create: {
-              eventType: "MERCHANT_STATUS_UPDATE",
+              eventType: shouldEnableTimer && order.status === nextStatus ? "AUTO_TIMER_CONFIGURED" : "MERCHANT_STATUS_UPDATE",
               fromStatus: order.status,
               toStatus: nextStatus,
-              metadata: { prepMinutes: body?.prepMinutes },
+              metadata: eventMetadata,
             },
           },
         },
-        include: { items: true, events: true },
+        include: { items: true, events: { orderBy: { occurredAt: "asc" } } },
       });
       return { updated: ord, cancelledNow: false, completedNow: false };
     });
@@ -958,7 +1018,18 @@ export class OrdersController {
       void this.outboxRelay.flushPending();
     }
 
-    return { success: true, data: updated };
+    const autoTimer = extractOrderAutoTimer(updated.status, updated.events || []);
+    return {
+      success: true,
+      data: {
+        ...updated,
+        autoTimer,
+        prepMinutes: autoTimer?.prepMinutes ?? null,
+        autoAdvance: Boolean(autoTimer?.enabled),
+        readyAt: autoTimer?.readyAt ?? null,
+        targetFinalStatus: autoTimer?.targetFinalStatus ?? null,
+      },
+    };
   }
 
   @Post(":id/verify-token")

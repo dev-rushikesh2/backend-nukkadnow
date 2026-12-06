@@ -225,6 +225,7 @@ services:
       - FULFILLMENT_SERVICE_URL=http://fulfillment-service:4006
       - PAYMENT_SERVICE_URL=http://payment-service:4007
       - ANALYTICS_SERVICE_URL=http://analytics-service:4011
+      - NOTIFICATION_SERVICE_URL=http://notification-service:4009
       - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
       - INTERNAL_SERVICE_SECRET=internal-service-hmac-mesh-secret-key-32chars

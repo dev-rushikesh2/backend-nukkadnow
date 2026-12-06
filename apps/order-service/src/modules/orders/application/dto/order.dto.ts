@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsNumber, IsEnum, IsOptional } from "class-validator";
+import { IsString, IsNotEmpty, IsNumber, IsEnum, IsOptional, IsBoolean } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";
 
 export class AddToCartDto {
@@ -67,4 +67,14 @@ export class AcceptOrderDto {
   @IsOptional()
   @IsNumber()
   prepTimeMinutes?: number;
+
+  @ApiProperty({ example: true, required: false, description: "Automatically advance order steps when timer ends" })
+  @IsOptional()
+  @IsBoolean()
+  autoAdvance?: boolean;
+
+  @ApiProperty({ example: "READY", required: false, description: "Target status when timer ends (READY | OUT_FOR_DELIVERY | COMPLETED)" })
+  @IsOptional()
+  @IsString()
+  targetFinalStatus?: string;
 }
