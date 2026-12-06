@@ -79,7 +79,7 @@ RUN if [ -f "./apps/${SERVICE_NAME}/prisma/schema.prisma" ]; then \
 # Compile target service, prune production deps via pnpm deploy, and stage clean dist + Prisma assets
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm --filter "@nukkadnow/${SERVICE_NAME}" build && \
-    pnpm deploy --filter="@nukkadnow/${SERVICE_NAME}" --prod --offline "/prod/${SERVICE_NAME}" && \
+    pnpm deploy --filter="@nukkadnow/${SERVICE_NAME}" --prod --prefer-offline "/prod/${SERVICE_NAME}" && \
     rm -rf "/prod/${SERVICE_NAME}/src" "/prod/${SERVICE_NAME}/test" "/prod/${SERVICE_NAME}/dist" "/prod/${SERVICE_NAME}/prisma/client" && \
     cp -r "/app/apps/${SERVICE_NAME}/dist" "/prod/${SERVICE_NAME}/dist" && \
     rm -rf "/prod/${SERVICE_NAME}/dist/packages" && \
