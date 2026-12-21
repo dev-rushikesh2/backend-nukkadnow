@@ -434,6 +434,103 @@ export class MerchantController {
     return res;
   }
 
+  // --- Phase 4 Multi-Device POS Sync Proxy Routes ---
+
+  @Get("pos/khata")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List Khata / Udhaar customer ledgers" })
+  async listPosKhata(@Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata`, {
+      method: "GET",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+    });
+  }
+
+  @Post("pos/khata")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Create or update a Khata customer" })
+  async upsertPosKhata(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+      body: JSON.stringify({ ...body, tenantId, outletId }),
+    });
+  }
+
+  @Post("pos/khata/:customerId/entries")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Record Khata Udhaar, payment, or return credit" })
+  async recordPosKhataEntry(@Param("customerId") customerId: string, @Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata/${encodeURIComponent(customerId)}/entries`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+      body: JSON.stringify({ ...body, tenantId, outletId }),
+    });
+  }
+
+  @Get("pos/returns")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List POS returns and refunds" })
+  async listPosReturns(@Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/returns`, {
+      method: "GET",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+    });
+  }
+
+  @Post("pos/returns")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Record a POS return/refund" })
+  async recordPosReturn(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/returns`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+      body: JSON.stringify({ ...body, tenantId, outletId }),
+    });
+  }
+
+  @Get("pos/shifts")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List POS shift Z-Reports" })
+  async listPosShifts(@Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/shifts`, {
+      method: "GET",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+    });
+  }
+
+  @Post("pos/shifts")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Sync or close a POS shift Z-Report" })
+  async syncPosShift(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/shifts`, {
+      method: "POST",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+      body: JSON.stringify({ ...body, tenantId, outletId }),
+    });
+  }
+
   @Get("orders/:id")
   @UseGuards(StaffPermissionGuard)
   @RequirePermission("orders:view")

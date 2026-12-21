@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { OrdersController } from "./presentation/http/controllers/orders.controller";
+import { PosOpsController } from "./presentation/http/controllers/pos-ops.controller";
 import { OrderService } from "./application/services/order.service";
 import { OrderOutboxRelayService } from "./application/services/order-outbox-relay.service";
 import { OrderAutoProgressService } from "./application/services/order-auto-progress.service";
@@ -10,7 +11,7 @@ import { PrismaService } from "./infrastructure/persistence/prisma/prisma.servic
 import { CatalogClient } from "./infrastructure/external-clients/catalog.client";
 
 @Module({
-  controllers: [OrdersController],
+  controllers: [OrdersController, PosOpsController],
   providers: [
     PrismaService,
     OrderService,

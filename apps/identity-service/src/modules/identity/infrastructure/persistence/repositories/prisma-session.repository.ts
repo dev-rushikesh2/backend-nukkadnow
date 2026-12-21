@@ -35,6 +35,10 @@ export class PrismaSessionRepository implements SessionRepositoryPort {
     });
   }
 
+  async revokeById(id: string): Promise<void> {
+    await this.prisma.session.deleteMany({ where: { id } });
+  }
+
   async revokeAllForUser(userId: string): Promise<void> {
     await this.prisma.session.deleteMany({ where: { userId } });
   }

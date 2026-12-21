@@ -111,3 +111,78 @@ model TransactionalOutbox {
   @@index([status, createdAt])
   @@map("transactional_outbox")
 }
+
+// --- Phase 4: Multi-Device Shop POS Sync Models ---
+
+model CustomerLedger {
+  id               String        @id @default(uuid())
+  tenantId         String
+  outletId         String
+  name             String
+  phone            String        @default("")
+  balancePaise     Int           @default(0) // positive = customer owes shop
+  creditLimitPaise Int           @default(500000)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  entries          LedgerEntry[]
+
+  @@index([tenantId, outletId])
+  @@index([tenantId, phone])
+  @@map("customer_ledgers")
+}
+
+model LedgerEntry {
+  id          String         @id @default(uuid())
+  ledgerId    String
+  tenantId    String
+  type        String         // UDHAAR | PAYMENT | RETURN_CREDIT
+  amountPaise Int
+  paymentMode String?        // Cash | UPI | Card
+  billRef     String?
+  note        String?
+  createdAt   DateTime       @default(now())
+  ledger      CustomerLedger @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+
+  @@index([ledgerId])
+  @@index([tenantId, createdAt])
+  @@map("ledger_entries")
+}
+
+model PosReturn {
+  id           String   @id @default(uuid())
+  tenantId     String
+  outletId     String
+  orderId      String
+  token        String?
+  refundMode   String   // Cash | UPI | Khata
+  amountPaise  Int
+  itemsSummary String?
+  createdAt    DateTime @default(now())
+
+  @@index([tenantId, outletId, createdAt])
+  @@index([orderId])
+  @@map("pos_returns")
+}
+
+model PosShift {
+  id               String    @id @default(uuid())
+  tenantId         String
+  outletId         String
+  cashierName      String    @default("Counter Cashier")
+  status           String    @default("OPEN") // OPEN | CLOSED
+  openingCashPaise Int       @default(0)
+  cashSalesPaise   Int       @default(0)
+  upiSalesPaise    Int       @default(0)
+  cardSalesPaise   Int       @default(0)
+  udhaarSalesPaise Int       @default(0)
+  refundsCashPaise Int       @default(0)
+  cashInPaise      Int       @default(0)
+  cashOutPaise     Int       @default(0)
+  ordersCount      Int       @default(0)
+  countedCashPaise Int?
+  openedAt         DateTime  @default(now())
+  closedAt         DateTime?
+
+  @@index([tenantId, outletId, status])
+  @@map("pos_shifts")
+}

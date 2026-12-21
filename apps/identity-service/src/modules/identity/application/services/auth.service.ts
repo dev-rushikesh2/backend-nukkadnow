@@ -785,7 +785,10 @@ export class AuthService {
     };
   }
 
-  async refreshTokens(refreshToken: string) {
+  async refreshTokens(refreshToken: string, userAgent?: string, ipAddress?: string) {
+    if (!refreshToken || typeof refreshToken !== "string") {
+      throw new UnauthorizedException("Missing refresh token");
+    }
     try {
       const decoded = jwt.verify(refreshToken, this.jwtSecret, {
         issuer: this.issuer,
@@ -802,15 +805,43 @@ export class AuthService {
         throw new UnauthorizedException("Revoked or invalid refresh session");
       }
 
-      await this.sessionRepo.revokeAllForUser(user.id);
-      return this.issueTokenPair(user);
+      // Rotate only this device's session so other shop devices stay logged in
+      await this.sessionRepo.revokeById(session.id);
+      const tokens = await this.issueTokenPair(user, userAgent || session.userAgent, ipAddress || session.ipAddress);
+      return {
+        ...tokens,
+        user: {
+          id: user.id,
+          phoneNumber: user.phoneNumber,
+          email: user.email,
+          roles: user.roles,
+          fullName: user.fullName,
+          tenantId: user.tenantId,
+          outletId: user.outletId,
+          merchantName: user.merchantName,
+        },
+      };
     } catch (err) {
+      if (err instanceof UnauthorizedException) throw err;
       throw new UnauthorizedException("Invalid refresh token");
     }
   }
 
   async logout(userId: string): Promise<void> {
     await this.sessionRepo.revokeAllForUser(userId);
+  }
+
+  private isPersistentShopRole(roles: string[]): boolean {
+    const persistentRoles = new Set([
+      "MERCHANT_OWNER",
+      "MERCHANT_ADMIN",
+      "MERCHANT_MANAGER",
+      "MERCHANT_STAFF",
+      "STORE_MANAGER",
+      "CASHIER",
+      "DELIVERY_STAFF",
+    ]);
+    return (roles || []).some((role) => persistentRoles.has(String(role || "").toUpperCase()));
   }
 
   private async issueTokenPair(user: User, userAgent?: string, ipAddress?: string) {
@@ -825,13 +856,19 @@ export class AuthService {
       fullName: user.fullName,
     };
 
+    const isShopUser = this.isPersistentShopRole(user.roles);
+    const accessExpiresIn: jwt.SignOptions["expiresIn"] = isShopUser ? "1d" : "15m";
+    const accessExpiresInSeconds = isShopUser ? 86400 : 900;
+    const refreshDays = isShopUser ? 365 : 30;
+    const refreshExpiresIn: jwt.SignOptions["expiresIn"] = isShopUser ? "365d" : "30d";
+
     const accessToken = jwt.sign(payload, this.jwtSecret, {
-      expiresIn: "15m",
+      expiresIn: accessExpiresIn,
       issuer: this.issuer,
       audience: this.audience,
     });
     const refreshToken = jwt.sign({ sub: user.id }, this.jwtSecret, {
-      expiresIn: "30d",
+      expiresIn: refreshExpiresIn,
       issuer: this.issuer,
       audience: this.audience,
     });
@@ -842,7 +879,7 @@ export class AuthService {
       tokenHash: crypto.createHash("sha256").update(refreshToken).digest("hex"),
       userAgent,
       ipAddress,
-      expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      expiresAt: new Date(Date.now() + refreshDays * 24 * 60 * 60 * 1000),
       isRevoked: false,
       createdAt: new Date(),
     });
@@ -852,7 +889,7 @@ export class AuthService {
     return {
       accessToken,
       refreshToken,
-      expiresIn: 900,
+      expiresIn: accessExpiresInSeconds,
     };
   }
 }

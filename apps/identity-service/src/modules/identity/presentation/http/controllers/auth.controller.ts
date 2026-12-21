@@ -116,8 +116,10 @@ export class AuthController {
   @Post("token/refresh")
   @ApiOperation({ summary: "Rotate refresh token and issue new token pair" })
   @ApiResponse({ status: 200, description: "Tokens rotated" })
-  async refreshToken(@Body() dto: RefreshTokenDto) {
-    return this.authService.refreshTokens(dto.refreshToken);
+  async refreshToken(@Body() dto: RefreshTokenDto, @Req() req: Request) {
+    const userAgent = req.headers["user-agent"];
+    const ip = (req.headers["x-forwarded-for"] as string) || req.socket.remoteAddress;
+    return this.authService.refreshTokens(dto.refreshToken, userAgent, ip);
   }
 
   @Post("logout")

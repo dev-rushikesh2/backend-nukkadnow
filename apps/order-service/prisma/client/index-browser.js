@@ -194,6 +194,62 @@ exports.Prisma.TransactionalOutboxScalarFieldEnum = {
   processedAt: 'processedAt'
 };
 
+exports.Prisma.CustomerLedgerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  outletId: 'outletId',
+  name: 'name',
+  phone: 'phone',
+  balancePaise: 'balancePaise',
+  creditLimitPaise: 'creditLimitPaise',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LedgerEntryScalarFieldEnum = {
+  id: 'id',
+  ledgerId: 'ledgerId',
+  tenantId: 'tenantId',
+  type: 'type',
+  amountPaise: 'amountPaise',
+  paymentMode: 'paymentMode',
+  billRef: 'billRef',
+  note: 'note',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PosReturnScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  outletId: 'outletId',
+  orderId: 'orderId',
+  token: 'token',
+  refundMode: 'refundMode',
+  amountPaise: 'amountPaise',
+  itemsSummary: 'itemsSummary',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PosShiftScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  outletId: 'outletId',
+  cashierName: 'cashierName',
+  status: 'status',
+  openingCashPaise: 'openingCashPaise',
+  cashSalesPaise: 'cashSalesPaise',
+  upiSalesPaise: 'upiSalesPaise',
+  cardSalesPaise: 'cardSalesPaise',
+  udhaarSalesPaise: 'udhaarSalesPaise',
+  refundsCashPaise: 'refundsCashPaise',
+  cashInPaise: 'cashInPaise',
+  cashOutPaise: 'cashOutPaise',
+  ordersCount: 'ordersCount',
+  countedCashPaise: 'countedCashPaise',
+  openedAt: 'openedAt',
+  closedAt: 'closedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -227,7 +283,11 @@ exports.Prisma.ModelName = {
   OrderEvent: 'OrderEvent',
   Cart: 'Cart',
   CartItem: 'CartItem',
-  TransactionalOutbox: 'TransactionalOutbox'
+  TransactionalOutbox: 'TransactionalOutbox',
+  CustomerLedger: 'CustomerLedger',
+  LedgerEntry: 'LedgerEntry',
+  PosReturn: 'PosReturn',
+  PosShift: 'PosShift'
 };
 
 /**

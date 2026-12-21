@@ -15,6 +15,8 @@ export class Session {
   get id(): string { return this.props.id; }
   get userId(): string { return this.props.userId; }
   get tokenHash(): string { return this.props.tokenHash; }
+  get userAgent(): string | undefined { return this.props.userAgent; }
+  get ipAddress(): string | undefined { return this.props.ipAddress; }
   get expiresAt(): Date { return this.props.expiresAt; }
   get isRevoked(): boolean { return this.props.isRevoked; }
 

@@ -43,6 +43,26 @@ export type CartItem = $Result.DefaultSelection<Prisma.$CartItemPayload>
  * 
  */
 export type TransactionalOutbox = $Result.DefaultSelection<Prisma.$TransactionalOutboxPayload>
+/**
+ * Model CustomerLedger
+ * 
+ */
+export type CustomerLedger = $Result.DefaultSelection<Prisma.$CustomerLedgerPayload>
+/**
+ * Model LedgerEntry
+ * 
+ */
+export type LedgerEntry = $Result.DefaultSelection<Prisma.$LedgerEntryPayload>
+/**
+ * Model PosReturn
+ * 
+ */
+export type PosReturn = $Result.DefaultSelection<Prisma.$PosReturnPayload>
+/**
+ * Model PosShift
+ * 
+ */
+export type PosShift = $Result.DefaultSelection<Prisma.$PosShiftPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -226,6 +246,46 @@ export class PrismaClient<
     * ```
     */
   get transactionalOutbox(): Prisma.TransactionalOutboxDelegate<ExtArgs>;
+
+  /**
+   * `prisma.customerLedger`: Exposes CRUD operations for the **CustomerLedger** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CustomerLedgers
+    * const customerLedgers = await prisma.customerLedger.findMany()
+    * ```
+    */
+  get customerLedger(): Prisma.CustomerLedgerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.ledgerEntry`: Exposes CRUD operations for the **LedgerEntry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LedgerEntries
+    * const ledgerEntries = await prisma.ledgerEntry.findMany()
+    * ```
+    */
+  get ledgerEntry(): Prisma.LedgerEntryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.posReturn`: Exposes CRUD operations for the **PosReturn** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PosReturns
+    * const posReturns = await prisma.posReturn.findMany()
+    * ```
+    */
+  get posReturn(): Prisma.PosReturnDelegate<ExtArgs>;
+
+  /**
+   * `prisma.posShift`: Exposes CRUD operations for the **PosShift** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PosShifts
+    * const posShifts = await prisma.posShift.findMany()
+    * ```
+    */
+  get posShift(): Prisma.PosShiftDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -672,7 +732,11 @@ export namespace Prisma {
     OrderEvent: 'OrderEvent',
     Cart: 'Cart',
     CartItem: 'CartItem',
-    TransactionalOutbox: 'TransactionalOutbox'
+    TransactionalOutbox: 'TransactionalOutbox',
+    CustomerLedger: 'CustomerLedger',
+    LedgerEntry: 'LedgerEntry',
+    PosReturn: 'PosReturn',
+    PosShift: 'PosShift'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -688,7 +752,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "order" | "orderItem" | "orderEvent" | "cart" | "cartItem" | "transactionalOutbox"
+      modelProps: "order" | "orderItem" | "orderEvent" | "cart" | "cartItem" | "transactionalOutbox" | "customerLedger" | "ledgerEntry" | "posReturn" | "posShift"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1112,6 +1176,286 @@ export namespace Prisma {
           }
         }
       }
+      CustomerLedger: {
+        payload: Prisma.$CustomerLedgerPayload<ExtArgs>
+        fields: Prisma.CustomerLedgerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomerLedgerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomerLedgerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomerLedgerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomerLedgerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          findMany: {
+            args: Prisma.CustomerLedgerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>[]
+          }
+          create: {
+            args: Prisma.CustomerLedgerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          createMany: {
+            args: Prisma.CustomerLedgerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomerLedgerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomerLedgerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          update: {
+            args: Prisma.CustomerLedgerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomerLedgerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomerLedgerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CustomerLedgerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerLedgerPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomerLedgerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomerLedger>
+          }
+          groupBy: {
+            args: Prisma.CustomerLedgerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomerLedgerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomerLedgerCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomerLedgerCountAggregateOutputType> | number
+          }
+        }
+      }
+      LedgerEntry: {
+        payload: Prisma.$LedgerEntryPayload<ExtArgs>
+        fields: Prisma.LedgerEntryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LedgerEntryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LedgerEntryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          findFirst: {
+            args: Prisma.LedgerEntryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LedgerEntryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          findMany: {
+            args: Prisma.LedgerEntryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>[]
+          }
+          create: {
+            args: Prisma.LedgerEntryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          createMany: {
+            args: Prisma.LedgerEntryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LedgerEntryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>[]
+          }
+          delete: {
+            args: Prisma.LedgerEntryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          update: {
+            args: Prisma.LedgerEntryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          deleteMany: {
+            args: Prisma.LedgerEntryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LedgerEntryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LedgerEntryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LedgerEntryPayload>
+          }
+          aggregate: {
+            args: Prisma.LedgerEntryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLedgerEntry>
+          }
+          groupBy: {
+            args: Prisma.LedgerEntryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LedgerEntryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LedgerEntryCountArgs<ExtArgs>
+            result: $Utils.Optional<LedgerEntryCountAggregateOutputType> | number
+          }
+        }
+      }
+      PosReturn: {
+        payload: Prisma.$PosReturnPayload<ExtArgs>
+        fields: Prisma.PosReturnFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PosReturnFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PosReturnFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          findFirst: {
+            args: Prisma.PosReturnFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PosReturnFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          findMany: {
+            args: Prisma.PosReturnFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>[]
+          }
+          create: {
+            args: Prisma.PosReturnCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          createMany: {
+            args: Prisma.PosReturnCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PosReturnCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>[]
+          }
+          delete: {
+            args: Prisma.PosReturnDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          update: {
+            args: Prisma.PosReturnUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          deleteMany: {
+            args: Prisma.PosReturnDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PosReturnUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PosReturnUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosReturnPayload>
+          }
+          aggregate: {
+            args: Prisma.PosReturnAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePosReturn>
+          }
+          groupBy: {
+            args: Prisma.PosReturnGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PosReturnGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PosReturnCountArgs<ExtArgs>
+            result: $Utils.Optional<PosReturnCountAggregateOutputType> | number
+          }
+        }
+      }
+      PosShift: {
+        payload: Prisma.$PosShiftPayload<ExtArgs>
+        fields: Prisma.PosShiftFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PosShiftFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PosShiftFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          findFirst: {
+            args: Prisma.PosShiftFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PosShiftFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          findMany: {
+            args: Prisma.PosShiftFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>[]
+          }
+          create: {
+            args: Prisma.PosShiftCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          createMany: {
+            args: Prisma.PosShiftCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PosShiftCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>[]
+          }
+          delete: {
+            args: Prisma.PosShiftDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          update: {
+            args: Prisma.PosShiftUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          deleteMany: {
+            args: Prisma.PosShiftDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PosShiftUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PosShiftUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PosShiftPayload>
+          }
+          aggregate: {
+            args: Prisma.PosShiftAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePosShift>
+          }
+          groupBy: {
+            args: Prisma.PosShiftGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PosShiftGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PosShiftCountArgs<ExtArgs>
+            result: $Utils.Optional<PosShiftCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1336,6 +1680,37 @@ export namespace Prisma {
    */
   export type CartCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CartItemWhereInput
+  }
+
+
+  /**
+   * Count Type CustomerLedgerCountOutputType
+   */
+
+  export type CustomerLedgerCountOutputType = {
+    entries: number
+  }
+
+  export type CustomerLedgerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    entries?: boolean | CustomerLedgerCountOutputTypeCountEntriesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CustomerLedgerCountOutputType without action
+   */
+  export type CustomerLedgerCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedgerCountOutputType
+     */
+    select?: CustomerLedgerCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CustomerLedgerCountOutputType without action
+   */
+  export type CustomerLedgerCountOutputTypeCountEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerEntryWhereInput
   }
 
 
@@ -7381,6 +7756,4107 @@ export namespace Prisma {
 
 
   /**
+   * Model CustomerLedger
+   */
+
+  export type AggregateCustomerLedger = {
+    _count: CustomerLedgerCountAggregateOutputType | null
+    _avg: CustomerLedgerAvgAggregateOutputType | null
+    _sum: CustomerLedgerSumAggregateOutputType | null
+    _min: CustomerLedgerMinAggregateOutputType | null
+    _max: CustomerLedgerMaxAggregateOutputType | null
+  }
+
+  export type CustomerLedgerAvgAggregateOutputType = {
+    balancePaise: number | null
+    creditLimitPaise: number | null
+  }
+
+  export type CustomerLedgerSumAggregateOutputType = {
+    balancePaise: number | null
+    creditLimitPaise: number | null
+  }
+
+  export type CustomerLedgerMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    name: string | null
+    phone: string | null
+    balancePaise: number | null
+    creditLimitPaise: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CustomerLedgerMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    name: string | null
+    phone: string | null
+    balancePaise: number | null
+    creditLimitPaise: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CustomerLedgerCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    outletId: number
+    name: number
+    phone: number
+    balancePaise: number
+    creditLimitPaise: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CustomerLedgerAvgAggregateInputType = {
+    balancePaise?: true
+    creditLimitPaise?: true
+  }
+
+  export type CustomerLedgerSumAggregateInputType = {
+    balancePaise?: true
+    creditLimitPaise?: true
+  }
+
+  export type CustomerLedgerMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    name?: true
+    phone?: true
+    balancePaise?: true
+    creditLimitPaise?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CustomerLedgerMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    name?: true
+    phone?: true
+    balancePaise?: true
+    creditLimitPaise?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CustomerLedgerCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    name?: true
+    phone?: true
+    balancePaise?: true
+    creditLimitPaise?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CustomerLedgerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerLedger to aggregate.
+     */
+    where?: CustomerLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerLedgers to fetch.
+     */
+    orderBy?: CustomerLedgerOrderByWithRelationInput | CustomerLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomerLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CustomerLedgers
+    **/
+    _count?: true | CustomerLedgerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CustomerLedgerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomerLedgerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomerLedgerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomerLedgerMaxAggregateInputType
+  }
+
+  export type GetCustomerLedgerAggregateType<T extends CustomerLedgerAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomerLedger]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomerLedger[P]>
+      : GetScalarType<T[P], AggregateCustomerLedger[P]>
+  }
+
+
+
+
+  export type CustomerLedgerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerLedgerWhereInput
+    orderBy?: CustomerLedgerOrderByWithAggregationInput | CustomerLedgerOrderByWithAggregationInput[]
+    by: CustomerLedgerScalarFieldEnum[] | CustomerLedgerScalarFieldEnum
+    having?: CustomerLedgerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomerLedgerCountAggregateInputType | true
+    _avg?: CustomerLedgerAvgAggregateInputType
+    _sum?: CustomerLedgerSumAggregateInputType
+    _min?: CustomerLedgerMinAggregateInputType
+    _max?: CustomerLedgerMaxAggregateInputType
+  }
+
+  export type CustomerLedgerGroupByOutputType = {
+    id: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone: string
+    balancePaise: number
+    creditLimitPaise: number
+    createdAt: Date
+    updatedAt: Date
+    _count: CustomerLedgerCountAggregateOutputType | null
+    _avg: CustomerLedgerAvgAggregateOutputType | null
+    _sum: CustomerLedgerSumAggregateOutputType | null
+    _min: CustomerLedgerMinAggregateOutputType | null
+    _max: CustomerLedgerMaxAggregateOutputType | null
+  }
+
+  type GetCustomerLedgerGroupByPayload<T extends CustomerLedgerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomerLedgerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomerLedgerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomerLedgerGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomerLedgerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomerLedgerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    name?: boolean
+    phone?: boolean
+    balancePaise?: boolean
+    creditLimitPaise?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    entries?: boolean | CustomerLedger$entriesArgs<ExtArgs>
+    _count?: boolean | CustomerLedgerCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerLedger"]>
+
+  export type CustomerLedgerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    name?: boolean
+    phone?: boolean
+    balancePaise?: boolean
+    creditLimitPaise?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["customerLedger"]>
+
+  export type CustomerLedgerSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    name?: boolean
+    phone?: boolean
+    balancePaise?: boolean
+    creditLimitPaise?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CustomerLedgerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    entries?: boolean | CustomerLedger$entriesArgs<ExtArgs>
+    _count?: boolean | CustomerLedgerCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CustomerLedgerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $CustomerLedgerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CustomerLedger"
+    objects: {
+      entries: Prisma.$LedgerEntryPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      outletId: string
+      name: string
+      phone: string
+      balancePaise: number
+      creditLimitPaise: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["customerLedger"]>
+    composites: {}
+  }
+
+  type CustomerLedgerGetPayload<S extends boolean | null | undefined | CustomerLedgerDefaultArgs> = $Result.GetResult<Prisma.$CustomerLedgerPayload, S>
+
+  type CustomerLedgerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CustomerLedgerFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CustomerLedgerCountAggregateInputType | true
+    }
+
+  export interface CustomerLedgerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CustomerLedger'], meta: { name: 'CustomerLedger' } }
+    /**
+     * Find zero or one CustomerLedger that matches the filter.
+     * @param {CustomerLedgerFindUniqueArgs} args - Arguments to find a CustomerLedger
+     * @example
+     * // Get one CustomerLedger
+     * const customerLedger = await prisma.customerLedger.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomerLedgerFindUniqueArgs>(args: SelectSubset<T, CustomerLedgerFindUniqueArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CustomerLedger that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CustomerLedgerFindUniqueOrThrowArgs} args - Arguments to find a CustomerLedger
+     * @example
+     * // Get one CustomerLedger
+     * const customerLedger = await prisma.customerLedger.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomerLedgerFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomerLedgerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CustomerLedger that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerFindFirstArgs} args - Arguments to find a CustomerLedger
+     * @example
+     * // Get one CustomerLedger
+     * const customerLedger = await prisma.customerLedger.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomerLedgerFindFirstArgs>(args?: SelectSubset<T, CustomerLedgerFindFirstArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CustomerLedger that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerFindFirstOrThrowArgs} args - Arguments to find a CustomerLedger
+     * @example
+     * // Get one CustomerLedger
+     * const customerLedger = await prisma.customerLedger.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomerLedgerFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomerLedgerFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CustomerLedgers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CustomerLedgers
+     * const customerLedgers = await prisma.customerLedger.findMany()
+     * 
+     * // Get first 10 CustomerLedgers
+     * const customerLedgers = await prisma.customerLedger.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const customerLedgerWithIdOnly = await prisma.customerLedger.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CustomerLedgerFindManyArgs>(args?: SelectSubset<T, CustomerLedgerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CustomerLedger.
+     * @param {CustomerLedgerCreateArgs} args - Arguments to create a CustomerLedger.
+     * @example
+     * // Create one CustomerLedger
+     * const CustomerLedger = await prisma.customerLedger.create({
+     *   data: {
+     *     // ... data to create a CustomerLedger
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomerLedgerCreateArgs>(args: SelectSubset<T, CustomerLedgerCreateArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CustomerLedgers.
+     * @param {CustomerLedgerCreateManyArgs} args - Arguments to create many CustomerLedgers.
+     * @example
+     * // Create many CustomerLedgers
+     * const customerLedger = await prisma.customerLedger.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomerLedgerCreateManyArgs>(args?: SelectSubset<T, CustomerLedgerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CustomerLedgers and returns the data saved in the database.
+     * @param {CustomerLedgerCreateManyAndReturnArgs} args - Arguments to create many CustomerLedgers.
+     * @example
+     * // Create many CustomerLedgers
+     * const customerLedger = await prisma.customerLedger.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CustomerLedgers and only return the `id`
+     * const customerLedgerWithIdOnly = await prisma.customerLedger.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomerLedgerCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomerLedgerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CustomerLedger.
+     * @param {CustomerLedgerDeleteArgs} args - Arguments to delete one CustomerLedger.
+     * @example
+     * // Delete one CustomerLedger
+     * const CustomerLedger = await prisma.customerLedger.delete({
+     *   where: {
+     *     // ... filter to delete one CustomerLedger
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomerLedgerDeleteArgs>(args: SelectSubset<T, CustomerLedgerDeleteArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CustomerLedger.
+     * @param {CustomerLedgerUpdateArgs} args - Arguments to update one CustomerLedger.
+     * @example
+     * // Update one CustomerLedger
+     * const customerLedger = await prisma.customerLedger.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomerLedgerUpdateArgs>(args: SelectSubset<T, CustomerLedgerUpdateArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CustomerLedgers.
+     * @param {CustomerLedgerDeleteManyArgs} args - Arguments to filter CustomerLedgers to delete.
+     * @example
+     * // Delete a few CustomerLedgers
+     * const { count } = await prisma.customerLedger.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomerLedgerDeleteManyArgs>(args?: SelectSubset<T, CustomerLedgerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerLedgers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CustomerLedgers
+     * const customerLedger = await prisma.customerLedger.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomerLedgerUpdateManyArgs>(args: SelectSubset<T, CustomerLedgerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CustomerLedger.
+     * @param {CustomerLedgerUpsertArgs} args - Arguments to update or create a CustomerLedger.
+     * @example
+     * // Update or create a CustomerLedger
+     * const customerLedger = await prisma.customerLedger.upsert({
+     *   create: {
+     *     // ... data to create a CustomerLedger
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CustomerLedger we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomerLedgerUpsertArgs>(args: SelectSubset<T, CustomerLedgerUpsertArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CustomerLedgers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerCountArgs} args - Arguments to filter CustomerLedgers to count.
+     * @example
+     * // Count the number of CustomerLedgers
+     * const count = await prisma.customerLedger.count({
+     *   where: {
+     *     // ... the filter for the CustomerLedgers we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomerLedgerCountArgs>(
+      args?: Subset<T, CustomerLedgerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomerLedgerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CustomerLedger.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomerLedgerAggregateArgs>(args: Subset<T, CustomerLedgerAggregateArgs>): Prisma.PrismaPromise<GetCustomerLedgerAggregateType<T>>
+
+    /**
+     * Group by CustomerLedger.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerLedgerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomerLedgerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomerLedgerGroupByArgs['orderBy'] }
+        : { orderBy?: CustomerLedgerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomerLedgerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomerLedgerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CustomerLedger model
+   */
+  readonly fields: CustomerLedgerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CustomerLedger.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomerLedgerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    entries<T extends CustomerLedger$entriesArgs<ExtArgs> = {}>(args?: Subset<T, CustomerLedger$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CustomerLedger model
+   */ 
+  interface CustomerLedgerFieldRefs {
+    readonly id: FieldRef<"CustomerLedger", 'String'>
+    readonly tenantId: FieldRef<"CustomerLedger", 'String'>
+    readonly outletId: FieldRef<"CustomerLedger", 'String'>
+    readonly name: FieldRef<"CustomerLedger", 'String'>
+    readonly phone: FieldRef<"CustomerLedger", 'String'>
+    readonly balancePaise: FieldRef<"CustomerLedger", 'Int'>
+    readonly creditLimitPaise: FieldRef<"CustomerLedger", 'Int'>
+    readonly createdAt: FieldRef<"CustomerLedger", 'DateTime'>
+    readonly updatedAt: FieldRef<"CustomerLedger", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CustomerLedger findUnique
+   */
+  export type CustomerLedgerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerLedger to fetch.
+     */
+    where: CustomerLedgerWhereUniqueInput
+  }
+
+  /**
+   * CustomerLedger findUniqueOrThrow
+   */
+  export type CustomerLedgerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerLedger to fetch.
+     */
+    where: CustomerLedgerWhereUniqueInput
+  }
+
+  /**
+   * CustomerLedger findFirst
+   */
+  export type CustomerLedgerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerLedger to fetch.
+     */
+    where?: CustomerLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerLedgers to fetch.
+     */
+    orderBy?: CustomerLedgerOrderByWithRelationInput | CustomerLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerLedgers.
+     */
+    cursor?: CustomerLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerLedgers.
+     */
+    distinct?: CustomerLedgerScalarFieldEnum | CustomerLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerLedger findFirstOrThrow
+   */
+  export type CustomerLedgerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerLedger to fetch.
+     */
+    where?: CustomerLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerLedgers to fetch.
+     */
+    orderBy?: CustomerLedgerOrderByWithRelationInput | CustomerLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerLedgers.
+     */
+    cursor?: CustomerLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerLedgers.
+     */
+    distinct?: CustomerLedgerScalarFieldEnum | CustomerLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerLedger findMany
+   */
+  export type CustomerLedgerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerLedgers to fetch.
+     */
+    where?: CustomerLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerLedgers to fetch.
+     */
+    orderBy?: CustomerLedgerOrderByWithRelationInput | CustomerLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CustomerLedgers.
+     */
+    cursor?: CustomerLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerLedgers.
+     */
+    skip?: number
+    distinct?: CustomerLedgerScalarFieldEnum | CustomerLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerLedger create
+   */
+  export type CustomerLedgerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CustomerLedger.
+     */
+    data: XOR<CustomerLedgerCreateInput, CustomerLedgerUncheckedCreateInput>
+  }
+
+  /**
+   * CustomerLedger createMany
+   */
+  export type CustomerLedgerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CustomerLedgers.
+     */
+    data: CustomerLedgerCreateManyInput | CustomerLedgerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomerLedger createManyAndReturn
+   */
+  export type CustomerLedgerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CustomerLedgers.
+     */
+    data: CustomerLedgerCreateManyInput | CustomerLedgerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomerLedger update
+   */
+  export type CustomerLedgerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CustomerLedger.
+     */
+    data: XOR<CustomerLedgerUpdateInput, CustomerLedgerUncheckedUpdateInput>
+    /**
+     * Choose, which CustomerLedger to update.
+     */
+    where: CustomerLedgerWhereUniqueInput
+  }
+
+  /**
+   * CustomerLedger updateMany
+   */
+  export type CustomerLedgerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CustomerLedgers.
+     */
+    data: XOR<CustomerLedgerUpdateManyMutationInput, CustomerLedgerUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerLedgers to update
+     */
+    where?: CustomerLedgerWhereInput
+  }
+
+  /**
+   * CustomerLedger upsert
+   */
+  export type CustomerLedgerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CustomerLedger to update in case it exists.
+     */
+    where: CustomerLedgerWhereUniqueInput
+    /**
+     * In case the CustomerLedger found by the `where` argument doesn't exist, create a new CustomerLedger with this data.
+     */
+    create: XOR<CustomerLedgerCreateInput, CustomerLedgerUncheckedCreateInput>
+    /**
+     * In case the CustomerLedger was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomerLedgerUpdateInput, CustomerLedgerUncheckedUpdateInput>
+  }
+
+  /**
+   * CustomerLedger delete
+   */
+  export type CustomerLedgerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+    /**
+     * Filter which CustomerLedger to delete.
+     */
+    where: CustomerLedgerWhereUniqueInput
+  }
+
+  /**
+   * CustomerLedger deleteMany
+   */
+  export type CustomerLedgerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerLedgers to delete
+     */
+    where?: CustomerLedgerWhereInput
+  }
+
+  /**
+   * CustomerLedger.entries
+   */
+  export type CustomerLedger$entriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    where?: LedgerEntryWhereInput
+    orderBy?: LedgerEntryOrderByWithRelationInput | LedgerEntryOrderByWithRelationInput[]
+    cursor?: LedgerEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LedgerEntryScalarFieldEnum | LedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerLedger without action
+   */
+  export type CustomerLedgerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerLedger
+     */
+    select?: CustomerLedgerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerLedgerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LedgerEntry
+   */
+
+  export type AggregateLedgerEntry = {
+    _count: LedgerEntryCountAggregateOutputType | null
+    _avg: LedgerEntryAvgAggregateOutputType | null
+    _sum: LedgerEntrySumAggregateOutputType | null
+    _min: LedgerEntryMinAggregateOutputType | null
+    _max: LedgerEntryMaxAggregateOutputType | null
+  }
+
+  export type LedgerEntryAvgAggregateOutputType = {
+    amountPaise: number | null
+  }
+
+  export type LedgerEntrySumAggregateOutputType = {
+    amountPaise: number | null
+  }
+
+  export type LedgerEntryMinAggregateOutputType = {
+    id: string | null
+    ledgerId: string | null
+    tenantId: string | null
+    type: string | null
+    amountPaise: number | null
+    paymentMode: string | null
+    billRef: string | null
+    note: string | null
+    createdAt: Date | null
+  }
+
+  export type LedgerEntryMaxAggregateOutputType = {
+    id: string | null
+    ledgerId: string | null
+    tenantId: string | null
+    type: string | null
+    amountPaise: number | null
+    paymentMode: string | null
+    billRef: string | null
+    note: string | null
+    createdAt: Date | null
+  }
+
+  export type LedgerEntryCountAggregateOutputType = {
+    id: number
+    ledgerId: number
+    tenantId: number
+    type: number
+    amountPaise: number
+    paymentMode: number
+    billRef: number
+    note: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LedgerEntryAvgAggregateInputType = {
+    amountPaise?: true
+  }
+
+  export type LedgerEntrySumAggregateInputType = {
+    amountPaise?: true
+  }
+
+  export type LedgerEntryMinAggregateInputType = {
+    id?: true
+    ledgerId?: true
+    tenantId?: true
+    type?: true
+    amountPaise?: true
+    paymentMode?: true
+    billRef?: true
+    note?: true
+    createdAt?: true
+  }
+
+  export type LedgerEntryMaxAggregateInputType = {
+    id?: true
+    ledgerId?: true
+    tenantId?: true
+    type?: true
+    amountPaise?: true
+    paymentMode?: true
+    billRef?: true
+    note?: true
+    createdAt?: true
+  }
+
+  export type LedgerEntryCountAggregateInputType = {
+    id?: true
+    ledgerId?: true
+    tenantId?: true
+    type?: true
+    amountPaise?: true
+    paymentMode?: true
+    billRef?: true
+    note?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LedgerEntryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerEntry to aggregate.
+     */
+    where?: LedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEntries to fetch.
+     */
+    orderBy?: LedgerEntryOrderByWithRelationInput | LedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LedgerEntries
+    **/
+    _count?: true | LedgerEntryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LedgerEntryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LedgerEntrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LedgerEntryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LedgerEntryMaxAggregateInputType
+  }
+
+  export type GetLedgerEntryAggregateType<T extends LedgerEntryAggregateArgs> = {
+        [P in keyof T & keyof AggregateLedgerEntry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLedgerEntry[P]>
+      : GetScalarType<T[P], AggregateLedgerEntry[P]>
+  }
+
+
+
+
+  export type LedgerEntryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LedgerEntryWhereInput
+    orderBy?: LedgerEntryOrderByWithAggregationInput | LedgerEntryOrderByWithAggregationInput[]
+    by: LedgerEntryScalarFieldEnum[] | LedgerEntryScalarFieldEnum
+    having?: LedgerEntryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LedgerEntryCountAggregateInputType | true
+    _avg?: LedgerEntryAvgAggregateInputType
+    _sum?: LedgerEntrySumAggregateInputType
+    _min?: LedgerEntryMinAggregateInputType
+    _max?: LedgerEntryMaxAggregateInputType
+  }
+
+  export type LedgerEntryGroupByOutputType = {
+    id: string
+    ledgerId: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode: string | null
+    billRef: string | null
+    note: string | null
+    createdAt: Date
+    _count: LedgerEntryCountAggregateOutputType | null
+    _avg: LedgerEntryAvgAggregateOutputType | null
+    _sum: LedgerEntrySumAggregateOutputType | null
+    _min: LedgerEntryMinAggregateOutputType | null
+    _max: LedgerEntryMaxAggregateOutputType | null
+  }
+
+  type GetLedgerEntryGroupByPayload<T extends LedgerEntryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LedgerEntryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LedgerEntryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LedgerEntryGroupByOutputType[P]>
+            : GetScalarType<T[P], LedgerEntryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LedgerEntrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ledgerId?: boolean
+    tenantId?: boolean
+    type?: boolean
+    amountPaise?: boolean
+    paymentMode?: boolean
+    billRef?: boolean
+    note?: boolean
+    createdAt?: boolean
+    ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerEntry"]>
+
+  export type LedgerEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ledgerId?: boolean
+    tenantId?: boolean
+    type?: boolean
+    amountPaise?: boolean
+    paymentMode?: boolean
+    billRef?: boolean
+    note?: boolean
+    createdAt?: boolean
+    ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ledgerEntry"]>
+
+  export type LedgerEntrySelectScalar = {
+    id?: boolean
+    ledgerId?: boolean
+    tenantId?: boolean
+    type?: boolean
+    amountPaise?: boolean
+    paymentMode?: boolean
+    billRef?: boolean
+    note?: boolean
+    createdAt?: boolean
+  }
+
+  export type LedgerEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
+  }
+  export type LedgerEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
+  }
+
+  export type $LedgerEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LedgerEntry"
+    objects: {
+      ledger: Prisma.$CustomerLedgerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ledgerId: string
+      tenantId: string
+      type: string
+      amountPaise: number
+      paymentMode: string | null
+      billRef: string | null
+      note: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["ledgerEntry"]>
+    composites: {}
+  }
+
+  type LedgerEntryGetPayload<S extends boolean | null | undefined | LedgerEntryDefaultArgs> = $Result.GetResult<Prisma.$LedgerEntryPayload, S>
+
+  type LedgerEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<LedgerEntryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: LedgerEntryCountAggregateInputType | true
+    }
+
+  export interface LedgerEntryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LedgerEntry'], meta: { name: 'LedgerEntry' } }
+    /**
+     * Find zero or one LedgerEntry that matches the filter.
+     * @param {LedgerEntryFindUniqueArgs} args - Arguments to find a LedgerEntry
+     * @example
+     * // Get one LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LedgerEntryFindUniqueArgs>(args: SelectSubset<T, LedgerEntryFindUniqueArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one LedgerEntry that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {LedgerEntryFindUniqueOrThrowArgs} args - Arguments to find a LedgerEntry
+     * @example
+     * // Get one LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LedgerEntryFindUniqueOrThrowArgs>(args: SelectSubset<T, LedgerEntryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first LedgerEntry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryFindFirstArgs} args - Arguments to find a LedgerEntry
+     * @example
+     * // Get one LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LedgerEntryFindFirstArgs>(args?: SelectSubset<T, LedgerEntryFindFirstArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first LedgerEntry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryFindFirstOrThrowArgs} args - Arguments to find a LedgerEntry
+     * @example
+     * // Get one LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LedgerEntryFindFirstOrThrowArgs>(args?: SelectSubset<T, LedgerEntryFindFirstOrThrowArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more LedgerEntries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LedgerEntries
+     * const ledgerEntries = await prisma.ledgerEntry.findMany()
+     * 
+     * // Get first 10 LedgerEntries
+     * const ledgerEntries = await prisma.ledgerEntry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ledgerEntryWithIdOnly = await prisma.ledgerEntry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LedgerEntryFindManyArgs>(args?: SelectSubset<T, LedgerEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a LedgerEntry.
+     * @param {LedgerEntryCreateArgs} args - Arguments to create a LedgerEntry.
+     * @example
+     * // Create one LedgerEntry
+     * const LedgerEntry = await prisma.ledgerEntry.create({
+     *   data: {
+     *     // ... data to create a LedgerEntry
+     *   }
+     * })
+     * 
+     */
+    create<T extends LedgerEntryCreateArgs>(args: SelectSubset<T, LedgerEntryCreateArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many LedgerEntries.
+     * @param {LedgerEntryCreateManyArgs} args - Arguments to create many LedgerEntries.
+     * @example
+     * // Create many LedgerEntries
+     * const ledgerEntry = await prisma.ledgerEntry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LedgerEntryCreateManyArgs>(args?: SelectSubset<T, LedgerEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LedgerEntries and returns the data saved in the database.
+     * @param {LedgerEntryCreateManyAndReturnArgs} args - Arguments to create many LedgerEntries.
+     * @example
+     * // Create many LedgerEntries
+     * const ledgerEntry = await prisma.ledgerEntry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LedgerEntries and only return the `id`
+     * const ledgerEntryWithIdOnly = await prisma.ledgerEntry.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LedgerEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, LedgerEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a LedgerEntry.
+     * @param {LedgerEntryDeleteArgs} args - Arguments to delete one LedgerEntry.
+     * @example
+     * // Delete one LedgerEntry
+     * const LedgerEntry = await prisma.ledgerEntry.delete({
+     *   where: {
+     *     // ... filter to delete one LedgerEntry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LedgerEntryDeleteArgs>(args: SelectSubset<T, LedgerEntryDeleteArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one LedgerEntry.
+     * @param {LedgerEntryUpdateArgs} args - Arguments to update one LedgerEntry.
+     * @example
+     * // Update one LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LedgerEntryUpdateArgs>(args: SelectSubset<T, LedgerEntryUpdateArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more LedgerEntries.
+     * @param {LedgerEntryDeleteManyArgs} args - Arguments to filter LedgerEntries to delete.
+     * @example
+     * // Delete a few LedgerEntries
+     * const { count } = await prisma.ledgerEntry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LedgerEntryDeleteManyArgs>(args?: SelectSubset<T, LedgerEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LedgerEntries
+     * const ledgerEntry = await prisma.ledgerEntry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LedgerEntryUpdateManyArgs>(args: SelectSubset<T, LedgerEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LedgerEntry.
+     * @param {LedgerEntryUpsertArgs} args - Arguments to update or create a LedgerEntry.
+     * @example
+     * // Update or create a LedgerEntry
+     * const ledgerEntry = await prisma.ledgerEntry.upsert({
+     *   create: {
+     *     // ... data to create a LedgerEntry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LedgerEntry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LedgerEntryUpsertArgs>(args: SelectSubset<T, LedgerEntryUpsertArgs<ExtArgs>>): Prisma__LedgerEntryClient<$Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of LedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryCountArgs} args - Arguments to filter LedgerEntries to count.
+     * @example
+     * // Count the number of LedgerEntries
+     * const count = await prisma.ledgerEntry.count({
+     *   where: {
+     *     // ... the filter for the LedgerEntries we want to count
+     *   }
+     * })
+    **/
+    count<T extends LedgerEntryCountArgs>(
+      args?: Subset<T, LedgerEntryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LedgerEntryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LedgerEntryAggregateArgs>(args: Subset<T, LedgerEntryAggregateArgs>): Prisma.PrismaPromise<GetLedgerEntryAggregateType<T>>
+
+    /**
+     * Group by LedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LedgerEntryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LedgerEntryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LedgerEntryGroupByArgs['orderBy'] }
+        : { orderBy?: LedgerEntryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LedgerEntryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLedgerEntryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LedgerEntry model
+   */
+  readonly fields: LedgerEntryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LedgerEntry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LedgerEntryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    ledger<T extends CustomerLedgerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerLedgerDefaultArgs<ExtArgs>>): Prisma__CustomerLedgerClient<$Result.GetResult<Prisma.$CustomerLedgerPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LedgerEntry model
+   */ 
+  interface LedgerEntryFieldRefs {
+    readonly id: FieldRef<"LedgerEntry", 'String'>
+    readonly ledgerId: FieldRef<"LedgerEntry", 'String'>
+    readonly tenantId: FieldRef<"LedgerEntry", 'String'>
+    readonly type: FieldRef<"LedgerEntry", 'String'>
+    readonly amountPaise: FieldRef<"LedgerEntry", 'Int'>
+    readonly paymentMode: FieldRef<"LedgerEntry", 'String'>
+    readonly billRef: FieldRef<"LedgerEntry", 'String'>
+    readonly note: FieldRef<"LedgerEntry", 'String'>
+    readonly createdAt: FieldRef<"LedgerEntry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LedgerEntry findUnique
+   */
+  export type LedgerEntryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEntry to fetch.
+     */
+    where: LedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * LedgerEntry findUniqueOrThrow
+   */
+  export type LedgerEntryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEntry to fetch.
+     */
+    where: LedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * LedgerEntry findFirst
+   */
+  export type LedgerEntryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEntry to fetch.
+     */
+    where?: LedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEntries to fetch.
+     */
+    orderBy?: LedgerEntryOrderByWithRelationInput | LedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerEntries.
+     */
+    cursor?: LedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerEntries.
+     */
+    distinct?: LedgerEntryScalarFieldEnum | LedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEntry findFirstOrThrow
+   */
+  export type LedgerEntryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEntry to fetch.
+     */
+    where?: LedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEntries to fetch.
+     */
+    orderBy?: LedgerEntryOrderByWithRelationInput | LedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LedgerEntries.
+     */
+    cursor?: LedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LedgerEntries.
+     */
+    distinct?: LedgerEntryScalarFieldEnum | LedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEntry findMany
+   */
+  export type LedgerEntryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which LedgerEntries to fetch.
+     */
+    where?: LedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LedgerEntries to fetch.
+     */
+    orderBy?: LedgerEntryOrderByWithRelationInput | LedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LedgerEntries.
+     */
+    cursor?: LedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LedgerEntries.
+     */
+    skip?: number
+    distinct?: LedgerEntryScalarFieldEnum | LedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * LedgerEntry create
+   */
+  export type LedgerEntryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LedgerEntry.
+     */
+    data: XOR<LedgerEntryCreateInput, LedgerEntryUncheckedCreateInput>
+  }
+
+  /**
+   * LedgerEntry createMany
+   */
+  export type LedgerEntryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LedgerEntries.
+     */
+    data: LedgerEntryCreateManyInput | LedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LedgerEntry createManyAndReturn
+   */
+  export type LedgerEntryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many LedgerEntries.
+     */
+    data: LedgerEntryCreateManyInput | LedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LedgerEntry update
+   */
+  export type LedgerEntryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LedgerEntry.
+     */
+    data: XOR<LedgerEntryUpdateInput, LedgerEntryUncheckedUpdateInput>
+    /**
+     * Choose, which LedgerEntry to update.
+     */
+    where: LedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * LedgerEntry updateMany
+   */
+  export type LedgerEntryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LedgerEntries.
+     */
+    data: XOR<LedgerEntryUpdateManyMutationInput, LedgerEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which LedgerEntries to update
+     */
+    where?: LedgerEntryWhereInput
+  }
+
+  /**
+   * LedgerEntry upsert
+   */
+  export type LedgerEntryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LedgerEntry to update in case it exists.
+     */
+    where: LedgerEntryWhereUniqueInput
+    /**
+     * In case the LedgerEntry found by the `where` argument doesn't exist, create a new LedgerEntry with this data.
+     */
+    create: XOR<LedgerEntryCreateInput, LedgerEntryUncheckedCreateInput>
+    /**
+     * In case the LedgerEntry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LedgerEntryUpdateInput, LedgerEntryUncheckedUpdateInput>
+  }
+
+  /**
+   * LedgerEntry delete
+   */
+  export type LedgerEntryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter which LedgerEntry to delete.
+     */
+    where: LedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * LedgerEntry deleteMany
+   */
+  export type LedgerEntryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LedgerEntries to delete
+     */
+    where?: LedgerEntryWhereInput
+  }
+
+  /**
+   * LedgerEntry without action
+   */
+  export type LedgerEntryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LedgerEntry
+     */
+    select?: LedgerEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LedgerEntryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PosReturn
+   */
+
+  export type AggregatePosReturn = {
+    _count: PosReturnCountAggregateOutputType | null
+    _avg: PosReturnAvgAggregateOutputType | null
+    _sum: PosReturnSumAggregateOutputType | null
+    _min: PosReturnMinAggregateOutputType | null
+    _max: PosReturnMaxAggregateOutputType | null
+  }
+
+  export type PosReturnAvgAggregateOutputType = {
+    amountPaise: number | null
+  }
+
+  export type PosReturnSumAggregateOutputType = {
+    amountPaise: number | null
+  }
+
+  export type PosReturnMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    orderId: string | null
+    token: string | null
+    refundMode: string | null
+    amountPaise: number | null
+    itemsSummary: string | null
+    createdAt: Date | null
+  }
+
+  export type PosReturnMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    orderId: string | null
+    token: string | null
+    refundMode: string | null
+    amountPaise: number | null
+    itemsSummary: string | null
+    createdAt: Date | null
+  }
+
+  export type PosReturnCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    outletId: number
+    orderId: number
+    token: number
+    refundMode: number
+    amountPaise: number
+    itemsSummary: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PosReturnAvgAggregateInputType = {
+    amountPaise?: true
+  }
+
+  export type PosReturnSumAggregateInputType = {
+    amountPaise?: true
+  }
+
+  export type PosReturnMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    orderId?: true
+    token?: true
+    refundMode?: true
+    amountPaise?: true
+    itemsSummary?: true
+    createdAt?: true
+  }
+
+  export type PosReturnMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    orderId?: true
+    token?: true
+    refundMode?: true
+    amountPaise?: true
+    itemsSummary?: true
+    createdAt?: true
+  }
+
+  export type PosReturnCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    orderId?: true
+    token?: true
+    refundMode?: true
+    amountPaise?: true
+    itemsSummary?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PosReturnAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PosReturn to aggregate.
+     */
+    where?: PosReturnWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosReturns to fetch.
+     */
+    orderBy?: PosReturnOrderByWithRelationInput | PosReturnOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PosReturnWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosReturns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosReturns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PosReturns
+    **/
+    _count?: true | PosReturnCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PosReturnAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PosReturnSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PosReturnMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PosReturnMaxAggregateInputType
+  }
+
+  export type GetPosReturnAggregateType<T extends PosReturnAggregateArgs> = {
+        [P in keyof T & keyof AggregatePosReturn]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePosReturn[P]>
+      : GetScalarType<T[P], AggregatePosReturn[P]>
+  }
+
+
+
+
+  export type PosReturnGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PosReturnWhereInput
+    orderBy?: PosReturnOrderByWithAggregationInput | PosReturnOrderByWithAggregationInput[]
+    by: PosReturnScalarFieldEnum[] | PosReturnScalarFieldEnum
+    having?: PosReturnScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PosReturnCountAggregateInputType | true
+    _avg?: PosReturnAvgAggregateInputType
+    _sum?: PosReturnSumAggregateInputType
+    _min?: PosReturnMinAggregateInputType
+    _max?: PosReturnMaxAggregateInputType
+  }
+
+  export type PosReturnGroupByOutputType = {
+    id: string
+    tenantId: string
+    outletId: string
+    orderId: string
+    token: string | null
+    refundMode: string
+    amountPaise: number
+    itemsSummary: string | null
+    createdAt: Date
+    _count: PosReturnCountAggregateOutputType | null
+    _avg: PosReturnAvgAggregateOutputType | null
+    _sum: PosReturnSumAggregateOutputType | null
+    _min: PosReturnMinAggregateOutputType | null
+    _max: PosReturnMaxAggregateOutputType | null
+  }
+
+  type GetPosReturnGroupByPayload<T extends PosReturnGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PosReturnGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PosReturnGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PosReturnGroupByOutputType[P]>
+            : GetScalarType<T[P], PosReturnGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PosReturnSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    orderId?: boolean
+    token?: boolean
+    refundMode?: boolean
+    amountPaise?: boolean
+    itemsSummary?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["posReturn"]>
+
+  export type PosReturnSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    orderId?: boolean
+    token?: boolean
+    refundMode?: boolean
+    amountPaise?: boolean
+    itemsSummary?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["posReturn"]>
+
+  export type PosReturnSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    orderId?: boolean
+    token?: boolean
+    refundMode?: boolean
+    amountPaise?: boolean
+    itemsSummary?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $PosReturnPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PosReturn"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      outletId: string
+      orderId: string
+      token: string | null
+      refundMode: string
+      amountPaise: number
+      itemsSummary: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["posReturn"]>
+    composites: {}
+  }
+
+  type PosReturnGetPayload<S extends boolean | null | undefined | PosReturnDefaultArgs> = $Result.GetResult<Prisma.$PosReturnPayload, S>
+
+  type PosReturnCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PosReturnFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PosReturnCountAggregateInputType | true
+    }
+
+  export interface PosReturnDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PosReturn'], meta: { name: 'PosReturn' } }
+    /**
+     * Find zero or one PosReturn that matches the filter.
+     * @param {PosReturnFindUniqueArgs} args - Arguments to find a PosReturn
+     * @example
+     * // Get one PosReturn
+     * const posReturn = await prisma.posReturn.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PosReturnFindUniqueArgs>(args: SelectSubset<T, PosReturnFindUniqueArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PosReturn that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PosReturnFindUniqueOrThrowArgs} args - Arguments to find a PosReturn
+     * @example
+     * // Get one PosReturn
+     * const posReturn = await prisma.posReturn.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PosReturnFindUniqueOrThrowArgs>(args: SelectSubset<T, PosReturnFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PosReturn that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnFindFirstArgs} args - Arguments to find a PosReturn
+     * @example
+     * // Get one PosReturn
+     * const posReturn = await prisma.posReturn.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PosReturnFindFirstArgs>(args?: SelectSubset<T, PosReturnFindFirstArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PosReturn that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnFindFirstOrThrowArgs} args - Arguments to find a PosReturn
+     * @example
+     * // Get one PosReturn
+     * const posReturn = await prisma.posReturn.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PosReturnFindFirstOrThrowArgs>(args?: SelectSubset<T, PosReturnFindFirstOrThrowArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PosReturns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PosReturns
+     * const posReturns = await prisma.posReturn.findMany()
+     * 
+     * // Get first 10 PosReturns
+     * const posReturns = await prisma.posReturn.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const posReturnWithIdOnly = await prisma.posReturn.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PosReturnFindManyArgs>(args?: SelectSubset<T, PosReturnFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PosReturn.
+     * @param {PosReturnCreateArgs} args - Arguments to create a PosReturn.
+     * @example
+     * // Create one PosReturn
+     * const PosReturn = await prisma.posReturn.create({
+     *   data: {
+     *     // ... data to create a PosReturn
+     *   }
+     * })
+     * 
+     */
+    create<T extends PosReturnCreateArgs>(args: SelectSubset<T, PosReturnCreateArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PosReturns.
+     * @param {PosReturnCreateManyArgs} args - Arguments to create many PosReturns.
+     * @example
+     * // Create many PosReturns
+     * const posReturn = await prisma.posReturn.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PosReturnCreateManyArgs>(args?: SelectSubset<T, PosReturnCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PosReturns and returns the data saved in the database.
+     * @param {PosReturnCreateManyAndReturnArgs} args - Arguments to create many PosReturns.
+     * @example
+     * // Create many PosReturns
+     * const posReturn = await prisma.posReturn.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PosReturns and only return the `id`
+     * const posReturnWithIdOnly = await prisma.posReturn.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PosReturnCreateManyAndReturnArgs>(args?: SelectSubset<T, PosReturnCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PosReturn.
+     * @param {PosReturnDeleteArgs} args - Arguments to delete one PosReturn.
+     * @example
+     * // Delete one PosReturn
+     * const PosReturn = await prisma.posReturn.delete({
+     *   where: {
+     *     // ... filter to delete one PosReturn
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PosReturnDeleteArgs>(args: SelectSubset<T, PosReturnDeleteArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PosReturn.
+     * @param {PosReturnUpdateArgs} args - Arguments to update one PosReturn.
+     * @example
+     * // Update one PosReturn
+     * const posReturn = await prisma.posReturn.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PosReturnUpdateArgs>(args: SelectSubset<T, PosReturnUpdateArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PosReturns.
+     * @param {PosReturnDeleteManyArgs} args - Arguments to filter PosReturns to delete.
+     * @example
+     * // Delete a few PosReturns
+     * const { count } = await prisma.posReturn.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PosReturnDeleteManyArgs>(args?: SelectSubset<T, PosReturnDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PosReturns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PosReturns
+     * const posReturn = await prisma.posReturn.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PosReturnUpdateManyArgs>(args: SelectSubset<T, PosReturnUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PosReturn.
+     * @param {PosReturnUpsertArgs} args - Arguments to update or create a PosReturn.
+     * @example
+     * // Update or create a PosReturn
+     * const posReturn = await prisma.posReturn.upsert({
+     *   create: {
+     *     // ... data to create a PosReturn
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PosReturn we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PosReturnUpsertArgs>(args: SelectSubset<T, PosReturnUpsertArgs<ExtArgs>>): Prisma__PosReturnClient<$Result.GetResult<Prisma.$PosReturnPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PosReturns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnCountArgs} args - Arguments to filter PosReturns to count.
+     * @example
+     * // Count the number of PosReturns
+     * const count = await prisma.posReturn.count({
+     *   where: {
+     *     // ... the filter for the PosReturns we want to count
+     *   }
+     * })
+    **/
+    count<T extends PosReturnCountArgs>(
+      args?: Subset<T, PosReturnCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PosReturnCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PosReturn.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PosReturnAggregateArgs>(args: Subset<T, PosReturnAggregateArgs>): Prisma.PrismaPromise<GetPosReturnAggregateType<T>>
+
+    /**
+     * Group by PosReturn.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosReturnGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PosReturnGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PosReturnGroupByArgs['orderBy'] }
+        : { orderBy?: PosReturnGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PosReturnGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPosReturnGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PosReturn model
+   */
+  readonly fields: PosReturnFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PosReturn.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PosReturnClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PosReturn model
+   */ 
+  interface PosReturnFieldRefs {
+    readonly id: FieldRef<"PosReturn", 'String'>
+    readonly tenantId: FieldRef<"PosReturn", 'String'>
+    readonly outletId: FieldRef<"PosReturn", 'String'>
+    readonly orderId: FieldRef<"PosReturn", 'String'>
+    readonly token: FieldRef<"PosReturn", 'String'>
+    readonly refundMode: FieldRef<"PosReturn", 'String'>
+    readonly amountPaise: FieldRef<"PosReturn", 'Int'>
+    readonly itemsSummary: FieldRef<"PosReturn", 'String'>
+    readonly createdAt: FieldRef<"PosReturn", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PosReturn findUnique
+   */
+  export type PosReturnFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter, which PosReturn to fetch.
+     */
+    where: PosReturnWhereUniqueInput
+  }
+
+  /**
+   * PosReturn findUniqueOrThrow
+   */
+  export type PosReturnFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter, which PosReturn to fetch.
+     */
+    where: PosReturnWhereUniqueInput
+  }
+
+  /**
+   * PosReturn findFirst
+   */
+  export type PosReturnFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter, which PosReturn to fetch.
+     */
+    where?: PosReturnWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosReturns to fetch.
+     */
+    orderBy?: PosReturnOrderByWithRelationInput | PosReturnOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PosReturns.
+     */
+    cursor?: PosReturnWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosReturns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosReturns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PosReturns.
+     */
+    distinct?: PosReturnScalarFieldEnum | PosReturnScalarFieldEnum[]
+  }
+
+  /**
+   * PosReturn findFirstOrThrow
+   */
+  export type PosReturnFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter, which PosReturn to fetch.
+     */
+    where?: PosReturnWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosReturns to fetch.
+     */
+    orderBy?: PosReturnOrderByWithRelationInput | PosReturnOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PosReturns.
+     */
+    cursor?: PosReturnWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosReturns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosReturns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PosReturns.
+     */
+    distinct?: PosReturnScalarFieldEnum | PosReturnScalarFieldEnum[]
+  }
+
+  /**
+   * PosReturn findMany
+   */
+  export type PosReturnFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter, which PosReturns to fetch.
+     */
+    where?: PosReturnWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosReturns to fetch.
+     */
+    orderBy?: PosReturnOrderByWithRelationInput | PosReturnOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PosReturns.
+     */
+    cursor?: PosReturnWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosReturns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosReturns.
+     */
+    skip?: number
+    distinct?: PosReturnScalarFieldEnum | PosReturnScalarFieldEnum[]
+  }
+
+  /**
+   * PosReturn create
+   */
+  export type PosReturnCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * The data needed to create a PosReturn.
+     */
+    data: XOR<PosReturnCreateInput, PosReturnUncheckedCreateInput>
+  }
+
+  /**
+   * PosReturn createMany
+   */
+  export type PosReturnCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PosReturns.
+     */
+    data: PosReturnCreateManyInput | PosReturnCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PosReturn createManyAndReturn
+   */
+  export type PosReturnCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PosReturns.
+     */
+    data: PosReturnCreateManyInput | PosReturnCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PosReturn update
+   */
+  export type PosReturnUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * The data needed to update a PosReturn.
+     */
+    data: XOR<PosReturnUpdateInput, PosReturnUncheckedUpdateInput>
+    /**
+     * Choose, which PosReturn to update.
+     */
+    where: PosReturnWhereUniqueInput
+  }
+
+  /**
+   * PosReturn updateMany
+   */
+  export type PosReturnUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PosReturns.
+     */
+    data: XOR<PosReturnUpdateManyMutationInput, PosReturnUncheckedUpdateManyInput>
+    /**
+     * Filter which PosReturns to update
+     */
+    where?: PosReturnWhereInput
+  }
+
+  /**
+   * PosReturn upsert
+   */
+  export type PosReturnUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * The filter to search for the PosReturn to update in case it exists.
+     */
+    where: PosReturnWhereUniqueInput
+    /**
+     * In case the PosReturn found by the `where` argument doesn't exist, create a new PosReturn with this data.
+     */
+    create: XOR<PosReturnCreateInput, PosReturnUncheckedCreateInput>
+    /**
+     * In case the PosReturn was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PosReturnUpdateInput, PosReturnUncheckedUpdateInput>
+  }
+
+  /**
+   * PosReturn delete
+   */
+  export type PosReturnDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+    /**
+     * Filter which PosReturn to delete.
+     */
+    where: PosReturnWhereUniqueInput
+  }
+
+  /**
+   * PosReturn deleteMany
+   */
+  export type PosReturnDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PosReturns to delete
+     */
+    where?: PosReturnWhereInput
+  }
+
+  /**
+   * PosReturn without action
+   */
+  export type PosReturnDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosReturn
+     */
+    select?: PosReturnSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PosShift
+   */
+
+  export type AggregatePosShift = {
+    _count: PosShiftCountAggregateOutputType | null
+    _avg: PosShiftAvgAggregateOutputType | null
+    _sum: PosShiftSumAggregateOutputType | null
+    _min: PosShiftMinAggregateOutputType | null
+    _max: PosShiftMaxAggregateOutputType | null
+  }
+
+  export type PosShiftAvgAggregateOutputType = {
+    openingCashPaise: number | null
+    cashSalesPaise: number | null
+    upiSalesPaise: number | null
+    cardSalesPaise: number | null
+    udhaarSalesPaise: number | null
+    refundsCashPaise: number | null
+    cashInPaise: number | null
+    cashOutPaise: number | null
+    ordersCount: number | null
+    countedCashPaise: number | null
+  }
+
+  export type PosShiftSumAggregateOutputType = {
+    openingCashPaise: number | null
+    cashSalesPaise: number | null
+    upiSalesPaise: number | null
+    cardSalesPaise: number | null
+    udhaarSalesPaise: number | null
+    refundsCashPaise: number | null
+    cashInPaise: number | null
+    cashOutPaise: number | null
+    ordersCount: number | null
+    countedCashPaise: number | null
+  }
+
+  export type PosShiftMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    cashierName: string | null
+    status: string | null
+    openingCashPaise: number | null
+    cashSalesPaise: number | null
+    upiSalesPaise: number | null
+    cardSalesPaise: number | null
+    udhaarSalesPaise: number | null
+    refundsCashPaise: number | null
+    cashInPaise: number | null
+    cashOutPaise: number | null
+    ordersCount: number | null
+    countedCashPaise: number | null
+    openedAt: Date | null
+    closedAt: Date | null
+  }
+
+  export type PosShiftMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    outletId: string | null
+    cashierName: string | null
+    status: string | null
+    openingCashPaise: number | null
+    cashSalesPaise: number | null
+    upiSalesPaise: number | null
+    cardSalesPaise: number | null
+    udhaarSalesPaise: number | null
+    refundsCashPaise: number | null
+    cashInPaise: number | null
+    cashOutPaise: number | null
+    ordersCount: number | null
+    countedCashPaise: number | null
+    openedAt: Date | null
+    closedAt: Date | null
+  }
+
+  export type PosShiftCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    outletId: number
+    cashierName: number
+    status: number
+    openingCashPaise: number
+    cashSalesPaise: number
+    upiSalesPaise: number
+    cardSalesPaise: number
+    udhaarSalesPaise: number
+    refundsCashPaise: number
+    cashInPaise: number
+    cashOutPaise: number
+    ordersCount: number
+    countedCashPaise: number
+    openedAt: number
+    closedAt: number
+    _all: number
+  }
+
+
+  export type PosShiftAvgAggregateInputType = {
+    openingCashPaise?: true
+    cashSalesPaise?: true
+    upiSalesPaise?: true
+    cardSalesPaise?: true
+    udhaarSalesPaise?: true
+    refundsCashPaise?: true
+    cashInPaise?: true
+    cashOutPaise?: true
+    ordersCount?: true
+    countedCashPaise?: true
+  }
+
+  export type PosShiftSumAggregateInputType = {
+    openingCashPaise?: true
+    cashSalesPaise?: true
+    upiSalesPaise?: true
+    cardSalesPaise?: true
+    udhaarSalesPaise?: true
+    refundsCashPaise?: true
+    cashInPaise?: true
+    cashOutPaise?: true
+    ordersCount?: true
+    countedCashPaise?: true
+  }
+
+  export type PosShiftMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    cashierName?: true
+    status?: true
+    openingCashPaise?: true
+    cashSalesPaise?: true
+    upiSalesPaise?: true
+    cardSalesPaise?: true
+    udhaarSalesPaise?: true
+    refundsCashPaise?: true
+    cashInPaise?: true
+    cashOutPaise?: true
+    ordersCount?: true
+    countedCashPaise?: true
+    openedAt?: true
+    closedAt?: true
+  }
+
+  export type PosShiftMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    cashierName?: true
+    status?: true
+    openingCashPaise?: true
+    cashSalesPaise?: true
+    upiSalesPaise?: true
+    cardSalesPaise?: true
+    udhaarSalesPaise?: true
+    refundsCashPaise?: true
+    cashInPaise?: true
+    cashOutPaise?: true
+    ordersCount?: true
+    countedCashPaise?: true
+    openedAt?: true
+    closedAt?: true
+  }
+
+  export type PosShiftCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    outletId?: true
+    cashierName?: true
+    status?: true
+    openingCashPaise?: true
+    cashSalesPaise?: true
+    upiSalesPaise?: true
+    cardSalesPaise?: true
+    udhaarSalesPaise?: true
+    refundsCashPaise?: true
+    cashInPaise?: true
+    cashOutPaise?: true
+    ordersCount?: true
+    countedCashPaise?: true
+    openedAt?: true
+    closedAt?: true
+    _all?: true
+  }
+
+  export type PosShiftAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PosShift to aggregate.
+     */
+    where?: PosShiftWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosShifts to fetch.
+     */
+    orderBy?: PosShiftOrderByWithRelationInput | PosShiftOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PosShiftWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosShifts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosShifts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PosShifts
+    **/
+    _count?: true | PosShiftCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PosShiftAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PosShiftSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PosShiftMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PosShiftMaxAggregateInputType
+  }
+
+  export type GetPosShiftAggregateType<T extends PosShiftAggregateArgs> = {
+        [P in keyof T & keyof AggregatePosShift]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePosShift[P]>
+      : GetScalarType<T[P], AggregatePosShift[P]>
+  }
+
+
+
+
+  export type PosShiftGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PosShiftWhereInput
+    orderBy?: PosShiftOrderByWithAggregationInput | PosShiftOrderByWithAggregationInput[]
+    by: PosShiftScalarFieldEnum[] | PosShiftScalarFieldEnum
+    having?: PosShiftScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PosShiftCountAggregateInputType | true
+    _avg?: PosShiftAvgAggregateInputType
+    _sum?: PosShiftSumAggregateInputType
+    _min?: PosShiftMinAggregateInputType
+    _max?: PosShiftMaxAggregateInputType
+  }
+
+  export type PosShiftGroupByOutputType = {
+    id: string
+    tenantId: string
+    outletId: string
+    cashierName: string
+    status: string
+    openingCashPaise: number
+    cashSalesPaise: number
+    upiSalesPaise: number
+    cardSalesPaise: number
+    udhaarSalesPaise: number
+    refundsCashPaise: number
+    cashInPaise: number
+    cashOutPaise: number
+    ordersCount: number
+    countedCashPaise: number | null
+    openedAt: Date
+    closedAt: Date | null
+    _count: PosShiftCountAggregateOutputType | null
+    _avg: PosShiftAvgAggregateOutputType | null
+    _sum: PosShiftSumAggregateOutputType | null
+    _min: PosShiftMinAggregateOutputType | null
+    _max: PosShiftMaxAggregateOutputType | null
+  }
+
+  type GetPosShiftGroupByPayload<T extends PosShiftGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PosShiftGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PosShiftGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PosShiftGroupByOutputType[P]>
+            : GetScalarType<T[P], PosShiftGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PosShiftSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    cashierName?: boolean
+    status?: boolean
+    openingCashPaise?: boolean
+    cashSalesPaise?: boolean
+    upiSalesPaise?: boolean
+    cardSalesPaise?: boolean
+    udhaarSalesPaise?: boolean
+    refundsCashPaise?: boolean
+    cashInPaise?: boolean
+    cashOutPaise?: boolean
+    ordersCount?: boolean
+    countedCashPaise?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["posShift"]>
+
+  export type PosShiftSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    cashierName?: boolean
+    status?: boolean
+    openingCashPaise?: boolean
+    cashSalesPaise?: boolean
+    upiSalesPaise?: boolean
+    cardSalesPaise?: boolean
+    udhaarSalesPaise?: boolean
+    refundsCashPaise?: boolean
+    cashInPaise?: boolean
+    cashOutPaise?: boolean
+    ordersCount?: boolean
+    countedCashPaise?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["posShift"]>
+
+  export type PosShiftSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    outletId?: boolean
+    cashierName?: boolean
+    status?: boolean
+    openingCashPaise?: boolean
+    cashSalesPaise?: boolean
+    upiSalesPaise?: boolean
+    cardSalesPaise?: boolean
+    udhaarSalesPaise?: boolean
+    refundsCashPaise?: boolean
+    cashInPaise?: boolean
+    cashOutPaise?: boolean
+    ordersCount?: boolean
+    countedCashPaise?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }
+
+
+  export type $PosShiftPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PosShift"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      outletId: string
+      cashierName: string
+      status: string
+      openingCashPaise: number
+      cashSalesPaise: number
+      upiSalesPaise: number
+      cardSalesPaise: number
+      udhaarSalesPaise: number
+      refundsCashPaise: number
+      cashInPaise: number
+      cashOutPaise: number
+      ordersCount: number
+      countedCashPaise: number | null
+      openedAt: Date
+      closedAt: Date | null
+    }, ExtArgs["result"]["posShift"]>
+    composites: {}
+  }
+
+  type PosShiftGetPayload<S extends boolean | null | undefined | PosShiftDefaultArgs> = $Result.GetResult<Prisma.$PosShiftPayload, S>
+
+  type PosShiftCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PosShiftFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PosShiftCountAggregateInputType | true
+    }
+
+  export interface PosShiftDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PosShift'], meta: { name: 'PosShift' } }
+    /**
+     * Find zero or one PosShift that matches the filter.
+     * @param {PosShiftFindUniqueArgs} args - Arguments to find a PosShift
+     * @example
+     * // Get one PosShift
+     * const posShift = await prisma.posShift.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PosShiftFindUniqueArgs>(args: SelectSubset<T, PosShiftFindUniqueArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PosShift that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PosShiftFindUniqueOrThrowArgs} args - Arguments to find a PosShift
+     * @example
+     * // Get one PosShift
+     * const posShift = await prisma.posShift.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PosShiftFindUniqueOrThrowArgs>(args: SelectSubset<T, PosShiftFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PosShift that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftFindFirstArgs} args - Arguments to find a PosShift
+     * @example
+     * // Get one PosShift
+     * const posShift = await prisma.posShift.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PosShiftFindFirstArgs>(args?: SelectSubset<T, PosShiftFindFirstArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PosShift that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftFindFirstOrThrowArgs} args - Arguments to find a PosShift
+     * @example
+     * // Get one PosShift
+     * const posShift = await prisma.posShift.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PosShiftFindFirstOrThrowArgs>(args?: SelectSubset<T, PosShiftFindFirstOrThrowArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PosShifts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PosShifts
+     * const posShifts = await prisma.posShift.findMany()
+     * 
+     * // Get first 10 PosShifts
+     * const posShifts = await prisma.posShift.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const posShiftWithIdOnly = await prisma.posShift.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PosShiftFindManyArgs>(args?: SelectSubset<T, PosShiftFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PosShift.
+     * @param {PosShiftCreateArgs} args - Arguments to create a PosShift.
+     * @example
+     * // Create one PosShift
+     * const PosShift = await prisma.posShift.create({
+     *   data: {
+     *     // ... data to create a PosShift
+     *   }
+     * })
+     * 
+     */
+    create<T extends PosShiftCreateArgs>(args: SelectSubset<T, PosShiftCreateArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PosShifts.
+     * @param {PosShiftCreateManyArgs} args - Arguments to create many PosShifts.
+     * @example
+     * // Create many PosShifts
+     * const posShift = await prisma.posShift.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PosShiftCreateManyArgs>(args?: SelectSubset<T, PosShiftCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PosShifts and returns the data saved in the database.
+     * @param {PosShiftCreateManyAndReturnArgs} args - Arguments to create many PosShifts.
+     * @example
+     * // Create many PosShifts
+     * const posShift = await prisma.posShift.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PosShifts and only return the `id`
+     * const posShiftWithIdOnly = await prisma.posShift.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PosShiftCreateManyAndReturnArgs>(args?: SelectSubset<T, PosShiftCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PosShift.
+     * @param {PosShiftDeleteArgs} args - Arguments to delete one PosShift.
+     * @example
+     * // Delete one PosShift
+     * const PosShift = await prisma.posShift.delete({
+     *   where: {
+     *     // ... filter to delete one PosShift
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PosShiftDeleteArgs>(args: SelectSubset<T, PosShiftDeleteArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PosShift.
+     * @param {PosShiftUpdateArgs} args - Arguments to update one PosShift.
+     * @example
+     * // Update one PosShift
+     * const posShift = await prisma.posShift.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PosShiftUpdateArgs>(args: SelectSubset<T, PosShiftUpdateArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PosShifts.
+     * @param {PosShiftDeleteManyArgs} args - Arguments to filter PosShifts to delete.
+     * @example
+     * // Delete a few PosShifts
+     * const { count } = await prisma.posShift.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PosShiftDeleteManyArgs>(args?: SelectSubset<T, PosShiftDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PosShifts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PosShifts
+     * const posShift = await prisma.posShift.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PosShiftUpdateManyArgs>(args: SelectSubset<T, PosShiftUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PosShift.
+     * @param {PosShiftUpsertArgs} args - Arguments to update or create a PosShift.
+     * @example
+     * // Update or create a PosShift
+     * const posShift = await prisma.posShift.upsert({
+     *   create: {
+     *     // ... data to create a PosShift
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PosShift we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PosShiftUpsertArgs>(args: SelectSubset<T, PosShiftUpsertArgs<ExtArgs>>): Prisma__PosShiftClient<$Result.GetResult<Prisma.$PosShiftPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PosShifts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftCountArgs} args - Arguments to filter PosShifts to count.
+     * @example
+     * // Count the number of PosShifts
+     * const count = await prisma.posShift.count({
+     *   where: {
+     *     // ... the filter for the PosShifts we want to count
+     *   }
+     * })
+    **/
+    count<T extends PosShiftCountArgs>(
+      args?: Subset<T, PosShiftCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PosShiftCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PosShift.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PosShiftAggregateArgs>(args: Subset<T, PosShiftAggregateArgs>): Prisma.PrismaPromise<GetPosShiftAggregateType<T>>
+
+    /**
+     * Group by PosShift.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PosShiftGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PosShiftGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PosShiftGroupByArgs['orderBy'] }
+        : { orderBy?: PosShiftGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PosShiftGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPosShiftGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PosShift model
+   */
+  readonly fields: PosShiftFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PosShift.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PosShiftClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PosShift model
+   */ 
+  interface PosShiftFieldRefs {
+    readonly id: FieldRef<"PosShift", 'String'>
+    readonly tenantId: FieldRef<"PosShift", 'String'>
+    readonly outletId: FieldRef<"PosShift", 'String'>
+    readonly cashierName: FieldRef<"PosShift", 'String'>
+    readonly status: FieldRef<"PosShift", 'String'>
+    readonly openingCashPaise: FieldRef<"PosShift", 'Int'>
+    readonly cashSalesPaise: FieldRef<"PosShift", 'Int'>
+    readonly upiSalesPaise: FieldRef<"PosShift", 'Int'>
+    readonly cardSalesPaise: FieldRef<"PosShift", 'Int'>
+    readonly udhaarSalesPaise: FieldRef<"PosShift", 'Int'>
+    readonly refundsCashPaise: FieldRef<"PosShift", 'Int'>
+    readonly cashInPaise: FieldRef<"PosShift", 'Int'>
+    readonly cashOutPaise: FieldRef<"PosShift", 'Int'>
+    readonly ordersCount: FieldRef<"PosShift", 'Int'>
+    readonly countedCashPaise: FieldRef<"PosShift", 'Int'>
+    readonly openedAt: FieldRef<"PosShift", 'DateTime'>
+    readonly closedAt: FieldRef<"PosShift", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PosShift findUnique
+   */
+  export type PosShiftFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter, which PosShift to fetch.
+     */
+    where: PosShiftWhereUniqueInput
+  }
+
+  /**
+   * PosShift findUniqueOrThrow
+   */
+  export type PosShiftFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter, which PosShift to fetch.
+     */
+    where: PosShiftWhereUniqueInput
+  }
+
+  /**
+   * PosShift findFirst
+   */
+  export type PosShiftFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter, which PosShift to fetch.
+     */
+    where?: PosShiftWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosShifts to fetch.
+     */
+    orderBy?: PosShiftOrderByWithRelationInput | PosShiftOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PosShifts.
+     */
+    cursor?: PosShiftWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosShifts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosShifts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PosShifts.
+     */
+    distinct?: PosShiftScalarFieldEnum | PosShiftScalarFieldEnum[]
+  }
+
+  /**
+   * PosShift findFirstOrThrow
+   */
+  export type PosShiftFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter, which PosShift to fetch.
+     */
+    where?: PosShiftWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosShifts to fetch.
+     */
+    orderBy?: PosShiftOrderByWithRelationInput | PosShiftOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PosShifts.
+     */
+    cursor?: PosShiftWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosShifts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosShifts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PosShifts.
+     */
+    distinct?: PosShiftScalarFieldEnum | PosShiftScalarFieldEnum[]
+  }
+
+  /**
+   * PosShift findMany
+   */
+  export type PosShiftFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter, which PosShifts to fetch.
+     */
+    where?: PosShiftWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PosShifts to fetch.
+     */
+    orderBy?: PosShiftOrderByWithRelationInput | PosShiftOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PosShifts.
+     */
+    cursor?: PosShiftWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PosShifts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PosShifts.
+     */
+    skip?: number
+    distinct?: PosShiftScalarFieldEnum | PosShiftScalarFieldEnum[]
+  }
+
+  /**
+   * PosShift create
+   */
+  export type PosShiftCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * The data needed to create a PosShift.
+     */
+    data: XOR<PosShiftCreateInput, PosShiftUncheckedCreateInput>
+  }
+
+  /**
+   * PosShift createMany
+   */
+  export type PosShiftCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PosShifts.
+     */
+    data: PosShiftCreateManyInput | PosShiftCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PosShift createManyAndReturn
+   */
+  export type PosShiftCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PosShifts.
+     */
+    data: PosShiftCreateManyInput | PosShiftCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PosShift update
+   */
+  export type PosShiftUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * The data needed to update a PosShift.
+     */
+    data: XOR<PosShiftUpdateInput, PosShiftUncheckedUpdateInput>
+    /**
+     * Choose, which PosShift to update.
+     */
+    where: PosShiftWhereUniqueInput
+  }
+
+  /**
+   * PosShift updateMany
+   */
+  export type PosShiftUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PosShifts.
+     */
+    data: XOR<PosShiftUpdateManyMutationInput, PosShiftUncheckedUpdateManyInput>
+    /**
+     * Filter which PosShifts to update
+     */
+    where?: PosShiftWhereInput
+  }
+
+  /**
+   * PosShift upsert
+   */
+  export type PosShiftUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * The filter to search for the PosShift to update in case it exists.
+     */
+    where: PosShiftWhereUniqueInput
+    /**
+     * In case the PosShift found by the `where` argument doesn't exist, create a new PosShift with this data.
+     */
+    create: XOR<PosShiftCreateInput, PosShiftUncheckedCreateInput>
+    /**
+     * In case the PosShift was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PosShiftUpdateInput, PosShiftUncheckedUpdateInput>
+  }
+
+  /**
+   * PosShift delete
+   */
+  export type PosShiftDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+    /**
+     * Filter which PosShift to delete.
+     */
+    where: PosShiftWhereUniqueInput
+  }
+
+  /**
+   * PosShift deleteMany
+   */
+  export type PosShiftDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PosShifts to delete
+     */
+    where?: PosShiftWhereInput
+  }
+
+  /**
+   * PosShift without action
+   */
+  export type PosShiftDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PosShift
+     */
+    select?: PosShiftSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7482,6 +11958,74 @@ export namespace Prisma {
   };
 
   export type TransactionalOutboxScalarFieldEnum = (typeof TransactionalOutboxScalarFieldEnum)[keyof typeof TransactionalOutboxScalarFieldEnum]
+
+
+  export const CustomerLedgerScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    outletId: 'outletId',
+    name: 'name',
+    phone: 'phone',
+    balancePaise: 'balancePaise',
+    creditLimitPaise: 'creditLimitPaise',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CustomerLedgerScalarFieldEnum = (typeof CustomerLedgerScalarFieldEnum)[keyof typeof CustomerLedgerScalarFieldEnum]
+
+
+  export const LedgerEntryScalarFieldEnum: {
+    id: 'id',
+    ledgerId: 'ledgerId',
+    tenantId: 'tenantId',
+    type: 'type',
+    amountPaise: 'amountPaise',
+    paymentMode: 'paymentMode',
+    billRef: 'billRef',
+    note: 'note',
+    createdAt: 'createdAt'
+  };
+
+  export type LedgerEntryScalarFieldEnum = (typeof LedgerEntryScalarFieldEnum)[keyof typeof LedgerEntryScalarFieldEnum]
+
+
+  export const PosReturnScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    outletId: 'outletId',
+    orderId: 'orderId',
+    token: 'token',
+    refundMode: 'refundMode',
+    amountPaise: 'amountPaise',
+    itemsSummary: 'itemsSummary',
+    createdAt: 'createdAt'
+  };
+
+  export type PosReturnScalarFieldEnum = (typeof PosReturnScalarFieldEnum)[keyof typeof PosReturnScalarFieldEnum]
+
+
+  export const PosShiftScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    outletId: 'outletId',
+    cashierName: 'cashierName',
+    status: 'status',
+    openingCashPaise: 'openingCashPaise',
+    cashSalesPaise: 'cashSalesPaise',
+    upiSalesPaise: 'upiSalesPaise',
+    cardSalesPaise: 'cardSalesPaise',
+    udhaarSalesPaise: 'udhaarSalesPaise',
+    refundsCashPaise: 'refundsCashPaise',
+    cashInPaise: 'cashInPaise',
+    cashOutPaise: 'cashOutPaise',
+    ordersCount: 'ordersCount',
+    countedCashPaise: 'countedCashPaise',
+    openedAt: 'openedAt',
+    closedAt: 'closedAt'
+  };
+
+  export type PosShiftScalarFieldEnum = (typeof PosShiftScalarFieldEnum)[keyof typeof PosShiftScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -8056,6 +12600,348 @@ export namespace Prisma {
     processedAt?: DateTimeNullableWithAggregatesFilter<"TransactionalOutbox"> | Date | string | null
   }
 
+  export type CustomerLedgerWhereInput = {
+    AND?: CustomerLedgerWhereInput | CustomerLedgerWhereInput[]
+    OR?: CustomerLedgerWhereInput[]
+    NOT?: CustomerLedgerWhereInput | CustomerLedgerWhereInput[]
+    id?: StringFilter<"CustomerLedger"> | string
+    tenantId?: StringFilter<"CustomerLedger"> | string
+    outletId?: StringFilter<"CustomerLedger"> | string
+    name?: StringFilter<"CustomerLedger"> | string
+    phone?: StringFilter<"CustomerLedger"> | string
+    balancePaise?: IntFilter<"CustomerLedger"> | number
+    creditLimitPaise?: IntFilter<"CustomerLedger"> | number
+    createdAt?: DateTimeFilter<"CustomerLedger"> | Date | string
+    updatedAt?: DateTimeFilter<"CustomerLedger"> | Date | string
+    entries?: LedgerEntryListRelationFilter
+  }
+
+  export type CustomerLedgerOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    entries?: LedgerEntryOrderByRelationAggregateInput
+  }
+
+  export type CustomerLedgerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CustomerLedgerWhereInput | CustomerLedgerWhereInput[]
+    OR?: CustomerLedgerWhereInput[]
+    NOT?: CustomerLedgerWhereInput | CustomerLedgerWhereInput[]
+    tenantId?: StringFilter<"CustomerLedger"> | string
+    outletId?: StringFilter<"CustomerLedger"> | string
+    name?: StringFilter<"CustomerLedger"> | string
+    phone?: StringFilter<"CustomerLedger"> | string
+    balancePaise?: IntFilter<"CustomerLedger"> | number
+    creditLimitPaise?: IntFilter<"CustomerLedger"> | number
+    createdAt?: DateTimeFilter<"CustomerLedger"> | Date | string
+    updatedAt?: DateTimeFilter<"CustomerLedger"> | Date | string
+    entries?: LedgerEntryListRelationFilter
+  }, "id">
+
+  export type CustomerLedgerOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CustomerLedgerCountOrderByAggregateInput
+    _avg?: CustomerLedgerAvgOrderByAggregateInput
+    _max?: CustomerLedgerMaxOrderByAggregateInput
+    _min?: CustomerLedgerMinOrderByAggregateInput
+    _sum?: CustomerLedgerSumOrderByAggregateInput
+  }
+
+  export type CustomerLedgerScalarWhereWithAggregatesInput = {
+    AND?: CustomerLedgerScalarWhereWithAggregatesInput | CustomerLedgerScalarWhereWithAggregatesInput[]
+    OR?: CustomerLedgerScalarWhereWithAggregatesInput[]
+    NOT?: CustomerLedgerScalarWhereWithAggregatesInput | CustomerLedgerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    tenantId?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    outletId?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    name?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    phone?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    balancePaise?: IntWithAggregatesFilter<"CustomerLedger"> | number
+    creditLimitPaise?: IntWithAggregatesFilter<"CustomerLedger"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"CustomerLedger"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CustomerLedger"> | Date | string
+  }
+
+  export type LedgerEntryWhereInput = {
+    AND?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
+    OR?: LedgerEntryWhereInput[]
+    NOT?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
+    id?: StringFilter<"LedgerEntry"> | string
+    ledgerId?: StringFilter<"LedgerEntry"> | string
+    tenantId?: StringFilter<"LedgerEntry"> | string
+    type?: StringFilter<"LedgerEntry"> | string
+    amountPaise?: IntFilter<"LedgerEntry"> | number
+    paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
+    billRef?: StringNullableFilter<"LedgerEntry"> | string | null
+    note?: StringNullableFilter<"LedgerEntry"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
+    ledger?: XOR<CustomerLedgerRelationFilter, CustomerLedgerWhereInput>
+  }
+
+  export type LedgerEntryOrderByWithRelationInput = {
+    id?: SortOrder
+    ledgerId?: SortOrder
+    tenantId?: SortOrder
+    type?: SortOrder
+    amountPaise?: SortOrder
+    paymentMode?: SortOrderInput | SortOrder
+    billRef?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    ledger?: CustomerLedgerOrderByWithRelationInput
+  }
+
+  export type LedgerEntryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
+    OR?: LedgerEntryWhereInput[]
+    NOT?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
+    ledgerId?: StringFilter<"LedgerEntry"> | string
+    tenantId?: StringFilter<"LedgerEntry"> | string
+    type?: StringFilter<"LedgerEntry"> | string
+    amountPaise?: IntFilter<"LedgerEntry"> | number
+    paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
+    billRef?: StringNullableFilter<"LedgerEntry"> | string | null
+    note?: StringNullableFilter<"LedgerEntry"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
+    ledger?: XOR<CustomerLedgerRelationFilter, CustomerLedgerWhereInput>
+  }, "id">
+
+  export type LedgerEntryOrderByWithAggregationInput = {
+    id?: SortOrder
+    ledgerId?: SortOrder
+    tenantId?: SortOrder
+    type?: SortOrder
+    amountPaise?: SortOrder
+    paymentMode?: SortOrderInput | SortOrder
+    billRef?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: LedgerEntryCountOrderByAggregateInput
+    _avg?: LedgerEntryAvgOrderByAggregateInput
+    _max?: LedgerEntryMaxOrderByAggregateInput
+    _min?: LedgerEntryMinOrderByAggregateInput
+    _sum?: LedgerEntrySumOrderByAggregateInput
+  }
+
+  export type LedgerEntryScalarWhereWithAggregatesInput = {
+    AND?: LedgerEntryScalarWhereWithAggregatesInput | LedgerEntryScalarWhereWithAggregatesInput[]
+    OR?: LedgerEntryScalarWhereWithAggregatesInput[]
+    NOT?: LedgerEntryScalarWhereWithAggregatesInput | LedgerEntryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LedgerEntry"> | string
+    ledgerId?: StringWithAggregatesFilter<"LedgerEntry"> | string
+    tenantId?: StringWithAggregatesFilter<"LedgerEntry"> | string
+    type?: StringWithAggregatesFilter<"LedgerEntry"> | string
+    amountPaise?: IntWithAggregatesFilter<"LedgerEntry"> | number
+    paymentMode?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    billRef?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    note?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LedgerEntry"> | Date | string
+  }
+
+  export type PosReturnWhereInput = {
+    AND?: PosReturnWhereInput | PosReturnWhereInput[]
+    OR?: PosReturnWhereInput[]
+    NOT?: PosReturnWhereInput | PosReturnWhereInput[]
+    id?: StringFilter<"PosReturn"> | string
+    tenantId?: StringFilter<"PosReturn"> | string
+    outletId?: StringFilter<"PosReturn"> | string
+    orderId?: StringFilter<"PosReturn"> | string
+    token?: StringNullableFilter<"PosReturn"> | string | null
+    refundMode?: StringFilter<"PosReturn"> | string
+    amountPaise?: IntFilter<"PosReturn"> | number
+    itemsSummary?: StringNullableFilter<"PosReturn"> | string | null
+    createdAt?: DateTimeFilter<"PosReturn"> | Date | string
+  }
+
+  export type PosReturnOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    orderId?: SortOrder
+    token?: SortOrderInput | SortOrder
+    refundMode?: SortOrder
+    amountPaise?: SortOrder
+    itemsSummary?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PosReturnWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PosReturnWhereInput | PosReturnWhereInput[]
+    OR?: PosReturnWhereInput[]
+    NOT?: PosReturnWhereInput | PosReturnWhereInput[]
+    tenantId?: StringFilter<"PosReturn"> | string
+    outletId?: StringFilter<"PosReturn"> | string
+    orderId?: StringFilter<"PosReturn"> | string
+    token?: StringNullableFilter<"PosReturn"> | string | null
+    refundMode?: StringFilter<"PosReturn"> | string
+    amountPaise?: IntFilter<"PosReturn"> | number
+    itemsSummary?: StringNullableFilter<"PosReturn"> | string | null
+    createdAt?: DateTimeFilter<"PosReturn"> | Date | string
+  }, "id">
+
+  export type PosReturnOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    orderId?: SortOrder
+    token?: SortOrderInput | SortOrder
+    refundMode?: SortOrder
+    amountPaise?: SortOrder
+    itemsSummary?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PosReturnCountOrderByAggregateInput
+    _avg?: PosReturnAvgOrderByAggregateInput
+    _max?: PosReturnMaxOrderByAggregateInput
+    _min?: PosReturnMinOrderByAggregateInput
+    _sum?: PosReturnSumOrderByAggregateInput
+  }
+
+  export type PosReturnScalarWhereWithAggregatesInput = {
+    AND?: PosReturnScalarWhereWithAggregatesInput | PosReturnScalarWhereWithAggregatesInput[]
+    OR?: PosReturnScalarWhereWithAggregatesInput[]
+    NOT?: PosReturnScalarWhereWithAggregatesInput | PosReturnScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PosReturn"> | string
+    tenantId?: StringWithAggregatesFilter<"PosReturn"> | string
+    outletId?: StringWithAggregatesFilter<"PosReturn"> | string
+    orderId?: StringWithAggregatesFilter<"PosReturn"> | string
+    token?: StringNullableWithAggregatesFilter<"PosReturn"> | string | null
+    refundMode?: StringWithAggregatesFilter<"PosReturn"> | string
+    amountPaise?: IntWithAggregatesFilter<"PosReturn"> | number
+    itemsSummary?: StringNullableWithAggregatesFilter<"PosReturn"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PosReturn"> | Date | string
+  }
+
+  export type PosShiftWhereInput = {
+    AND?: PosShiftWhereInput | PosShiftWhereInput[]
+    OR?: PosShiftWhereInput[]
+    NOT?: PosShiftWhereInput | PosShiftWhereInput[]
+    id?: StringFilter<"PosShift"> | string
+    tenantId?: StringFilter<"PosShift"> | string
+    outletId?: StringFilter<"PosShift"> | string
+    cashierName?: StringFilter<"PosShift"> | string
+    status?: StringFilter<"PosShift"> | string
+    openingCashPaise?: IntFilter<"PosShift"> | number
+    cashSalesPaise?: IntFilter<"PosShift"> | number
+    upiSalesPaise?: IntFilter<"PosShift"> | number
+    cardSalesPaise?: IntFilter<"PosShift"> | number
+    udhaarSalesPaise?: IntFilter<"PosShift"> | number
+    refundsCashPaise?: IntFilter<"PosShift"> | number
+    cashInPaise?: IntFilter<"PosShift"> | number
+    cashOutPaise?: IntFilter<"PosShift"> | number
+    ordersCount?: IntFilter<"PosShift"> | number
+    countedCashPaise?: IntNullableFilter<"PosShift"> | number | null
+    openedAt?: DateTimeFilter<"PosShift"> | Date | string
+    closedAt?: DateTimeNullableFilter<"PosShift"> | Date | string | null
+  }
+
+  export type PosShiftOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    cashierName?: SortOrder
+    status?: SortOrder
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrderInput | SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+  }
+
+  export type PosShiftWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PosShiftWhereInput | PosShiftWhereInput[]
+    OR?: PosShiftWhereInput[]
+    NOT?: PosShiftWhereInput | PosShiftWhereInput[]
+    tenantId?: StringFilter<"PosShift"> | string
+    outletId?: StringFilter<"PosShift"> | string
+    cashierName?: StringFilter<"PosShift"> | string
+    status?: StringFilter<"PosShift"> | string
+    openingCashPaise?: IntFilter<"PosShift"> | number
+    cashSalesPaise?: IntFilter<"PosShift"> | number
+    upiSalesPaise?: IntFilter<"PosShift"> | number
+    cardSalesPaise?: IntFilter<"PosShift"> | number
+    udhaarSalesPaise?: IntFilter<"PosShift"> | number
+    refundsCashPaise?: IntFilter<"PosShift"> | number
+    cashInPaise?: IntFilter<"PosShift"> | number
+    cashOutPaise?: IntFilter<"PosShift"> | number
+    ordersCount?: IntFilter<"PosShift"> | number
+    countedCashPaise?: IntNullableFilter<"PosShift"> | number | null
+    openedAt?: DateTimeFilter<"PosShift"> | Date | string
+    closedAt?: DateTimeNullableFilter<"PosShift"> | Date | string | null
+  }, "id">
+
+  export type PosShiftOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    cashierName?: SortOrder
+    status?: SortOrder
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrderInput | SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    _count?: PosShiftCountOrderByAggregateInput
+    _avg?: PosShiftAvgOrderByAggregateInput
+    _max?: PosShiftMaxOrderByAggregateInput
+    _min?: PosShiftMinOrderByAggregateInput
+    _sum?: PosShiftSumOrderByAggregateInput
+  }
+
+  export type PosShiftScalarWhereWithAggregatesInput = {
+    AND?: PosShiftScalarWhereWithAggregatesInput | PosShiftScalarWhereWithAggregatesInput[]
+    OR?: PosShiftScalarWhereWithAggregatesInput[]
+    NOT?: PosShiftScalarWhereWithAggregatesInput | PosShiftScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PosShift"> | string
+    tenantId?: StringWithAggregatesFilter<"PosShift"> | string
+    outletId?: StringWithAggregatesFilter<"PosShift"> | string
+    cashierName?: StringWithAggregatesFilter<"PosShift"> | string
+    status?: StringWithAggregatesFilter<"PosShift"> | string
+    openingCashPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    cashSalesPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    upiSalesPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    cardSalesPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    udhaarSalesPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    refundsCashPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    cashInPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    cashOutPaise?: IntWithAggregatesFilter<"PosShift"> | number
+    ordersCount?: IntWithAggregatesFilter<"PosShift"> | number
+    countedCashPaise?: IntNullableWithAggregatesFilter<"PosShift"> | number | null
+    openedAt?: DateTimeWithAggregatesFilter<"PosShift"> | Date | string
+    closedAt?: DateTimeNullableWithAggregatesFilter<"PosShift"> | Date | string | null
+  }
+
   export type OrderCreateInput = {
     id?: string
     orderNumber: string
@@ -8567,6 +13453,401 @@ export namespace Prisma {
     retryCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     processedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CustomerLedgerCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone?: string
+    balancePaise?: number
+    creditLimitPaise?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    entries?: LedgerEntryCreateNestedManyWithoutLedgerInput
+  }
+
+  export type CustomerLedgerUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone?: string
+    balancePaise?: number
+    creditLimitPaise?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    entries?: LedgerEntryUncheckedCreateNestedManyWithoutLedgerInput
+  }
+
+  export type CustomerLedgerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: LedgerEntryUpdateManyWithoutLedgerNestedInput
+  }
+
+  export type CustomerLedgerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: LedgerEntryUncheckedUpdateManyWithoutLedgerNestedInput
+  }
+
+  export type CustomerLedgerCreateManyInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone?: string
+    balancePaise?: number
+    creditLimitPaise?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerLedgerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerLedgerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEntryCreateInput = {
+    id?: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+    ledger: CustomerLedgerCreateNestedOneWithoutEntriesInput
+  }
+
+  export type LedgerEntryUncheckedCreateInput = {
+    id?: string
+    ledgerId: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LedgerEntryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ledger?: CustomerLedgerUpdateOneRequiredWithoutEntriesNestedInput
+  }
+
+  export type LedgerEntryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ledgerId?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEntryCreateManyInput = {
+    id?: string
+    ledgerId: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LedgerEntryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEntryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ledgerId?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PosReturnCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    orderId: string
+    token?: string | null
+    refundMode: string
+    amountPaise: number
+    itemsSummary?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PosReturnUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    orderId: string
+    token?: string | null
+    refundMode: string
+    amountPaise: number
+    itemsSummary?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PosReturnUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    token?: NullableStringFieldUpdateOperationsInput | string | null
+    refundMode?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    itemsSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PosReturnUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    token?: NullableStringFieldUpdateOperationsInput | string | null
+    refundMode?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    itemsSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PosReturnCreateManyInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    orderId: string
+    token?: string | null
+    refundMode: string
+    amountPaise: number
+    itemsSummary?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PosReturnUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    token?: NullableStringFieldUpdateOperationsInput | string | null
+    refundMode?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    itemsSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PosReturnUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    token?: NullableStringFieldUpdateOperationsInput | string | null
+    refundMode?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    itemsSummary?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PosShiftCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    cashierName?: string
+    status?: string
+    openingCashPaise?: number
+    cashSalesPaise?: number
+    upiSalesPaise?: number
+    cardSalesPaise?: number
+    udhaarSalesPaise?: number
+    refundsCashPaise?: number
+    cashInPaise?: number
+    cashOutPaise?: number
+    ordersCount?: number
+    countedCashPaise?: number | null
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type PosShiftUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    cashierName?: string
+    status?: string
+    openingCashPaise?: number
+    cashSalesPaise?: number
+    upiSalesPaise?: number
+    cardSalesPaise?: number
+    udhaarSalesPaise?: number
+    refundsCashPaise?: number
+    cashInPaise?: number
+    cashOutPaise?: number
+    ordersCount?: number
+    countedCashPaise?: number | null
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type PosShiftUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    cashierName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    openingCashPaise?: IntFieldUpdateOperationsInput | number
+    cashSalesPaise?: IntFieldUpdateOperationsInput | number
+    upiSalesPaise?: IntFieldUpdateOperationsInput | number
+    cardSalesPaise?: IntFieldUpdateOperationsInput | number
+    udhaarSalesPaise?: IntFieldUpdateOperationsInput | number
+    refundsCashPaise?: IntFieldUpdateOperationsInput | number
+    cashInPaise?: IntFieldUpdateOperationsInput | number
+    cashOutPaise?: IntFieldUpdateOperationsInput | number
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    countedCashPaise?: NullableIntFieldUpdateOperationsInput | number | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PosShiftUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    cashierName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    openingCashPaise?: IntFieldUpdateOperationsInput | number
+    cashSalesPaise?: IntFieldUpdateOperationsInput | number
+    upiSalesPaise?: IntFieldUpdateOperationsInput | number
+    cardSalesPaise?: IntFieldUpdateOperationsInput | number
+    udhaarSalesPaise?: IntFieldUpdateOperationsInput | number
+    refundsCashPaise?: IntFieldUpdateOperationsInput | number
+    cashInPaise?: IntFieldUpdateOperationsInput | number
+    cashOutPaise?: IntFieldUpdateOperationsInput | number
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    countedCashPaise?: NullableIntFieldUpdateOperationsInput | number | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PosShiftCreateManyInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    cashierName?: string
+    status?: string
+    openingCashPaise?: number
+    cashSalesPaise?: number
+    upiSalesPaise?: number
+    cardSalesPaise?: number
+    udhaarSalesPaise?: number
+    refundsCashPaise?: number
+    cashInPaise?: number
+    cashOutPaise?: number
+    ordersCount?: number
+    countedCashPaise?: number | null
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type PosShiftUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    cashierName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    openingCashPaise?: IntFieldUpdateOperationsInput | number
+    cashSalesPaise?: IntFieldUpdateOperationsInput | number
+    upiSalesPaise?: IntFieldUpdateOperationsInput | number
+    cardSalesPaise?: IntFieldUpdateOperationsInput | number
+    udhaarSalesPaise?: IntFieldUpdateOperationsInput | number
+    refundsCashPaise?: IntFieldUpdateOperationsInput | number
+    cashInPaise?: IntFieldUpdateOperationsInput | number
+    cashOutPaise?: IntFieldUpdateOperationsInput | number
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    countedCashPaise?: NullableIntFieldUpdateOperationsInput | number | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PosShiftUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    cashierName?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    openingCashPaise?: IntFieldUpdateOperationsInput | number
+    cashSalesPaise?: IntFieldUpdateOperationsInput | number
+    upiSalesPaise?: IntFieldUpdateOperationsInput | number
+    cardSalesPaise?: IntFieldUpdateOperationsInput | number
+    udhaarSalesPaise?: IntFieldUpdateOperationsInput | number
+    refundsCashPaise?: IntFieldUpdateOperationsInput | number
+    cashInPaise?: IntFieldUpdateOperationsInput | number
+    cashOutPaise?: IntFieldUpdateOperationsInput | number
+    ordersCount?: IntFieldUpdateOperationsInput | number
+    countedCashPaise?: NullableIntFieldUpdateOperationsInput | number | null
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -9097,6 +14378,268 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type LedgerEntryListRelationFilter = {
+    every?: LedgerEntryWhereInput
+    some?: LedgerEntryWhereInput
+    none?: LedgerEntryWhereInput
+  }
+
+  export type LedgerEntryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerLedgerCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerLedgerAvgOrderByAggregateInput = {
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+  }
+
+  export type CustomerLedgerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerLedgerMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerLedgerSumOrderByAggregateInput = {
+    balancePaise?: SortOrder
+    creditLimitPaise?: SortOrder
+  }
+
+  export type CustomerLedgerRelationFilter = {
+    is?: CustomerLedgerWhereInput
+    isNot?: CustomerLedgerWhereInput
+  }
+
+  export type LedgerEntryCountOrderByAggregateInput = {
+    id?: SortOrder
+    ledgerId?: SortOrder
+    tenantId?: SortOrder
+    type?: SortOrder
+    amountPaise?: SortOrder
+    paymentMode?: SortOrder
+    billRef?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LedgerEntryAvgOrderByAggregateInput = {
+    amountPaise?: SortOrder
+  }
+
+  export type LedgerEntryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ledgerId?: SortOrder
+    tenantId?: SortOrder
+    type?: SortOrder
+    amountPaise?: SortOrder
+    paymentMode?: SortOrder
+    billRef?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LedgerEntryMinOrderByAggregateInput = {
+    id?: SortOrder
+    ledgerId?: SortOrder
+    tenantId?: SortOrder
+    type?: SortOrder
+    amountPaise?: SortOrder
+    paymentMode?: SortOrder
+    billRef?: SortOrder
+    note?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LedgerEntrySumOrderByAggregateInput = {
+    amountPaise?: SortOrder
+  }
+
+  export type PosReturnCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    orderId?: SortOrder
+    token?: SortOrder
+    refundMode?: SortOrder
+    amountPaise?: SortOrder
+    itemsSummary?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PosReturnAvgOrderByAggregateInput = {
+    amountPaise?: SortOrder
+  }
+
+  export type PosReturnMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    orderId?: SortOrder
+    token?: SortOrder
+    refundMode?: SortOrder
+    amountPaise?: SortOrder
+    itemsSummary?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PosReturnMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    orderId?: SortOrder
+    token?: SortOrder
+    refundMode?: SortOrder
+    amountPaise?: SortOrder
+    itemsSummary?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PosReturnSumOrderByAggregateInput = {
+    amountPaise?: SortOrder
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type PosShiftCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    cashierName?: SortOrder
+    status?: SortOrder
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type PosShiftAvgOrderByAggregateInput = {
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrder
+  }
+
+  export type PosShiftMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    cashierName?: SortOrder
+    status?: SortOrder
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type PosShiftMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    outletId?: SortOrder
+    cashierName?: SortOrder
+    status?: SortOrder
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type PosShiftSumOrderByAggregateInput = {
+    openingCashPaise?: SortOrder
+    cashSalesPaise?: SortOrder
+    upiSalesPaise?: SortOrder
+    cardSalesPaise?: SortOrder
+    udhaarSalesPaise?: SortOrder
+    refundsCashPaise?: SortOrder
+    cashInPaise?: SortOrder
+    cashOutPaise?: SortOrder
+    ordersCount?: SortOrder
+    countedCashPaise?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type OrderItemCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -9295,6 +14838,70 @@ export namespace Prisma {
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type LedgerEntryCreateNestedManyWithoutLedgerInput = {
+    create?: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput> | LedgerEntryCreateWithoutLedgerInput[] | LedgerEntryUncheckedCreateWithoutLedgerInput[]
+    connectOrCreate?: LedgerEntryCreateOrConnectWithoutLedgerInput | LedgerEntryCreateOrConnectWithoutLedgerInput[]
+    createMany?: LedgerEntryCreateManyLedgerInputEnvelope
+    connect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+  }
+
+  export type LedgerEntryUncheckedCreateNestedManyWithoutLedgerInput = {
+    create?: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput> | LedgerEntryCreateWithoutLedgerInput[] | LedgerEntryUncheckedCreateWithoutLedgerInput[]
+    connectOrCreate?: LedgerEntryCreateOrConnectWithoutLedgerInput | LedgerEntryCreateOrConnectWithoutLedgerInput[]
+    createMany?: LedgerEntryCreateManyLedgerInputEnvelope
+    connect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+  }
+
+  export type LedgerEntryUpdateManyWithoutLedgerNestedInput = {
+    create?: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput> | LedgerEntryCreateWithoutLedgerInput[] | LedgerEntryUncheckedCreateWithoutLedgerInput[]
+    connectOrCreate?: LedgerEntryCreateOrConnectWithoutLedgerInput | LedgerEntryCreateOrConnectWithoutLedgerInput[]
+    upsert?: LedgerEntryUpsertWithWhereUniqueWithoutLedgerInput | LedgerEntryUpsertWithWhereUniqueWithoutLedgerInput[]
+    createMany?: LedgerEntryCreateManyLedgerInputEnvelope
+    set?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    disconnect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    delete?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    connect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    update?: LedgerEntryUpdateWithWhereUniqueWithoutLedgerInput | LedgerEntryUpdateWithWhereUniqueWithoutLedgerInput[]
+    updateMany?: LedgerEntryUpdateManyWithWhereWithoutLedgerInput | LedgerEntryUpdateManyWithWhereWithoutLedgerInput[]
+    deleteMany?: LedgerEntryScalarWhereInput | LedgerEntryScalarWhereInput[]
+  }
+
+  export type LedgerEntryUncheckedUpdateManyWithoutLedgerNestedInput = {
+    create?: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput> | LedgerEntryCreateWithoutLedgerInput[] | LedgerEntryUncheckedCreateWithoutLedgerInput[]
+    connectOrCreate?: LedgerEntryCreateOrConnectWithoutLedgerInput | LedgerEntryCreateOrConnectWithoutLedgerInput[]
+    upsert?: LedgerEntryUpsertWithWhereUniqueWithoutLedgerInput | LedgerEntryUpsertWithWhereUniqueWithoutLedgerInput[]
+    createMany?: LedgerEntryCreateManyLedgerInputEnvelope
+    set?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    disconnect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    delete?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    connect?: LedgerEntryWhereUniqueInput | LedgerEntryWhereUniqueInput[]
+    update?: LedgerEntryUpdateWithWhereUniqueWithoutLedgerInput | LedgerEntryUpdateWithWhereUniqueWithoutLedgerInput[]
+    updateMany?: LedgerEntryUpdateManyWithWhereWithoutLedgerInput | LedgerEntryUpdateManyWithWhereWithoutLedgerInput[]
+    deleteMany?: LedgerEntryScalarWhereInput | LedgerEntryScalarWhereInput[]
+  }
+
+  export type CustomerLedgerCreateNestedOneWithoutEntriesInput = {
+    create?: XOR<CustomerLedgerCreateWithoutEntriesInput, CustomerLedgerUncheckedCreateWithoutEntriesInput>
+    connectOrCreate?: CustomerLedgerCreateOrConnectWithoutEntriesInput
+    connect?: CustomerLedgerWhereUniqueInput
+  }
+
+  export type CustomerLedgerUpdateOneRequiredWithoutEntriesNestedInput = {
+    create?: XOR<CustomerLedgerCreateWithoutEntriesInput, CustomerLedgerUncheckedCreateWithoutEntriesInput>
+    connectOrCreate?: CustomerLedgerCreateOrConnectWithoutEntriesInput
+    upsert?: CustomerLedgerUpsertWithoutEntriesInput
+    connect?: CustomerLedgerWhereUniqueInput
+    update?: XOR<XOR<CustomerLedgerUpdateToOneWithWhereWithoutEntriesInput, CustomerLedgerUpdateWithoutEntriesInput>, CustomerLedgerUncheckedUpdateWithoutEntriesInput>
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -9505,6 +15112,22 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type OrderItemCreateWithoutOrderInput = {
@@ -9943,6 +15566,133 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LedgerEntryCreateWithoutLedgerInput = {
+    id?: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LedgerEntryUncheckedCreateWithoutLedgerInput = {
+    id?: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LedgerEntryCreateOrConnectWithoutLedgerInput = {
+    where: LedgerEntryWhereUniqueInput
+    create: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput>
+  }
+
+  export type LedgerEntryCreateManyLedgerInputEnvelope = {
+    data: LedgerEntryCreateManyLedgerInput | LedgerEntryCreateManyLedgerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type LedgerEntryUpsertWithWhereUniqueWithoutLedgerInput = {
+    where: LedgerEntryWhereUniqueInput
+    update: XOR<LedgerEntryUpdateWithoutLedgerInput, LedgerEntryUncheckedUpdateWithoutLedgerInput>
+    create: XOR<LedgerEntryCreateWithoutLedgerInput, LedgerEntryUncheckedCreateWithoutLedgerInput>
+  }
+
+  export type LedgerEntryUpdateWithWhereUniqueWithoutLedgerInput = {
+    where: LedgerEntryWhereUniqueInput
+    data: XOR<LedgerEntryUpdateWithoutLedgerInput, LedgerEntryUncheckedUpdateWithoutLedgerInput>
+  }
+
+  export type LedgerEntryUpdateManyWithWhereWithoutLedgerInput = {
+    where: LedgerEntryScalarWhereInput
+    data: XOR<LedgerEntryUpdateManyMutationInput, LedgerEntryUncheckedUpdateManyWithoutLedgerInput>
+  }
+
+  export type LedgerEntryScalarWhereInput = {
+    AND?: LedgerEntryScalarWhereInput | LedgerEntryScalarWhereInput[]
+    OR?: LedgerEntryScalarWhereInput[]
+    NOT?: LedgerEntryScalarWhereInput | LedgerEntryScalarWhereInput[]
+    id?: StringFilter<"LedgerEntry"> | string
+    ledgerId?: StringFilter<"LedgerEntry"> | string
+    tenantId?: StringFilter<"LedgerEntry"> | string
+    type?: StringFilter<"LedgerEntry"> | string
+    amountPaise?: IntFilter<"LedgerEntry"> | number
+    paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
+    billRef?: StringNullableFilter<"LedgerEntry"> | string | null
+    note?: StringNullableFilter<"LedgerEntry"> | string | null
+    createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
+  }
+
+  export type CustomerLedgerCreateWithoutEntriesInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone?: string
+    balancePaise?: number
+    creditLimitPaise?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerLedgerUncheckedCreateWithoutEntriesInput = {
+    id?: string
+    tenantId: string
+    outletId: string
+    name: string
+    phone?: string
+    balancePaise?: number
+    creditLimitPaise?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerLedgerCreateOrConnectWithoutEntriesInput = {
+    where: CustomerLedgerWhereUniqueInput
+    create: XOR<CustomerLedgerCreateWithoutEntriesInput, CustomerLedgerUncheckedCreateWithoutEntriesInput>
+  }
+
+  export type CustomerLedgerUpsertWithoutEntriesInput = {
+    update: XOR<CustomerLedgerUpdateWithoutEntriesInput, CustomerLedgerUncheckedUpdateWithoutEntriesInput>
+    create: XOR<CustomerLedgerCreateWithoutEntriesInput, CustomerLedgerUncheckedCreateWithoutEntriesInput>
+    where?: CustomerLedgerWhereInput
+  }
+
+  export type CustomerLedgerUpdateToOneWithWhereWithoutEntriesInput = {
+    where?: CustomerLedgerWhereInput
+    data: XOR<CustomerLedgerUpdateWithoutEntriesInput, CustomerLedgerUncheckedUpdateWithoutEntriesInput>
+  }
+
+  export type CustomerLedgerUpdateWithoutEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerLedgerUncheckedUpdateWithoutEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    outletId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    balancePaise?: IntFieldUpdateOperationsInput | number
+    creditLimitPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderItemCreateManyOrderInput = {
     id?: string
     productId: string
@@ -10047,6 +15797,50 @@ export namespace Prisma {
     unitPricePaise?: IntFieldUpdateOperationsInput | number
   }
 
+  export type LedgerEntryCreateManyLedgerInput = {
+    id?: string
+    tenantId: string
+    type: string
+    amountPaise: number
+    paymentMode?: string | null
+    billRef?: string | null
+    note?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LedgerEntryUpdateWithoutLedgerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEntryUncheckedUpdateWithoutLedgerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LedgerEntryUncheckedUpdateManyWithoutLedgerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    amountPaise?: IntFieldUpdateOperationsInput | number
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
+    billRef?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -10060,6 +15854,10 @@ export namespace Prisma {
      * @deprecated Use CartCountOutputTypeDefaultArgs instead
      */
     export type CartCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CartCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CustomerLedgerCountOutputTypeDefaultArgs instead
+     */
+    export type CustomerLedgerCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CustomerLedgerCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use OrderDefaultArgs instead
      */
@@ -10084,6 +15882,22 @@ export namespace Prisma {
      * @deprecated Use TransactionalOutboxDefaultArgs instead
      */
     export type TransactionalOutboxArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TransactionalOutboxDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CustomerLedgerDefaultArgs instead
+     */
+    export type CustomerLedgerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CustomerLedgerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use LedgerEntryDefaultArgs instead
+     */
+    export type LedgerEntryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LedgerEntryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PosReturnDefaultArgs instead
+     */
+    export type PosReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PosReturnDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PosShiftDefaultArgs instead
+     */
+    export type PosShiftArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PosShiftDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

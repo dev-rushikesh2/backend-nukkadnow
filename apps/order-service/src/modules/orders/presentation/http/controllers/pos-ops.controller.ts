@@ -1,0 +1,192 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Param,
+  Post,
+  Query,
+  Req,
+  UnauthorizedException,
+  BadRequestException,
+} from "@nestjs/common";
+import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
+
+@ApiTags("POS Operations (Khata, Returns & Shifts)")
+@Controller("api/v1/orders/pos")
+export class PosOpsController {
+  constructor(private readonly prisma: PrismaService) {}
+
+  private resolveScope(headers: Record<string, any>, req: any, body?: any, query?: any) {
+    const tenantId = headers?.["x-tenant-id"] || req?.user?.tenantId || body?.tenantId || query?.tenantId;
+    const outletId = headers?.["x-outlet-id"] || req?.user?.outletId || body?.outletId || query?.outletId || "outlet-main";
+    if (!tenantId) {
+      throw new UnauthorizedException("Merchant tenant scope is required");
+    }
+    return { tenantId: String(tenantId), outletId: String(outletId) };
+  }
+
+  // --- Khata / Udhaar Ledger ---
+
+  @Get("khata")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List Khata customers and recent ledger entries for outlet" })
+  async listKhata(@Headers() headers: any, @Req() req: any, @Query() query: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, undefined, query);
+    const customers = await this.prisma.customerLedger.findMany({
+      where: { tenantId, outletId },
+      include: { entries: { orderBy: { createdAt: "desc" }, take: 50 } },
+      orderBy: { updatedAt: "desc" },
+    });
+    return { success: true, customers };
+  }
+
+  @Post("khata")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Create or update a Khata customer" })
+  async upsertKhataCustomer(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, body);
+    const name = String(body?.name || "").trim();
+    if (!name) throw new BadRequestException("Customer name is required");
+
+    const phone = String(body?.phone || "").trim();
+    const creditLimitPaise = Math.max(0, Math.round(Number(body?.creditLimitPaise ?? 500000) || 500000));
+
+    let customer = phone
+      ? await this.prisma.customerLedger.findFirst({ where: { tenantId, outletId, phone } })
+      : null;
+
+    if (customer) {
+      customer = await this.prisma.customerLedger.update({
+        where: { id: customer.id },
+        data: { name, creditLimitPaise },
+      });
+    } else {
+      customer = await this.prisma.customerLedger.create({
+        data: { tenantId, outletId, name, phone, creditLimitPaise },
+      });
+    }
+    return { success: true, data: customer };
+  }
+
+  @Post("khata/:customerId/entries")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Record an Udhaar charge, payment, or return credit atomically" })
+  async recordLedgerEntry(
+    @Param("customerId") customerId: string,
+    @Body() body: any,
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = this.resolveScope(headers, req, body);
+    const amountPaise = Math.max(1, Math.round(Number(body?.amountPaise) || 0));
+    const type = String(body?.type || "PAYMENT").toUpperCase();
+    const delta = type === "UDHAAR" ? amountPaise : -amountPaise;
+
+    const result = await this.prisma.$transaction(async (tx) => {
+      const entry = await tx.ledgerEntry.create({
+        data: {
+          ledgerId: customerId,
+          tenantId,
+          type,
+          amountPaise,
+          paymentMode: body?.paymentMode || null,
+          billRef: body?.billRef || null,
+          note: body?.note || null,
+        },
+      });
+      const updated = await tx.customerLedger.update({
+        where: { id: customerId },
+        data: { balancePaise: { increment: delta } },
+      });
+      return { entry, customer: updated };
+    });
+
+    return { success: true, data: result };
+  }
+
+  // --- Returns & Refunds ---
+
+  @Get("returns")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List counter POS returns and refunds" })
+  async listReturns(@Headers() headers: any, @Req() req: any, @Query() query: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, undefined, query);
+    const items = await this.prisma.posReturn.findMany({
+      where: { tenantId, outletId },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+    });
+    return { success: true, items };
+  }
+
+  @Post("returns")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Record a POS return/refund" })
+  async recordReturn(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, body);
+    const amountPaise = Math.max(1, Math.round(Number(body?.amountPaise) || 0));
+    const created = await this.prisma.posReturn.create({
+      data: {
+        tenantId,
+        outletId,
+        orderId: String(body?.orderId || "UNKNOWN"),
+        token: body?.token ? String(body.token) : null,
+        refundMode: String(body?.refundMode || "Cash"),
+        amountPaise,
+        itemsSummary: body?.itemsSummary ? String(body.itemsSummary) : null,
+      },
+    });
+    return { success: true, data: created };
+  }
+
+  // --- Shift & Z-Reports ---
+
+  @Get("shifts")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List active and historical POS shift Z-Reports" })
+  async listShifts(@Headers() headers: any, @Req() req: any, @Query() query: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, undefined, query);
+    const items = await this.prisma.posShift.findMany({
+      where: { tenantId, outletId },
+      orderBy: { openedAt: "desc" },
+      take: 60,
+    });
+    return { success: true, items };
+  }
+
+  @Post("shifts")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Sync or close a POS shift Z-Report" })
+  async syncShift(@Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = this.resolveScope(headers, req, body);
+    const data = {
+      tenantId,
+      outletId,
+      cashierName: String(body?.cashierName || "Counter Cashier"),
+      status: String(body?.status || "OPEN").toUpperCase(),
+      openingCashPaise: Math.max(0, Math.round(Number(body?.openingCashPaise) || 0)),
+      cashSalesPaise: Math.max(0, Math.round(Number(body?.cashSalesPaise) || 0)),
+      upiSalesPaise: Math.max(0, Math.round(Number(body?.upiSalesPaise) || 0)),
+      cardSalesPaise: Math.max(0, Math.round(Number(body?.cardSalesPaise) || 0)),
+      udhaarSalesPaise: Math.max(0, Math.round(Number(body?.udhaarSalesPaise) || 0)),
+      refundsCashPaise: Math.max(0, Math.round(Number(body?.refundsCashPaise) || 0)),
+      cashInPaise: Math.max(0, Math.round(Number(body?.cashInPaise) || 0)),
+      cashOutPaise: Math.max(0, Math.round(Number(body?.cashOutPaise) || 0)),
+      ordersCount: Math.max(0, Math.round(Number(body?.ordersCount) || 0)),
+      countedCashPaise:
+        body?.countedCashPaise !== undefined && body?.countedCashPaise !== null
+          ? Math.round(Number(body.countedCashPaise) || 0)
+          : null,
+      closedAt: body?.closedAt ? new Date(body.closedAt) : body?.status === "CLOSED" ? new Date() : null,
+    };
+
+    const existingId = body?.id && !String(body.id).startsWith("SHF-") ? String(body.id) : undefined;
+    const saved = existingId
+      ? await this.prisma.posShift.upsert({ where: { id: existingId }, create: { id: existingId, ...data }, update: data })
+      : await this.prisma.posShift.create({ data });
+
+    return { success: true, data: saved };
+  }
+}

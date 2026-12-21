@@ -275,11 +275,48 @@ export class OrdersController {
         ? Math.max(0, Number(body.totalAmountPaise) || 0)
         : computedItemsPaise;
 
-    const orderNumber = `WLK-${Date.now().toString().slice(-6)}`;
-    const pickupToken = String(body?.token || `Q-${Math.floor(10 + Math.random() * 89)}`);
+    const idempotencyKey = body?.idempotencyKey ? String(body.idempotencyKey).trim() : undefined;
+    if (idempotencyKey) {
+      const existing = await this.prisma.order.findUnique({
+        where: { idempotencyKey },
+        include: { items: true, events: true },
+      });
+      if (existing) {
+        const meta = (existing.events?.[0]?.metadata as any) || {};
+        return {
+          success: true,
+          duplicate: true,
+          token: meta.pickupToken || existing.orderNumber,
+          data: existing,
+        };
+      }
+    }
+
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const todayWalkinCount = await this.prisma.order.count({
+      where: {
+        tenantId,
+        outletId,
+        fulfillmentType: "WALK_IN",
+        createdAt: { gte: startOfDay },
+      },
+    });
+    const seqNumber = String(todayWalkinCount + 1).padStart(3, "0");
+    const orderNumber = `WLK-${Date.now().toString().slice(-6)}-${seqNumber}`;
+    const pickupToken = String(body?.token || `T-${seqNumber}`);
     const paymentMethod = String(body?.paymentMethod || body?.paymentMode || "Cash");
+    const paymentBreakdown = Array.isArray(body?.paymentBreakdown) ? body.paymentBreakdown : [];
+    const hasUdhaar =
+      paymentMethod.toLowerCase().includes("udhaar") ||
+      paymentBreakdown.some((p: any) => String(p?.mode || "").toLowerCase().includes("udhaar"));
+
+    const normalizedForStock = itemsInput.map((it) => ({
+      ...it,
+      quantity: Math.max(1, Math.round(Number(it.quantity) || 1)),
+    }));
     const { resolvedVariantIds, adjustments } = await this.resolveCatalogInventoryItems(
-      itemsInput,
+      normalizedForStock,
       -1,
       tenantId,
       outletId
@@ -298,19 +335,29 @@ export class OrdersController {
             outletId,
             status: "CONFIRMED",
             totalAmountPaise: Math.max(0, Number(totalPaise) || 0),
-            paymentStatus: body?.paymentStatus || (paymentMethod.toLowerCase().includes("udhaar") ? "PENDING" : "PAID"),
+            paymentStatus: body?.paymentStatus || (hasUdhaar ? "PENDING" : "PAID"),
             fulfillmentType: "WALK_IN",
+            ...(idempotencyKey ? { idempotencyKey } : {}),
             items: {
               create: itemsInput.map((it, idx) => {
                 const unitPaise = resolveItemUnitPaise(it);
-                const qty = Math.max(1, Number(it.quantity) || 1);
+                const rawQty = Number(it.quantity) || 1;
+                const intQty = Math.max(1, Math.round(rawQty));
+                const lineTotalPaise =
+                  it.lineTotalPaise !== undefined
+                    ? Math.max(0, Math.round(Number(it.lineTotalPaise) || 0))
+                    : Math.round(unitPaise * rawQty);
+                const displayTitle =
+                  it.unitLabel && rawQty !== intQty
+                    ? `${it.title || it.name || "Counter Item"} (${rawQty} ${it.unitLabel})`
+                    : it.title || it.name || "Counter Item";
                 return {
                   productId: it.productId || it.id || "pos-item",
                   variantId: resolvedVariantIds.get(idx) || it.variantId || it.id || "pos-var",
-                  title: it.title || it.name || "Counter Item",
-                  quantity: qty,
+                  title: displayTitle,
+                  quantity: intQty,
                   unitPricePaise: unitPaise,
-                  totalPricePaise: unitPaise * qty,
+                  totalPricePaise: lineTotalPaise,
                 };
               }),
             },
@@ -323,9 +370,20 @@ export class OrdersController {
                   customerName: body?.customerName || "Walk-in Guest",
                   customerPhone: body?.customerPhone || "",
                   paymentMethod,
+                  paymentBreakdown,
                   pickupToken,
+                  posMode: body?.posMode || "retail",
+                  tableLabel: body?.tableLabel || null,
+                  subtotalPaise: Number(body?.subtotalPaise ?? computedItemsPaise),
+                  discountPaise: Number(body?.discountPaise ?? 0),
+                  taxPaise: Number(body?.taxPaise ?? 0),
+                  roundOffPaise: Number(body?.roundOffPaise ?? 0),
+                  mrpSavingsPaise: Number(body?.mrpSavingsPaise ?? 0),
+                  cashReceivedPaise: body?.cashReceivedPaise !== undefined ? Number(body.cashReceivedPaise) : null,
+                  changeReturnedPaise: body?.changeReturnedPaise !== undefined ? Number(body.changeReturnedPaise) : null,
                   discount: Number(body?.discount ?? 0),
                   notes: body?.notes || `POS Counter Ticket ${pickupToken}`,
+                  gstSummary: body?.gstSummary || null,
                 },
               },
             },
