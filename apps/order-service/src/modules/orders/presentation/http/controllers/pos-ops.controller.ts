@@ -1,9 +1,12 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Headers,
+  NotFoundException,
   Param,
+  Patch,
   Post,
   Query,
   Req,
@@ -70,6 +73,59 @@ export class PosOpsController {
     return { success: true, data: customer };
   }
 
+  @Patch("khata/:customerId")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update a Khata customer profile or credit limit" })
+  async updateKhataCustomer(
+    @Param("customerId") customerId: string,
+    @Body() body: any,
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = this.resolveScope(headers, req, body);
+    const existing = await this.prisma.customerLedger.findFirst({
+      where: { id: customerId, tenantId },
+    });
+    if (!existing) throw new NotFoundException("Khata customer not found");
+
+    const data: Record<string, any> = {};
+    if (body?.name !== undefined) {
+      const name = String(body.name).trim();
+      if (!name) throw new BadRequestException("Customer name cannot be empty");
+      data.name = name;
+    }
+    if (body?.phone !== undefined) data.phone = String(body.phone).trim();
+    if (body?.creditLimitPaise !== undefined) {
+      data.creditLimitPaise = Math.max(0, Math.round(Number(body.creditLimitPaise) || 0));
+    }
+
+    const updated = await this.prisma.customerLedger.update({
+      where: { id: existing.id },
+      data,
+    });
+    return { success: true, data: updated };
+  }
+
+  @Delete("khata/:customerId")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Delete a settled Khata customer and ledger history" })
+  async deleteKhataCustomer(
+    @Param("customerId") customerId: string,
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = this.resolveScope(headers, req);
+    const existing = await this.prisma.customerLedger.findFirst({
+      where: { id: customerId, tenantId },
+    });
+    if (!existing) throw new NotFoundException("Khata customer not found");
+    if (existing.balancePaise > 0) {
+      throw new BadRequestException("Cannot delete a customer with pending Udhaar balance. Settle the account first.");
+    }
+    await this.prisma.customerLedger.delete({ where: { id: existing.id } });
+    return { success: true, deletedId: existing.id };
+  }
+
   @Post("khata/:customerId/entries")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Record an Udhaar charge, payment, or return credit atomically" })
@@ -80,16 +136,31 @@ export class PosOpsController {
     @Req() req: any
   ) {
     const { tenantId } = this.resolveScope(headers, req, body);
-    const amountPaise = Math.max(1, Math.round(Number(body?.amountPaise) || 0));
-    const type = String(body?.type || "PAYMENT").toUpperCase();
-    const delta = type === "UDHAAR" ? amountPaise : -amountPaise;
+    const amountPaise = Math.round(Number(body?.amountPaise) || 0);
+    if (amountPaise <= 0) {
+      throw new BadRequestException("amountPaise must be greater than zero");
+    }
+
+    const rawType = String(body?.type || "PAYMENT").toUpperCase();
+    const allowedTypes = new Set(["UDHAAR", "PAYMENT", "RETURN_CREDIT"]);
+    if (!allowedTypes.has(rawType)) {
+      throw new BadRequestException(`Invalid ledger entry type: ${rawType}`);
+    }
+    const delta = rawType === "UDHAAR" ? amountPaise : -amountPaise;
+
+    const existing = await this.prisma.customerLedger.findFirst({
+      where: { id: customerId, tenantId },
+    });
+    if (!existing) {
+      throw new NotFoundException("Khata customer not found for this merchant");
+    }
 
     const result = await this.prisma.$transaction(async (tx) => {
       const entry = await tx.ledgerEntry.create({
         data: {
-          ledgerId: customerId,
+          ledgerId: existing.id,
           tenantId,
-          type,
+          type: rawType,
           amountPaise,
           paymentMode: body?.paymentMode || null,
           billRef: body?.billRef || null,
@@ -97,7 +168,7 @@ export class PosOpsController {
         },
       });
       const updated = await tx.customerLedger.update({
-        where: { id: customerId },
+        where: { id: existing.id },
         data: { balancePaise: { increment: delta } },
       });
       return { entry, customer: updated };

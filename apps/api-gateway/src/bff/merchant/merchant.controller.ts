@@ -470,6 +470,33 @@ export class MerchantController {
     });
   }
 
+  @Patch("pos/khata/:customerId")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Update a Khata customer profile or credit limit" })
+  async updatePosKhata(@Param("customerId") customerId: string, @Body() body: any, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata/${encodeURIComponent(customerId)}`, {
+      method: "PATCH",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+      body: JSON.stringify({ ...body, tenantId, outletId }),
+    });
+  }
+
+  @Delete("pos/khata/:customerId")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Delete a settled Khata customer" })
+  async deletePosKhata(@Param("customerId") customerId: string, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata/${encodeURIComponent(customerId)}`, {
+      method: "DELETE",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+    });
+  }
+
   @Post("pos/khata/:customerId/entries")
   @UseGuards(StaffPermissionGuard)
   @RequirePermission("pos:walkin_billing")
