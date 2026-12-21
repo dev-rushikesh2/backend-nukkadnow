@@ -39,9 +39,15 @@ export class CustomerAuthController {
 
   @Post("token/refresh")
   @ApiOperation({ summary: "Rotate refresh token" })
-  async refreshToken(@Body() body: any) {
+  async refreshToken(@Body() body: any, @Req() req: Request) {
+    const forwardedHeaders: Record<string, string> = {};
+    if (req.headers["user-agent"]) forwardedHeaders["user-agent"] = req.headers["user-agent"] as string;
+    if (req.headers["x-forwarded-for"]) forwardedHeaders["x-forwarded-for"] = req.headers["x-forwarded-for"] as string;
+    if (req.headers["x-correlation-id"]) forwardedHeaders["x-correlation-id"] = req.headers["x-correlation-id"] as string;
+
     return this.proxyDispatcher.dispatch(this.identityServiceUrl, "/api/v1/auth/token/refresh", {
       method: "POST",
+      headers: forwardedHeaders,
       body: JSON.stringify(body),
     });
   }

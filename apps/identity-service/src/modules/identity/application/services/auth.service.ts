@@ -831,8 +831,9 @@ export class AuthService {
     await this.sessionRepo.revokeAllForUser(userId);
   }
 
-  private isPersistentShopRole(roles: string[]): boolean {
+  private isPersistentAppRole(roles: string[]): boolean {
     const persistentRoles = new Set([
+      "CUSTOMER",
       "MERCHANT_OWNER",
       "MERCHANT_ADMIN",
       "MERCHANT_MANAGER",
@@ -856,11 +857,11 @@ export class AuthService {
       fullName: user.fullName,
     };
 
-    const isShopUser = this.isPersistentShopRole(user.roles);
-    const accessExpiresIn: jwt.SignOptions["expiresIn"] = isShopUser ? "1d" : "15m";
-    const accessExpiresInSeconds = isShopUser ? 86400 : 900;
-    const refreshDays = isShopUser ? 365 : 30;
-    const refreshExpiresIn: jwt.SignOptions["expiresIn"] = isShopUser ? "365d" : "30d";
+    const isAppUser = this.isPersistentAppRole(user.roles);
+    const accessExpiresIn: jwt.SignOptions["expiresIn"] = isAppUser ? "1d" : "15m";
+    const accessExpiresInSeconds = isAppUser ? 86400 : 900;
+    const refreshDays = isAppUser ? 365 : 30;
+    const refreshExpiresIn: jwt.SignOptions["expiresIn"] = isAppUser ? "365d" : "30d";
 
     const accessToken = jwt.sign(payload, this.jwtSecret, {
       expiresIn: accessExpiresIn,

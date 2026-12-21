@@ -203,6 +203,17 @@ export class MerchantController {
     const todaySalesRupees = Math.round(
       todayOrders.reduce((sum, o) => sum + Number(o.totalAmountPaise || 0), 0) / 100
     );
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterdayKey = yesterdayDate.toISOString().slice(0, 10);
+    const yesterdayOrders = allOrders.filter((o) => String(o.createdAt || "").slice(0, 10) === yesterdayKey);
+    const yesterdaySalesRupees = Math.round(
+      yesterdayOrders.reduce((sum, o) => sum + Number(o.totalAmountPaise || 0), 0) / 100
+    );
+    const growthPercent =
+      yesterdaySalesRupees > 0
+        ? Math.round(((todaySalesRupees - yesterdaySalesRupees) / yesterdaySalesRupees) * 100)
+        : 0;
     const uniqueCustomers = new Set(activeOrders.map((o) => o.customerId).filter(Boolean)).size;
 
     const productCounts = new Map<string, number>();
@@ -212,7 +223,7 @@ export class MerchantController {
         if (title) productCounts.set(title, (productCounts.get(title) || 0) + Number(it.quantity || 1));
       }
     }
-    let topProduct = "Daily Fresh Products";
+    let topProduct = "";
     let maxQty = 0;
     for (const [name, qty] of productCounts.entries()) {
       if (qty > maxQty) {
@@ -255,12 +266,12 @@ export class MerchantController {
         sales: todaySalesRupees,
         orders: todayOrders.length,
         customers: uniqueCustomers,
-        growthPercent: todayOrders.length > 0 ? 12 : 0,
+        growthPercent,
       },
       recentOrders,
       topProduct,
-      activeArea: p.locality ? `${p.locality}${p.city ? ", " + p.city : ""}` : p.city || "Within 10 km",
-      rating: { score: Number(p.rating || 4.8), count: Number(p.reviewsCount || 0) },
+      activeArea: p.locality ? `${p.locality}${p.city ? ", " + p.city : ""}` : p.city || "",
+      rating: { score: Number(p.rating || 0), count: Number(p.reviewsCount || 0) },
       todayRevenuePaise: todayOrders.reduce((s, o) => s + Number(o.totalAmountPaise || 0), 0),
       activeOrdersCount: (ordersRes?.liveOrders || []).length,
       pendingPickupCount: allOrders.filter((o) => String(o.status || "").toUpperCase().includes("READY")).length,
