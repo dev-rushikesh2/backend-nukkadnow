@@ -268,6 +268,19 @@ Hardened all 11 microservice schemas with municipal geographic partitioning, DPD
   - Added `PayoutSettlement` (`payment-service`), `SubscriptionPlan` & `CommissionRule` CRUD (`subscription-service`), product-specific reviews (`review-support-service`), FCM push templates (`notification-service`), OSM geocoding/reverse-geocoding helpers, and seeded **Nashik**, **Mumbai**, and **Aurangabad** territories.
   - Added multi-stage Dockerfiles (Node 24.x, shared `pnpm` layer, OpenSSL for Prisma), Traefik routing (`api.nukkadnow.logixspire.tech`), and automated Dokploy CI/CD pipelines (`docs/COMMERCE_DOKPLOY_DEPLOYMENT_MASTERCLASS.md`).
 
+#### 9. [Release: 2026-12-21] — Persistent App Sessions, Next-Gen POS Backend & Zero-Fallback Dashboard
+- **Persistent Login & Multi-Device Refresh (`identity-service`, `api-gateway`):**
+  - Shop/merchant roles and `CUSTOMER` accounts now receive a **`1d` access token** and a **`365d` sliding refresh token** (`auth.service.ts`). Admin roles remain `15m` / `30d`.
+  - Added `revokeById()` (`session.repository.port.ts`, `prisma-session.repository.ts`) so token refresh rotates only the current device session without logging out other devices.
+  - `refreshTokens()` now returns the refreshed `user` context, and both Merchant and Customer auth gateway controllers forward `user-agent`, `x-forwarded-for`, and `x-correlation-id`.
+- **Walk-in POS Enhancements (`order-service`):**
+  - Upgraded `POST /api/v1/orders/walkin` with sequential daily per-outlet tokens (`T-001`, `T-002`, ...), `idempotencyKey` replay protection for offline bill sync, decimal loose-weight support, and full POS metadata (`paymentBreakdown`, `cashReceivedPaise`, `changeReturnedPaise`, `gstSummary`, `mrpSavingsPaise`, `roundOffPaise`, `posMode`, `tableLabel`).
+- **Multi-Device POS Sync Models & APIs (`order-service`, `api-gateway`):**
+  - Added `CustomerLedger`, `LedgerEntry`, `PosReturn`, and `PosShift` Prisma models (`apps/order-service/prisma/schema.prisma`), `PosOpsController`, and gateway proxy routes under `/api/v1/merchant/pos/{khata,returns,shifts}`.
+- **Zero-Fallback Merchant Dashboard (`api-gateway`):**
+  - Removed hardcoded fallbacks (`"Daily Fresh Products"`, `"Within 10 km"`, fake `4.8` rating, hardcoded `12%` growth) in `merchant.controller.ts` `GET /api/v1/merchant/dashboard`. `growthPercent` now calculates real `todaySalesRupees` vs `yesterdaySalesRupees` from PostgreSQL.
+- **Deployment Note:** Run `pnpm --filter @nukkadnow/order-service exec prisma db push` to create the 4 additive POS tables (`customer_ledgers`, `ledger_entries`, `pos_returns`, `pos_shifts`).
+
 
 
 
