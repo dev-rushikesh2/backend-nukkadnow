@@ -39,10 +39,31 @@ export class PosOpsController {
     const { tenantId, outletId } = this.resolveScope(headers, req, undefined, query);
     const customers = await this.prisma.customerLedger.findMany({
       where: { tenantId, outletId },
-      include: { entries: { orderBy: { createdAt: "desc" }, take: 50 } },
+      include: { entries: { orderBy: { createdAt: "desc" }, take: 200 } },
       orderBy: { updatedAt: "desc" },
     });
     return { success: true, customers };
+  }
+
+  @Get("khata/:customerId/entries")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List full passbook ledger history for a Khata customer" })
+  async listKhataEntries(
+    @Param("customerId") customerId: string,
+    @Headers() headers: any,
+    @Req() req: any,
+    @Query() query: any
+  ) {
+    const { tenantId } = this.resolveScope(headers, req, undefined, query);
+    const customer = await this.prisma.customerLedger.findFirst({
+      where: { id: customerId, tenantId },
+    });
+    if (!customer) throw new NotFoundException("Khata customer not found");
+    const entries = await this.prisma.ledgerEntry.findMany({
+      where: { ledgerId: customer.id, tenantId },
+      orderBy: { createdAt: "desc" },
+    });
+    return { success: true, customer, entries };
   }
 
   @Post("khata")
@@ -54,6 +75,7 @@ export class PosOpsController {
     if (!name) throw new BadRequestException("Customer name is required");
 
     const phone = String(body?.phone || "").trim();
+    const address = String(body?.address || "").trim();
     const creditLimitPaise = Math.max(0, Math.round(Number(body?.creditLimitPaise ?? 500000) || 500000));
 
     let customer = phone
@@ -63,11 +85,11 @@ export class PosOpsController {
     if (customer) {
       customer = await this.prisma.customerLedger.update({
         where: { id: customer.id },
-        data: { name, creditLimitPaise },
+        data: { name, ...(address ? { address } : {}), creditLimitPaise },
       });
     } else {
       customer = await this.prisma.customerLedger.create({
-        data: { tenantId, outletId, name, phone, creditLimitPaise },
+        data: { tenantId, outletId, name, phone, address, creditLimitPaise },
       });
     }
     return { success: true, data: customer };
@@ -95,6 +117,7 @@ export class PosOpsController {
       data.name = name;
     }
     if (body?.phone !== undefined) data.phone = String(body.phone).trim();
+    if (body?.address !== undefined) data.address = String(body.address).trim();
     if (body?.creditLimitPaise !== undefined) {
       data.creditLimitPaise = Math.max(0, Math.round(Number(body.creditLimitPaise) || 0));
     }
@@ -155,6 +178,14 @@ export class PosOpsController {
       throw new NotFoundException("Khata customer not found for this merchant");
     }
 
+    const idempotencyKey = body?.idempotencyKey ? String(body.idempotencyKey).trim() : null;
+    if (idempotencyKey) {
+      const dup = await this.prisma.ledgerEntry.findUnique({ where: { idempotencyKey } });
+      if (dup) {
+        return { success: true, deduplicated: true, data: { entry: dup, customer: existing } };
+      }
+    }
+
     const result = await this.prisma.$transaction(async (tx) => {
       const entry = await tx.ledgerEntry.create({
         data: {
@@ -165,6 +196,7 @@ export class PosOpsController {
           paymentMode: body?.paymentMode || null,
           billRef: body?.billRef || null,
           note: body?.note || null,
+          idempotencyKey,
         },
       });
       const updated = await tx.customerLedger.update({
@@ -172,6 +204,45 @@ export class PosOpsController {
         data: { balancePaise: { increment: delta } },
       });
       return { entry, customer: updated };
+    });
+
+    return { success: true, data: result };
+  }
+
+  @Post("khata/:customerId/entries/:entryId/reverse")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Auditably reverse/void a ledger entry without deleting it" })
+  async reverseLedgerEntry(
+    @Param("customerId") customerId: string,
+    @Param("entryId") entryId: string,
+    @Body() body: any,
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId } = this.resolveScope(headers, req, body);
+    const reason = String(body?.reason || "").trim();
+    if (!reason) throw new BadRequestException("A reversal reason is required for audit safety");
+
+    const entry = await this.prisma.ledgerEntry.findFirst({
+      where: { id: entryId, ledgerId: customerId, tenantId },
+    });
+    if (!entry) throw new NotFoundException("Ledger entry not found");
+    if (entry.voided) {
+      const customer = await this.prisma.customerLedger.findUnique({ where: { id: customerId } });
+      return { success: true, alreadyVoided: true, data: { entry, customer } };
+    }
+
+    const reverseDelta = entry.type === "UDHAAR" ? -entry.amountPaise : entry.amountPaise;
+    const result = await this.prisma.$transaction(async (tx) => {
+      const updatedEntry = await tx.ledgerEntry.update({
+        where: { id: entry.id },
+        data: { voided: true, voidReason: reason, voidedAt: new Date() },
+      });
+      const updatedCustomer = await tx.customerLedger.update({
+        where: { id: customerId },
+        data: { balancePaise: { increment: reverseDelta } },
+      });
+      return { entry: updatedEntry, customer: updatedCustomer };
     });
 
     return { success: true, data: result };

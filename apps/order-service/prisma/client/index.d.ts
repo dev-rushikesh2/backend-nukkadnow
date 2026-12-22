@@ -7783,6 +7783,7 @@ export namespace Prisma {
     outletId: string | null
     name: string | null
     phone: string | null
+    address: string | null
     balancePaise: number | null
     creditLimitPaise: number | null
     createdAt: Date | null
@@ -7795,6 +7796,7 @@ export namespace Prisma {
     outletId: string | null
     name: string | null
     phone: string | null
+    address: string | null
     balancePaise: number | null
     creditLimitPaise: number | null
     createdAt: Date | null
@@ -7807,6 +7809,7 @@ export namespace Prisma {
     outletId: number
     name: number
     phone: number
+    address: number
     balancePaise: number
     creditLimitPaise: number
     createdAt: number
@@ -7831,6 +7834,7 @@ export namespace Prisma {
     outletId?: true
     name?: true
     phone?: true
+    address?: true
     balancePaise?: true
     creditLimitPaise?: true
     createdAt?: true
@@ -7843,6 +7847,7 @@ export namespace Prisma {
     outletId?: true
     name?: true
     phone?: true
+    address?: true
     balancePaise?: true
     creditLimitPaise?: true
     createdAt?: true
@@ -7855,6 +7860,7 @@ export namespace Prisma {
     outletId?: true
     name?: true
     phone?: true
+    address?: true
     balancePaise?: true
     creditLimitPaise?: true
     createdAt?: true
@@ -7954,6 +7960,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone: string
+    address: string
     balancePaise: number
     creditLimitPaise: number
     createdAt: Date
@@ -7985,6 +7992,7 @@ export namespace Prisma {
     outletId?: boolean
     name?: boolean
     phone?: boolean
+    address?: boolean
     balancePaise?: boolean
     creditLimitPaise?: boolean
     createdAt?: boolean
@@ -7999,6 +8007,7 @@ export namespace Prisma {
     outletId?: boolean
     name?: boolean
     phone?: boolean
+    address?: boolean
     balancePaise?: boolean
     creditLimitPaise?: boolean
     createdAt?: boolean
@@ -8011,6 +8020,7 @@ export namespace Prisma {
     outletId?: boolean
     name?: boolean
     phone?: boolean
+    address?: boolean
     balancePaise?: boolean
     creditLimitPaise?: boolean
     createdAt?: boolean
@@ -8034,6 +8044,7 @@ export namespace Prisma {
       outletId: string
       name: string
       phone: string
+      address: string
       balancePaise: number
       creditLimitPaise: number
       createdAt: Date
@@ -8437,6 +8448,7 @@ export namespace Prisma {
     readonly outletId: FieldRef<"CustomerLedger", 'String'>
     readonly name: FieldRef<"CustomerLedger", 'String'>
     readonly phone: FieldRef<"CustomerLedger", 'String'>
+    readonly address: FieldRef<"CustomerLedger", 'String'>
     readonly balancePaise: FieldRef<"CustomerLedger", 'Int'>
     readonly creditLimitPaise: FieldRef<"CustomerLedger", 'Int'>
     readonly createdAt: FieldRef<"CustomerLedger", 'DateTime'>
@@ -8818,6 +8830,10 @@ export namespace Prisma {
     paymentMode: string | null
     billRef: string | null
     note: string | null
+    idempotencyKey: string | null
+    voided: boolean | null
+    voidReason: string | null
+    voidedAt: Date | null
     createdAt: Date | null
   }
 
@@ -8830,6 +8846,10 @@ export namespace Prisma {
     paymentMode: string | null
     billRef: string | null
     note: string | null
+    idempotencyKey: string | null
+    voided: boolean | null
+    voidReason: string | null
+    voidedAt: Date | null
     createdAt: Date | null
   }
 
@@ -8842,6 +8862,10 @@ export namespace Prisma {
     paymentMode: number
     billRef: number
     note: number
+    idempotencyKey: number
+    voided: number
+    voidReason: number
+    voidedAt: number
     createdAt: number
     _all: number
   }
@@ -8864,6 +8888,10 @@ export namespace Prisma {
     paymentMode?: true
     billRef?: true
     note?: true
+    idempotencyKey?: true
+    voided?: true
+    voidReason?: true
+    voidedAt?: true
     createdAt?: true
   }
 
@@ -8876,6 +8904,10 @@ export namespace Prisma {
     paymentMode?: true
     billRef?: true
     note?: true
+    idempotencyKey?: true
+    voided?: true
+    voidReason?: true
+    voidedAt?: true
     createdAt?: true
   }
 
@@ -8888,6 +8920,10 @@ export namespace Prisma {
     paymentMode?: true
     billRef?: true
     note?: true
+    idempotencyKey?: true
+    voided?: true
+    voidReason?: true
+    voidedAt?: true
     createdAt?: true
     _all?: true
   }
@@ -8987,6 +9023,10 @@ export namespace Prisma {
     paymentMode: string | null
     billRef: string | null
     note: string | null
+    idempotencyKey: string | null
+    voided: boolean
+    voidReason: string | null
+    voidedAt: Date | null
     createdAt: Date
     _count: LedgerEntryCountAggregateOutputType | null
     _avg: LedgerEntryAvgAggregateOutputType | null
@@ -9018,6 +9058,10 @@ export namespace Prisma {
     paymentMode?: boolean
     billRef?: boolean
     note?: boolean
+    idempotencyKey?: boolean
+    voided?: boolean
+    voidReason?: boolean
+    voidedAt?: boolean
     createdAt?: boolean
     ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["ledgerEntry"]>
@@ -9031,6 +9075,10 @@ export namespace Prisma {
     paymentMode?: boolean
     billRef?: boolean
     note?: boolean
+    idempotencyKey?: boolean
+    voided?: boolean
+    voidReason?: boolean
+    voidedAt?: boolean
     createdAt?: boolean
     ledger?: boolean | CustomerLedgerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["ledgerEntry"]>
@@ -9044,6 +9092,10 @@ export namespace Prisma {
     paymentMode?: boolean
     billRef?: boolean
     note?: boolean
+    idempotencyKey?: boolean
+    voided?: boolean
+    voidReason?: boolean
+    voidedAt?: boolean
     createdAt?: boolean
   }
 
@@ -9068,6 +9120,10 @@ export namespace Prisma {
       paymentMode: string | null
       billRef: string | null
       note: string | null
+      idempotencyKey: string | null
+      voided: boolean
+      voidReason: string | null
+      voidedAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["ledgerEntry"]>
     composites: {}
@@ -9471,6 +9527,10 @@ export namespace Prisma {
     readonly paymentMode: FieldRef<"LedgerEntry", 'String'>
     readonly billRef: FieldRef<"LedgerEntry", 'String'>
     readonly note: FieldRef<"LedgerEntry", 'String'>
+    readonly idempotencyKey: FieldRef<"LedgerEntry", 'String'>
+    readonly voided: FieldRef<"LedgerEntry", 'Boolean'>
+    readonly voidReason: FieldRef<"LedgerEntry", 'String'>
+    readonly voidedAt: FieldRef<"LedgerEntry", 'DateTime'>
     readonly createdAt: FieldRef<"LedgerEntry", 'DateTime'>
   }
     
@@ -11966,6 +12026,7 @@ export namespace Prisma {
     outletId: 'outletId',
     name: 'name',
     phone: 'phone',
+    address: 'address',
     balancePaise: 'balancePaise',
     creditLimitPaise: 'creditLimitPaise',
     createdAt: 'createdAt',
@@ -11984,6 +12045,10 @@ export namespace Prisma {
     paymentMode: 'paymentMode',
     billRef: 'billRef',
     note: 'note',
+    idempotencyKey: 'idempotencyKey',
+    voided: 'voided',
+    voidReason: 'voidReason',
+    voidedAt: 'voidedAt',
     createdAt: 'createdAt'
   };
 
@@ -12134,6 +12199,13 @@ export namespace Prisma {
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
   /**
    * Deep Input Types
@@ -12609,6 +12681,7 @@ export namespace Prisma {
     outletId?: StringFilter<"CustomerLedger"> | string
     name?: StringFilter<"CustomerLedger"> | string
     phone?: StringFilter<"CustomerLedger"> | string
+    address?: StringFilter<"CustomerLedger"> | string
     balancePaise?: IntFilter<"CustomerLedger"> | number
     creditLimitPaise?: IntFilter<"CustomerLedger"> | number
     createdAt?: DateTimeFilter<"CustomerLedger"> | Date | string
@@ -12622,6 +12695,7 @@ export namespace Prisma {
     outletId?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    address?: SortOrder
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
     createdAt?: SortOrder
@@ -12638,6 +12712,7 @@ export namespace Prisma {
     outletId?: StringFilter<"CustomerLedger"> | string
     name?: StringFilter<"CustomerLedger"> | string
     phone?: StringFilter<"CustomerLedger"> | string
+    address?: StringFilter<"CustomerLedger"> | string
     balancePaise?: IntFilter<"CustomerLedger"> | number
     creditLimitPaise?: IntFilter<"CustomerLedger"> | number
     createdAt?: DateTimeFilter<"CustomerLedger"> | Date | string
@@ -12651,6 +12726,7 @@ export namespace Prisma {
     outletId?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    address?: SortOrder
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
     createdAt?: SortOrder
@@ -12671,6 +12747,7 @@ export namespace Prisma {
     outletId?: StringWithAggregatesFilter<"CustomerLedger"> | string
     name?: StringWithAggregatesFilter<"CustomerLedger"> | string
     phone?: StringWithAggregatesFilter<"CustomerLedger"> | string
+    address?: StringWithAggregatesFilter<"CustomerLedger"> | string
     balancePaise?: IntWithAggregatesFilter<"CustomerLedger"> | number
     creditLimitPaise?: IntWithAggregatesFilter<"CustomerLedger"> | number
     createdAt?: DateTimeWithAggregatesFilter<"CustomerLedger"> | Date | string
@@ -12689,6 +12766,10 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
     billRef?: StringNullableFilter<"LedgerEntry"> | string | null
     note?: StringNullableFilter<"LedgerEntry"> | string | null
+    idempotencyKey?: StringNullableFilter<"LedgerEntry"> | string | null
+    voided?: BoolFilter<"LedgerEntry"> | boolean
+    voidReason?: StringNullableFilter<"LedgerEntry"> | string | null
+    voidedAt?: DateTimeNullableFilter<"LedgerEntry"> | Date | string | null
     createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
     ledger?: XOR<CustomerLedgerRelationFilter, CustomerLedgerWhereInput>
   }
@@ -12702,12 +12783,17 @@ export namespace Prisma {
     paymentMode?: SortOrderInput | SortOrder
     billRef?: SortOrderInput | SortOrder
     note?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
+    voided?: SortOrder
+    voidReason?: SortOrderInput | SortOrder
+    voidedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     ledger?: CustomerLedgerOrderByWithRelationInput
   }
 
   export type LedgerEntryWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    idempotencyKey?: string
     AND?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
     OR?: LedgerEntryWhereInput[]
     NOT?: LedgerEntryWhereInput | LedgerEntryWhereInput[]
@@ -12718,9 +12804,12 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
     billRef?: StringNullableFilter<"LedgerEntry"> | string | null
     note?: StringNullableFilter<"LedgerEntry"> | string | null
+    voided?: BoolFilter<"LedgerEntry"> | boolean
+    voidReason?: StringNullableFilter<"LedgerEntry"> | string | null
+    voidedAt?: DateTimeNullableFilter<"LedgerEntry"> | Date | string | null
     createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
     ledger?: XOR<CustomerLedgerRelationFilter, CustomerLedgerWhereInput>
-  }, "id">
+  }, "id" | "idempotencyKey">
 
   export type LedgerEntryOrderByWithAggregationInput = {
     id?: SortOrder
@@ -12731,6 +12820,10 @@ export namespace Prisma {
     paymentMode?: SortOrderInput | SortOrder
     billRef?: SortOrderInput | SortOrder
     note?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
+    voided?: SortOrder
+    voidReason?: SortOrderInput | SortOrder
+    voidedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: LedgerEntryCountOrderByAggregateInput
     _avg?: LedgerEntryAvgOrderByAggregateInput
@@ -12751,6 +12844,10 @@ export namespace Prisma {
     paymentMode?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
     billRef?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
     note?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    idempotencyKey?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    voided?: BoolWithAggregatesFilter<"LedgerEntry"> | boolean
+    voidReason?: StringNullableWithAggregatesFilter<"LedgerEntry"> | string | null
+    voidedAt?: DateTimeNullableWithAggregatesFilter<"LedgerEntry"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LedgerEntry"> | Date | string
   }
 
@@ -13461,6 +13558,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone?: string
+    address?: string
     balancePaise?: number
     creditLimitPaise?: number
     createdAt?: Date | string
@@ -13474,6 +13572,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone?: string
+    address?: string
     balancePaise?: number
     creditLimitPaise?: number
     createdAt?: Date | string
@@ -13487,6 +13586,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13500,6 +13600,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13513,6 +13614,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone?: string
+    address?: string
     balancePaise?: number
     creditLimitPaise?: number
     createdAt?: Date | string
@@ -13525,6 +13627,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13537,6 +13640,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -13551,6 +13655,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
     ledger: CustomerLedgerCreateNestedOneWithoutEntriesInput
   }
@@ -13564,6 +13672,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -13575,6 +13687,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ledger?: CustomerLedgerUpdateOneRequiredWithoutEntriesNestedInput
   }
@@ -13588,6 +13704,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -13600,6 +13720,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -13611,6 +13735,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -13623,6 +13751,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -14394,6 +14526,7 @@ export namespace Prisma {
     outletId?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    address?: SortOrder
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
     createdAt?: SortOrder
@@ -14411,6 +14544,7 @@ export namespace Prisma {
     outletId?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    address?: SortOrder
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
     createdAt?: SortOrder
@@ -14423,6 +14557,7 @@ export namespace Prisma {
     outletId?: SortOrder
     name?: SortOrder
     phone?: SortOrder
+    address?: SortOrder
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
     createdAt?: SortOrder
@@ -14432,6 +14567,11 @@ export namespace Prisma {
   export type CustomerLedgerSumOrderByAggregateInput = {
     balancePaise?: SortOrder
     creditLimitPaise?: SortOrder
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type CustomerLedgerRelationFilter = {
@@ -14448,6 +14588,10 @@ export namespace Prisma {
     paymentMode?: SortOrder
     billRef?: SortOrder
     note?: SortOrder
+    idempotencyKey?: SortOrder
+    voided?: SortOrder
+    voidReason?: SortOrder
+    voidedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -14464,6 +14608,10 @@ export namespace Prisma {
     paymentMode?: SortOrder
     billRef?: SortOrder
     note?: SortOrder
+    idempotencyKey?: SortOrder
+    voided?: SortOrder
+    voidReason?: SortOrder
+    voidedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -14476,11 +14624,23 @@ export namespace Prisma {
     paymentMode?: SortOrder
     billRef?: SortOrder
     note?: SortOrder
+    idempotencyKey?: SortOrder
+    voided?: SortOrder
+    voidReason?: SortOrder
+    voidedAt?: SortOrder
     createdAt?: SortOrder
   }
 
   export type LedgerEntrySumOrderByAggregateInput = {
     amountPaise?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type PosReturnCountOrderByAggregateInput = {
@@ -14888,6 +15048,10 @@ export namespace Prisma {
     connect?: CustomerLedgerWhereUniqueInput
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type CustomerLedgerUpdateOneRequiredWithoutEntriesNestedInput = {
     create?: XOR<CustomerLedgerCreateWithoutEntriesInput, CustomerLedgerUncheckedCreateWithoutEntriesInput>
     connectOrCreate?: CustomerLedgerCreateOrConnectWithoutEntriesInput
@@ -15112,6 +15276,19 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -15574,6 +15751,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -15585,6 +15766,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -15626,6 +15811,10 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"LedgerEntry"> | string | null
     billRef?: StringNullableFilter<"LedgerEntry"> | string | null
     note?: StringNullableFilter<"LedgerEntry"> | string | null
+    idempotencyKey?: StringNullableFilter<"LedgerEntry"> | string | null
+    voided?: BoolFilter<"LedgerEntry"> | boolean
+    voidReason?: StringNullableFilter<"LedgerEntry"> | string | null
+    voidedAt?: DateTimeNullableFilter<"LedgerEntry"> | Date | string | null
     createdAt?: DateTimeFilter<"LedgerEntry"> | Date | string
   }
 
@@ -15635,6 +15824,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone?: string
+    address?: string
     balancePaise?: number
     creditLimitPaise?: number
     createdAt?: Date | string
@@ -15647,6 +15837,7 @@ export namespace Prisma {
     outletId: string
     name: string
     phone?: string
+    address?: string
     balancePaise?: number
     creditLimitPaise?: number
     createdAt?: Date | string
@@ -15675,6 +15866,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15687,6 +15879,7 @@ export namespace Prisma {
     outletId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
     balancePaise?: IntFieldUpdateOperationsInput | number
     creditLimitPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -15805,6 +15998,10 @@ export namespace Prisma {
     paymentMode?: string | null
     billRef?: string | null
     note?: string | null
+    idempotencyKey?: string | null
+    voided?: boolean
+    voidReason?: string | null
+    voidedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -15816,6 +16013,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -15827,6 +16028,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -15838,6 +16043,10 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     billRef?: NullableStringFieldUpdateOperationsInput | string | null
     note?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
+    voided?: BoolFieldUpdateOperationsInput | boolean
+    voidReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

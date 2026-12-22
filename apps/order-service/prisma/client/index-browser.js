@@ -200,6 +200,7 @@ exports.Prisma.CustomerLedgerScalarFieldEnum = {
   outletId: 'outletId',
   name: 'name',
   phone: 'phone',
+  address: 'address',
   balancePaise: 'balancePaise',
   creditLimitPaise: 'creditLimitPaise',
   createdAt: 'createdAt',
@@ -215,6 +216,10 @@ exports.Prisma.LedgerEntryScalarFieldEnum = {
   paymentMode: 'paymentMode',
   billRef: 'billRef',
   note: 'note',
+  idempotencyKey: 'idempotencyKey',
+  voided: 'voided',
+  voidReason: 'voidReason',
+  voidedAt: 'voidedAt',
   createdAt: 'createdAt'
 };
 

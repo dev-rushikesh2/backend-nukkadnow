@@ -497,6 +497,43 @@ export class MerchantController {
     });
   }
 
+  @Get("pos/khata/:customerId/entries")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "List full passbook ledger history for a Khata customer" })
+  async listPosKhataEntries(@Param("customerId") customerId: string, @Headers() headers: any, @Req() req: any) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(this.orderServiceUrl, `/api/v1/orders/pos/khata/${encodeURIComponent(customerId)}/entries`, {
+      method: "GET",
+      headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+    });
+  }
+
+  @Post("pos/khata/:customerId/entries/:entryId/reverse")
+  @UseGuards(StaffPermissionGuard)
+  @RequirePermission("pos:walkin_billing")
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Auditably reverse/void a Khata ledger entry" })
+  async reversePosKhataEntry(
+    @Param("customerId") customerId: string,
+    @Param("entryId") entryId: string,
+    @Body() body: any,
+    @Headers() headers: any,
+    @Req() req: any
+  ) {
+    const { tenantId, outletId } = resolveTenantContext(headers, req);
+    return this.proxy.dispatch(
+      this.orderServiceUrl,
+      `/api/v1/orders/pos/khata/${encodeURIComponent(customerId)}/entries/${encodeURIComponent(entryId)}/reverse`,
+      {
+        method: "POST",
+        headers: { authorization: headers.authorization, "x-tenant-id": tenantId, "x-outlet-id": outletId || "outlet-main" },
+        body: JSON.stringify({ ...body, tenantId, outletId }),
+      }
+    );
+  }
+
   @Post("pos/khata/:customerId/entries")
   @UseGuards(StaffPermissionGuard)
   @RequirePermission("pos:walkin_billing")

@@ -120,6 +120,7 @@ model CustomerLedger {
   outletId         String
   name             String
   phone            String        @default("")
+  address          String        @default("")
   balancePaise     Int           @default(0) // positive = customer owes shop
   creditLimitPaise Int           @default(500000)
   createdAt        DateTime      @default(now())
@@ -132,16 +133,20 @@ model CustomerLedger {
 }
 
 model LedgerEntry {
-  id          String         @id @default(uuid())
-  ledgerId    String
-  tenantId    String
-  type        String // UDHAAR | PAYMENT | RETURN_CREDIT
-  amountPaise Int
-  paymentMode String? // Cash | UPI | Card
-  billRef     String?
-  note        String?
-  createdAt   DateTime       @default(now())
-  ledger      CustomerLedger @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+  id             String         @id @default(uuid())
+  ledgerId       String
+  tenantId       String
+  type           String // UDHAAR | PAYMENT | RETURN_CREDIT
+  amountPaise    Int
+  paymentMode    String? // Cash | UPI | Card
+  billRef        String?
+  note           String?
+  idempotencyKey String?        @unique
+  voided         Boolean        @default(false)
+  voidReason     String?
+  voidedAt       DateTime?
+  createdAt      DateTime       @default(now())
+  ledger         CustomerLedger @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
 
   @@index([ledgerId])
   @@index([tenantId, createdAt])
