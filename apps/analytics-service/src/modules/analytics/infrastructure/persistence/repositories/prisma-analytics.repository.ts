@@ -34,6 +34,7 @@ export class PrismaAnalyticsRepository implements AnalyticsRepositoryPort {
   }
 
   async recordPlatformFact(factDate: string, cityCode: string, amountPaise: number, isFulfilled: boolean): Promise<void> {
+    if (!isFulfilled) return;
     for (const targetCity of Array.from(new Set(["GLOBAL", cityCode || "IN-MH-NGP"]))) {
       await this.prisma.platformReportingFact.upsert({
         where: {
@@ -49,11 +50,11 @@ export class PrismaAnalyticsRepository implements AnalyticsRepositoryPort {
           totalGmvPaise: BigInt(amountPaise),
           activeMerchantsCount: 1,
           activeCustomersCount: 1,
-          totalOrdersFulfilled: isFulfilled ? 1 : 0,
+          totalOrdersFulfilled: 1,
         },
         update: {
           totalGmvPaise: { increment: BigInt(amountPaise) },
-          ...(isFulfilled ? { totalOrdersFulfilled: { increment: 1 } } : {}),
+          totalOrdersFulfilled: { increment: 1 },
         },
       });
     }

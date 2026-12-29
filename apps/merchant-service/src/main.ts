@@ -8,6 +8,7 @@ import { StructuredLogger } from "@nukkadnow/observability";
 async function bootstrap() {
   const logger = new StructuredLogger("merchant-service");
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.enableShutdownHooks();
 
   app.useBodyParser("json", { limit: "12mb" });
   app.useBodyParser("urlencoded", { extended: true, limit: "12mb" });
@@ -20,7 +21,9 @@ async function bootstrap() {
     })
   );
 
-  setupOpenApi(app);
+  if (process.env.NODE_ENV !== "production") {
+    setupOpenApi(app);
+  }
 
   const port = process.env.PORT || 4002;
   await app.listen(port);

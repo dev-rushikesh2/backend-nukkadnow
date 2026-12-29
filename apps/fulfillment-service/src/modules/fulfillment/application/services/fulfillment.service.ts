@@ -144,8 +144,9 @@ export class FulfillmentService {
     }
 
     const maxAgeMs = 24 * 60 * 60 * 1000; // 24 hours
-    if (!payload.issuedAt || Date.now() - payload.issuedAt > maxAgeMs) {
-      throw new UnauthorizedException("QR token has expired");
+    const ageMs = Date.now() - payload.issuedAt;
+    if (!payload.issuedAt || ageMs < -60_000 || ageMs > maxAgeMs) {
+      throw new UnauthorizedException("QR token has expired or is invalid");
     }
 
     return {

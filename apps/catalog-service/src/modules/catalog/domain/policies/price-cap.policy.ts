@@ -26,7 +26,11 @@ export class PriceCapPolicy {
    */
   static evaluate(context: PriceValidationContext, activeRules: AdminPriceCapRule[]): PriceValidationResult {
     // 1. MRP Verification: Selling price cannot exceed Manufacturer Max Retail Price
-    if (context.compareAtPricePaise && context.pricePaise > context.compareAtPricePaise) {
+    // Respect admin enforceMrpCap flag if matching active rules explicitly disable MRP enforcement
+    const hasExplicitMrpDisable = activeRules.some(
+      (r) => r.isActive && (r as any).enforceMrpCap === false && (r.scope === "GLOBAL" || r.targetKey.toLowerCase() === context.category.toLowerCase())
+    );
+    if (!hasExplicitMrpDisable && context.compareAtPricePaise && context.pricePaise > context.compareAtPricePaise) {
       const mrpMoney = Money.fromPaise(context.compareAtPricePaise);
       const priceMoney = Money.fromPaise(context.pricePaise);
       return {

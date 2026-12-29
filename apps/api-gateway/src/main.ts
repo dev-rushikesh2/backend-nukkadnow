@@ -47,9 +47,17 @@ if ((process.env.JWT_SECRET?.length ?? 0) < 32) {
 async function bootstrap() {
   const logger = new StructuredLogger("api-gateway");
   const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
 
-  app.use(express.json({ limit: "12mb" }));
-  app.use(express.urlencoded({ extended: true, limit: "12mb" }));
+  const expressApp = app.getHttpAdapter().getInstance();
+  if (typeof expressApp?.set === "function") {
+    expressApp.set("trust proxy", 1);
+  }
+
+  // Larger body limit only for upload/onboarding routes; 2mb default elsewhere
+  app.use(["/api/v1/merchant/catalog/media", "/api/v1/merchant/onboarding"], express.json({ limit: "12mb" }));
+  app.use(express.json({ limit: "2mb" }));
+  app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 
   // ── Security & compression ─────────────────────────────────────────────
   app.use(helmet({
@@ -86,14 +94,15 @@ async function bootstrap() {
 
   app.enableCors({
     origin: (origin, callback) => {
+      const isNonProd = process.env.NODE_ENV !== "production";
       const isLocalhostOrigin =
         typeof origin === "string" &&
         /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
-        isLocalhostOrigin ||
-        process.env.NODE_ENV !== "production"
+        (isNonProd && isLocalhostOrigin) ||
+        isNonProd
       ) {
         callback(null, true);
       } else {
@@ -114,7 +123,9 @@ async function bootstrap() {
 
   app.useGlobalFilters(new HttpExceptionFilter(logger));
 
-  setupOpenApi(app);
+  if (process.env.NODE_ENV !== "production") {
+    setupOpenApi(app);
+  }
 
   const port = process.env.GATEWAY_PORT || 4000;
   await app.listen(port);

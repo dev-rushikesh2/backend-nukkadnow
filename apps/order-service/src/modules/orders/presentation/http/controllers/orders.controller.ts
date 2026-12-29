@@ -681,8 +681,9 @@ export class OrdersController {
             )
           );
 
-    const orderNumber = `ORD-${Date.now().toString().slice(-6)}`;
-    const pickupToken = `T-${Math.floor(10 + Math.random() * 89)}`;
+    const orderNumber = `ORD-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const { randomInt } = await import("crypto");
+    const pickupToken = `T-${randomInt(1000, 10000)}`;
 
     const { resolvedVariantIds, adjustments } = await this.resolveCatalogInventoryItems(
       itemsInput,
@@ -705,9 +706,9 @@ export class OrdersController {
             locality: body?.locality || null,
             deliveryLat: body?.deliveryLat !== undefined ? Number(body.deliveryLat) : null,
             deliveryLng: body?.deliveryLng !== undefined ? Number(body.deliveryLng) : null,
-            status: "CONFIRMED",
+            status: String(body?.paymentMethod || "").toUpperCase() === "COD" ? "CONFIRMED" : "PENDING_PAYMENT",
             totalAmountPaise: totalPaise,
-            paymentStatus: String(body?.paymentMethod || "").toUpperCase() === "COD" ? "COD_PENDING" : "PAID",
+            paymentStatus: String(body?.paymentMethod || "").toUpperCase() === "COD" ? "COD_PENDING" : "PENDING",
             fulfillmentType,
             pickupSlotId: body?.slotId || null,
             items: {
@@ -927,10 +928,10 @@ export class OrdersController {
     @Headers("x-tenant-id") headerTenantId?: string,
     @Req() req?: any
   ) {
-    const callerTenantId = headerTenantId || req?.user?.tenantId;
+    const callerTenantId = req?.user?.tenantId || headerTenantId;
     const order = await this.prisma.order.findFirst({ where: { OR: [{ id }, { orderNumber: id }] } });
     if (!order) throw new NotFoundException(`Order '${id}' not found`);
-    if (callerTenantId && order.tenantId !== callerTenantId) {
+    if (!callerTenantId || order.tenantId !== callerTenantId) {
       throw new ForbiddenException("Cross-tenant access forbidden");
     }
     const statusMap: Record<string, string> = {
@@ -945,10 +946,27 @@ export class OrdersController {
     };
     const nextStatus = statusMap[(body?.status || "").toUpperCase()] || (body?.status || order.status).toUpperCase();
 
+    const ALLOWED_TRANSITIONS: Record<string, string[]> = {
+      PENDING_PAYMENT: ["CONFIRMED", "CANCELLED"],
+      PLACED: ["CONFIRMED", "CANCELLED"],
+      CONFIRMED: ["PREPARING", "READY", "CANCELLED"],
+      PREPARING: ["READY", "CANCELLED"],
+      READY: ["OUT_FOR_DELIVERY", "COMPLETED", "CANCELLED"],
+      OUT_FOR_DELIVERY: ["COMPLETED", "CANCELLED"],
+      COMPLETED: [],
+      CANCELLED: [],
+    };
+    const allowedNext = ALLOWED_TRANSITIONS[order.status] ?? [];
+    if (nextStatus !== order.status && !allowedNext.includes(nextStatus)) {
+      throw new BadRequestException(
+        `Invalid order status transition from '${order.status}' to '${nextStatus}'.`
+      );
+    }
+
     const { updated, cancelledNow, completedNow } = await this.prisma.$transaction(async (tx) => {
       if (nextStatus === "CANCELLED") {
         const claim = await tx.order.updateMany({
-          where: { id: order.id, status: { not: "CANCELLED" } },
+          where: { id: order.id, status: { notIn: ["CANCELLED", "COMPLETED"] } },
           data: { status: "CANCELLED" },
         });
         if (claim.count > 0) {
@@ -977,7 +995,7 @@ export class OrdersController {
 
       if (nextStatus === "COMPLETED") {
         const claim = await tx.order.updateMany({
-          where: { id: order.id, status: { not: "COMPLETED" } },
+          where: { id: order.id, status: { notIn: ["COMPLETED", "CANCELLED", "PENDING_PAYMENT"] } },
           data: { status: "COMPLETED" },
         });
         if (claim.count > 0) {

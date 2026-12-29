@@ -126,4 +126,4 @@ WORKDIR /app/apps/${SERVICE_NAME}
 USER nestjs
 EXPOSE ${SERVICE_PORT}
 
-CMD ["sh", "-c", "if [ -f prisma/schema.prisma ]; then /opt/prisma/node_modules/.bin/prisma db push --schema=prisma/schema.prisma --skip-generate || true; fi; if [ -f dist/apps/${SERVICE_NAME}/src/main.js ]; then exec node dist/apps/${SERVICE_NAME}/src/main.js; elif [ -f dist/src/main.js ]; then exec node dist/src/main.js; else exec node dist/main.js; fi"]
+CMD ["sh", "-c", "if [ -f prisma/schema.prisma ]; then if [ \"${RUN_DB_PUSH_ON_BOOT:-false}\" = \"true\" ]; then /opt/prisma/node_modules/.bin/prisma db push --schema=prisma/schema.prisma --skip-generate; fi; fi; if [ -f dist/apps/${SERVICE_NAME}/src/main.js ]; then exec node dist/apps/${SERVICE_NAME}/src/main.js; elif [ -f dist/src/main.js ]; then exec node dist/src/main.js; else exec node dist/main.js; fi"]

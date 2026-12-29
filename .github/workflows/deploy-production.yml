@@ -8,18 +8,28 @@ on:
       - 'docs/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy-dokploy:
     name: Trigger Dokploy Deployment
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - name: Trigger Dokploy Webhook
+        env:
+          DOKPLOY_DEPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_DEPLOY_WEBHOOK_URL }}
         run: |
+          if [ -z "$DOKPLOY_DEPLOY_WEBHOOK_URL" ]; then
+            echo "ERROR: DOKPLOY_DEPLOY_WEBHOOK_URL secret is not configured."
+            exit 1
+          fi
           echo "Triggering Dokploy deployment for commit ${{ github.sha }}..."
           response=$(curl -s -w "\n%{http_code}" -X POST \
             -H "Content-Type: application/json" \
             -d '{"ref":"refs/heads/main"}' \
-            "https://admin.agronomos.in/api/deploy/compose/aN6hyYmvftG_oZ6Auz-ln")
+            "$DOKPLOY_DEPLOY_WEBHOOK_URL")
           http_code=$(echo "$response" | tail -n1)
           body=$(echo "$response" | sed '$d')
           echo "Dokploy Response ($http_code): $body"

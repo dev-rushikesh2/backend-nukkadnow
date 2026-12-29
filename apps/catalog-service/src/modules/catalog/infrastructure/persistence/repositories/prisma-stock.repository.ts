@@ -259,10 +259,11 @@ export class PrismaStockRepository implements StockRepositoryPort {
         where: { orderId, status: "ACTIVE" },
       });
       for (const reservation of reservations) {
-        await tx.stockReservation.update({
-          where: { id: reservation.id },
+        const claim = await tx.stockReservation.updateMany({
+          where: { id: reservation.id, status: "ACTIVE" },
           data: { status: "COMMITTED" },
         });
+        if (claim.count === 0) continue;
         const rows: Array<{ onHandQuantity: number; reservedQuantity: number }> = await tx.$queryRaw`
           UPDATE "stock_balances"
           SET "onHandQuantity" = "onHandQuantity" - ${reservation.quantity},
@@ -298,10 +299,11 @@ export class PrismaStockRepository implements StockRepositoryPort {
         where: { orderId, status: "ACTIVE" },
       });
       for (const reservation of reservations) {
-        await tx.stockReservation.update({
-          where: { id: reservation.id },
+        const claim = await tx.stockReservation.updateMany({
+          where: { id: reservation.id, status: "ACTIVE" },
           data: { status: "RELEASED" },
         });
+        if (claim.count === 0) continue;
         const rows: Array<{ onHandQuantity: number; reservedQuantity: number }> = await tx.$queryRaw`
           UPDATE "stock_balances"
           SET "reservedQuantity" = GREATEST(0, "reservedQuantity" - ${reservation.quantity}),
@@ -337,10 +339,11 @@ export class PrismaStockRepository implements StockRepositoryPort {
     orderId: string
   ): Promise<void> {
     await this.prisma.$transaction(async (tx: any) => {
-      await tx.stockReservation.update({
-        where: { id: resId },
+      const claim = await tx.stockReservation.updateMany({
+        where: { id: resId, status: "ACTIVE" },
         data: { status: "EXPIRED" },
       });
+      if (claim.count === 0) return;
       const rows: Array<{ onHandQuantity: number; reservedQuantity: number }> = await tx.$queryRaw`
         UPDATE "stock_balances"
         SET "reservedQuantity" = GREATEST(0, "reservedQuantity" - ${quantity}),

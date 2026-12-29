@@ -430,14 +430,24 @@ export class CustomerController {
       return v?.compareAtPricePaise && v.compareAtPricePaise > v.pricePaise;
     });
 
+    const outletMap = new Map(outletList.map((o: any) => [String(o.id), o]));
     const offers: any[] = [];
     if (discounted.length > 0) {
       for (const p of discounted.slice(0, 4)) {
         const v = p.variants[0];
         const pct = Math.round(((v.compareAtPricePaise - v.pricePaise) / v.compareAtPricePaise) * 100);
+        const outlet = outletMap.get(String(p.outletId));
+        const img =
+          p?.imageUrl ||
+          (Array.isArray(p?.images) && (typeof p.images[0] === "string" ? p.images[0] : p.images[0]?.url)) ||
+          v?.imageUrl ||
+          "";
         offers.push({
           id: `offer-${p.id}`,
+          productId: p.id,
           title: `${p.name}`,
+          subtitle: outlet?.name || p.category || "",
+          imageUrl: img,
           discount: `Up to ${pct}% OFF`,
           bgGradient: "linear-gradient(135deg, #6D28D9 0%, #4C1D95 100%)",
           icon: "🏷️",
@@ -449,6 +459,8 @@ export class CustomerController {
         offers.push({
           id: `shop-offer-${o.id}`,
           title: `${o.name}`,
+          subtitle: o.locality || o.city || "",
+          imageUrl: o.coverImageUrl || o.logoUrl || o.image || "",
           discount: o.freeDeliveryThreshold ? `Free delivery over ₹${o.freeDeliveryThreshold}` : "Fresh Local Store",
           bgGradient: "linear-gradient(135deg, #FF5A1F 0%, #EA580C 100%)",
           icon: "🏪",
@@ -976,6 +988,7 @@ export class CustomerController {
   }
 
   @Post("notifications/test-push")
+  @ApiBearerAuth()
   @ApiOperation({ summary: "Trigger a test push notification for the customer device" })
   async sendTestPush(
     @Body() body: { token?: string; title?: string; message?: string },
@@ -983,11 +996,14 @@ export class CustomerController {
     @Req() req: any
   ) {
     const ctx = resolveCustomerContext(headers || {}, req);
+    if (!ctx?.sub) {
+      throw new UnauthorizedException("Customer authentication required");
+    }
     return this.proxy
       .dispatch(this.notificationServiceUrl, "/api/v1/notifications/test-push", {
         method: "POST",
         body: JSON.stringify({
-          userId: ctx?.sub,
+          userId: ctx.sub,
           role: "CUSTOMER",
           token: body?.token,
           title: body?.title,

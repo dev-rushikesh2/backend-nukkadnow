@@ -2119,6 +2119,7 @@ export namespace Prisma {
     templateId: string | null
     cityCode: string | null
     status: string | null
+    eventId: string | null
     isRead: boolean | null
     sentAt: Date | null
     createdAt: Date | null
@@ -2135,6 +2136,7 @@ export namespace Prisma {
     templateId: string | null
     cityCode: string | null
     status: string | null
+    eventId: string | null
     isRead: boolean | null
     sentAt: Date | null
     createdAt: Date | null
@@ -2151,6 +2153,7 @@ export namespace Prisma {
     templateId: number
     cityCode: number
     status: number
+    eventId: number
     isRead: number
     sentAt: number
     createdAt: number
@@ -2169,6 +2172,7 @@ export namespace Prisma {
     templateId?: true
     cityCode?: true
     status?: true
+    eventId?: true
     isRead?: true
     sentAt?: true
     createdAt?: true
@@ -2185,6 +2189,7 @@ export namespace Prisma {
     templateId?: true
     cityCode?: true
     status?: true
+    eventId?: true
     isRead?: true
     sentAt?: true
     createdAt?: true
@@ -2201,6 +2206,7 @@ export namespace Prisma {
     templateId?: true
     cityCode?: true
     status?: true
+    eventId?: true
     isRead?: true
     sentAt?: true
     createdAt?: true
@@ -2290,6 +2296,7 @@ export namespace Prisma {
     templateId: string
     cityCode: string | null
     status: string
+    eventId: string | null
     isRead: boolean
     sentAt: Date | null
     createdAt: Date
@@ -2323,6 +2330,7 @@ export namespace Prisma {
     templateId?: boolean
     cityCode?: boolean
     status?: boolean
+    eventId?: boolean
     isRead?: boolean
     sentAt?: boolean
     createdAt?: boolean
@@ -2342,6 +2350,7 @@ export namespace Prisma {
     templateId?: boolean
     cityCode?: boolean
     status?: boolean
+    eventId?: boolean
     isRead?: boolean
     sentAt?: boolean
     createdAt?: boolean
@@ -2359,6 +2368,7 @@ export namespace Prisma {
     templateId?: boolean
     cityCode?: boolean
     status?: boolean
+    eventId?: boolean
     isRead?: boolean
     sentAt?: boolean
     createdAt?: boolean
@@ -2390,6 +2400,7 @@ export namespace Prisma {
       templateId: string
       cityCode: string | null
       status: string
+      eventId: string | null
       isRead: boolean
       sentAt: Date | null
       createdAt: Date
@@ -2798,6 +2809,7 @@ export namespace Prisma {
     readonly templateId: FieldRef<"NotificationJob", 'String'>
     readonly cityCode: FieldRef<"NotificationJob", 'String'>
     readonly status: FieldRef<"NotificationJob", 'String'>
+    readonly eventId: FieldRef<"NotificationJob", 'String'>
     readonly isRead: FieldRef<"NotificationJob", 'Boolean'>
     readonly sentAt: FieldRef<"NotificationJob", 'DateTime'>
     readonly createdAt: FieldRef<"NotificationJob", 'DateTime'>
@@ -5069,6 +5081,7 @@ export namespace Prisma {
     templateId: 'templateId',
     cityCode: 'cityCode',
     status: 'status',
+    eventId: 'eventId',
     isRead: 'isRead',
     sentAt: 'sentAt',
     createdAt: 'createdAt'
@@ -5261,6 +5274,7 @@ export namespace Prisma {
     templateId?: StringFilter<"NotificationJob"> | string
     cityCode?: StringNullableFilter<"NotificationJob"> | string | null
     status?: StringFilter<"NotificationJob"> | string
+    eventId?: StringNullableFilter<"NotificationJob"> | string | null
     isRead?: BoolFilter<"NotificationJob"> | boolean
     sentAt?: DateTimeNullableFilter<"NotificationJob"> | Date | string | null
     createdAt?: DateTimeFilter<"NotificationJob"> | Date | string
@@ -5279,6 +5293,7 @@ export namespace Prisma {
     templateId?: SortOrder
     cityCode?: SortOrderInput | SortOrder
     status?: SortOrder
+    eventId?: SortOrderInput | SortOrder
     isRead?: SortOrder
     sentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -5288,6 +5303,7 @@ export namespace Prisma {
 
   export type NotificationJobWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    eventId?: string
     AND?: NotificationJobWhereInput | NotificationJobWhereInput[]
     OR?: NotificationJobWhereInput[]
     NOT?: NotificationJobWhereInput | NotificationJobWhereInput[]
@@ -5305,7 +5321,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"NotificationJob"> | Date | string
     template?: XOR<NotificationTemplateRelationFilter, NotificationTemplateWhereInput>
     attempts?: DeliveryAttemptListRelationFilter
-  }, "id">
+  }, "id" | "eventId">
 
   export type NotificationJobOrderByWithAggregationInput = {
     id?: SortOrder
@@ -5318,6 +5334,7 @@ export namespace Prisma {
     templateId?: SortOrder
     cityCode?: SortOrderInput | SortOrder
     status?: SortOrder
+    eventId?: SortOrderInput | SortOrder
     isRead?: SortOrder
     sentAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -5340,6 +5357,7 @@ export namespace Prisma {
     templateId?: StringWithAggregatesFilter<"NotificationJob"> | string
     cityCode?: StringNullableWithAggregatesFilter<"NotificationJob"> | string | null
     status?: StringWithAggregatesFilter<"NotificationJob"> | string
+    eventId?: StringNullableWithAggregatesFilter<"NotificationJob"> | string | null
     isRead?: BoolWithAggregatesFilter<"NotificationJob"> | boolean
     sentAt?: DateTimeNullableWithAggregatesFilter<"NotificationJob"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"NotificationJob"> | Date | string
@@ -5532,6 +5550,7 @@ export namespace Prisma {
     channel: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -5550,6 +5569,7 @@ export namespace Prisma {
     templateId: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -5566,6 +5586,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5584,6 +5605,7 @@ export namespace Prisma {
     templateId?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5601,6 +5623,7 @@ export namespace Prisma {
     templateId: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -5616,6 +5639,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5632,6 +5656,7 @@ export namespace Prisma {
     templateId?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5906,6 +5931,7 @@ export namespace Prisma {
     templateId?: SortOrder
     cityCode?: SortOrder
     status?: SortOrder
+    eventId?: SortOrder
     isRead?: SortOrder
     sentAt?: SortOrder
     createdAt?: SortOrder
@@ -5922,6 +5948,7 @@ export namespace Prisma {
     templateId?: SortOrder
     cityCode?: SortOrder
     status?: SortOrder
+    eventId?: SortOrder
     isRead?: SortOrder
     sentAt?: SortOrder
     createdAt?: SortOrder
@@ -5938,6 +5965,7 @@ export namespace Prisma {
     templateId?: SortOrder
     cityCode?: SortOrder
     status?: SortOrder
+    eventId?: SortOrder
     isRead?: SortOrder
     sentAt?: SortOrder
     createdAt?: SortOrder
@@ -6418,6 +6446,7 @@ export namespace Prisma {
     channel: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -6434,6 +6463,7 @@ export namespace Prisma {
     channel: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -6480,6 +6510,7 @@ export namespace Prisma {
     templateId?: StringFilter<"NotificationJob"> | string
     cityCode?: StringNullableFilter<"NotificationJob"> | string | null
     status?: StringFilter<"NotificationJob"> | string
+    eventId?: StringNullableFilter<"NotificationJob"> | string | null
     isRead?: BoolFilter<"NotificationJob"> | boolean
     sentAt?: DateTimeNullableFilter<"NotificationJob"> | Date | string | null
     createdAt?: DateTimeFilter<"NotificationJob"> | Date | string
@@ -6593,6 +6624,7 @@ export namespace Prisma {
     channel: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -6610,6 +6642,7 @@ export namespace Prisma {
     templateId: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -6641,6 +6674,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6658,6 +6692,7 @@ export namespace Prisma {
     templateId?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6673,6 +6708,7 @@ export namespace Prisma {
     channel: string
     cityCode?: string | null
     status?: string
+    eventId?: string | null
     isRead?: boolean
     sentAt?: Date | string | null
     createdAt?: Date | string
@@ -6688,6 +6724,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6704,6 +6741,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6720,6 +6758,7 @@ export namespace Prisma {
     channel?: StringFieldUpdateOperationsInput | string
     cityCode?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    eventId?: NullableStringFieldUpdateOperationsInput | string | null
     isRead?: BoolFieldUpdateOperationsInput | boolean
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

@@ -1567,6 +1567,7 @@ export class MerchantController {
   }
 
   @Post("notifications/register-token")
+  @UseGuards(StaffPermissionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Register merchant web/mobile push device token" })
   async registerPushToken(
@@ -1592,6 +1593,7 @@ export class MerchantController {
   }
 
   @Post("notifications/test-push")
+  @UseGuards(StaffPermissionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Dispatch a test push notification for the merchant device" })
   async sendMerchantTestPush(
@@ -1615,6 +1617,7 @@ export class MerchantController {
   }
 
   @Patch("notifications/read-all")
+  @UseGuards(StaffPermissionGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Mark all merchant notifications as read" })
   async markNotificationsReadAll(@Headers() headers: any, @Req() req: any) {

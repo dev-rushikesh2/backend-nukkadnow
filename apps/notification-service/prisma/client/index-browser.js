@@ -140,6 +140,7 @@ exports.Prisma.NotificationJobScalarFieldEnum = {
   templateId: 'templateId',
   cityCode: 'cityCode',
   status: 'status',
+  eventId: 'eventId',
   isRead: 'isRead',
   sentAt: 'sentAt',
   createdAt: 'createdAt'

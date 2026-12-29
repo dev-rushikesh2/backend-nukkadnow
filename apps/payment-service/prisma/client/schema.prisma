@@ -21,7 +21,6 @@ model PaymentIntent {
   createdAt    DateTime @default(now())
   payment      Payment?
 
-  @@index([orderId])
   @@index([cityCode, status])
   @@map("payment_intents")
 }
@@ -32,29 +31,33 @@ model Payment {
   orderId      String
   cityCode     String        @default("IN-MH-NGP")
   amountPaise  Int
-  pspPaymentId String
+  pspPaymentId String        @unique
   pspSignature String?
   status       String        @default("CONFIRMED")
   verifiedAt   DateTime      @default(now())
-  intent       PaymentIntent @relation(fields: [intentId], references: [id], onDelete: Cascade)
+  intent       PaymentIntent @relation(fields: [intentId], references: [id], onDelete: Restrict)
   refunds      Refund[]
 
+  @@index([orderId])
   @@index([cityCode, verifiedAt])
   @@map("payments")
 }
 
 model Refund {
-  id          String   @id @default(uuid())
-  paymentId   String
-  orderId     String
-  cityCode    String   @default("IN-MH-NGP")
-  amountPaise Int
-  reason      String
-  status      String   @default("PENDING") // PENDING, PROCESSING, COMPLETED, FAILED
-  pspRefundId String?
-  createdAt   DateTime @default(now())
-  payment     Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  id             String   @id @default(uuid())
+  paymentId      String
+  orderId        String
+  cityCode       String   @default("IN-MH-NGP")
+  amountPaise    Int
+  reason         String
+  status         String   @default("PENDING") // PENDING, PROCESSING, COMPLETED, FAILED
+  pspRefundId    String?  @unique
+  idempotencyKey String?  @unique
+  createdAt      DateTime @default(now())
+  payment        Payment  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
 
+  @@index([paymentId])
+  @@index([orderId])
   @@index([cityCode, status])
   @@map("refunds")
 }
@@ -80,12 +83,13 @@ model ReconciliationRecord {
   notes               String?
   reconciledAt        DateTime @default(now())
 
+  @@index([paymentId, status])
   @@map("reconciliation_records")
 }
 
 model PayoutSettlement {
   id               String    @id @default(uuid())
-  merchantId       String    @unique
+  merchantId       String
   cityCode         String    @default("IN-MH-NGP")
   grossAmountPaise Int       @default(0)
   refundedPaise    Int       @default(0)
@@ -96,6 +100,7 @@ model PayoutSettlement {
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
+  @@index([merchantId])
   @@index([cityCode, status])
   @@map("payout_settlements")
 }

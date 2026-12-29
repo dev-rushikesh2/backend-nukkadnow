@@ -1,20 +1,26 @@
-import { IsNumber, IsOptional, IsString, IsArray, IsBoolean } from "class-validator";
+import { IsNumber, IsOptional, IsString, IsArray, IsBoolean, Min, Max } from "class-validator";
 import { Type } from "class-transformer";
 import { ApiProperty } from "@nestjs/swagger";
 
 export class NearbySearchQueryDto {
   @ApiProperty({ example: 21.1458, description: "Customer current latitude" })
   @IsNumber()
+  @Min(-90)
+  @Max(90)
   @Type(() => Number)
   latitude!: number;
 
   @ApiProperty({ example: 79.0882, description: "Customer current longitude" })
   @IsNumber()
+  @Min(-180)
+  @Max(180)
   @Type(() => Number)
   longitude!: number;
 
   @ApiProperty({ example: 5, required: false, description: "Search radius in kilometers (default: 5km)" })
   @IsNumber()
+  @Min(0.1)
+  @Max(50)
   @IsOptional()
   @Type(() => Number)
   radiusKm: number = 5;

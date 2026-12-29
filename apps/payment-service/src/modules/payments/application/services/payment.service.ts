@@ -45,7 +45,7 @@ export class PaymentService {
   /**
    * Cryptographic Webhook Handler (Signature verification + Inbox deduplication)
    */
-  async handlePspWebhook(provider: string, payload: any, signature?: string) {
+  async handlePspWebhook(provider: string, rawPayload: any, signature?: string) {
     const pspClient = this.pspFactory.getClient(provider);
 
     if (provider.toUpperCase() === "MOCK") {
@@ -53,17 +53,26 @@ export class PaymentService {
         throw new ForbiddenException("MOCK payment webhook provider is strictly disabled in production.");
       }
     } else {
-      const isValid = pspClient.verifyWebhookSignature(payload, signature || "");
+      const isValid = pspClient.verifyWebhookSignature(rawPayload, signature || "");
       if (!isValid) {
         throw new InvalidWebhookSignatureError();
       }
     }
 
-    if (!payload.paymentId) {
+    const payload = Buffer.isBuffer(rawPayload)
+      ? JSON.parse(rawPayload.toString("utf8"))
+      : typeof rawPayload === "string"
+        ? JSON.parse(rawPayload)
+        : rawPayload;
+
+    if (!payload?.paymentId) {
       throw new BadRequestException("paymentId missing in webhook payload");
     }
 
     const eventId = payload.eventId || payload.id;
+    if (!eventId || typeof eventId !== "string") {
+      throw new BadRequestException("Webhook eventId is required for idempotent processing");
+    }
     const isDuplicate = await this.paymentRepo.isWebhookProcessed(eventId);
     if (isDuplicate) {
       return { status: "duplicate_skipped" };
@@ -74,6 +83,12 @@ export class PaymentService {
     const intent = await this.paymentRepo.findIntentByOrderId(orderId);
     if (!intent) {
       throw new PaymentIntentNotFoundError(orderId);
+    }
+
+    if (typeof payload.amountPaise === "number" && payload.amountPaise !== intent.amountPaise) {
+      throw new BadRequestException(
+        `Webhook amount (${payload.amountPaise}) does not match payment intent amount (${intent.amountPaise}).`
+      );
     }
 
     intent.markSucceeded(pspPaymentId);
@@ -103,6 +118,9 @@ export class PaymentService {
   }
 
   async processRefund(dto: ProcessRefundDto) {
+    if (!Number.isInteger(dto.amountPaise) || dto.amountPaise <= 0) {
+      throw new BadRequestException("Refund amountPaise must be a positive integer.");
+    }
     const payment = await this.paymentRepo.findPaymentById(dto.paymentId);
     if (!payment) throw new PaymentNotFoundError(dto.paymentId);
 

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, Query } from "@nestjs/common";
+import { Controller, Get, Post, Body, Param, Query, Headers, ForbiddenException } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiBearerAuth } from "@nestjs/swagger";
 import { AnalyticsService } from "../../../application/services/analytics.service";
 
@@ -10,7 +10,10 @@ export class AnalyticsController {
   @Get("merchant/summary")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get live merchant daily summary by outletId query param" })
-  async getMerchantSummary(@Query("outletId") outletId?: string) {
+  async getMerchantSummary(
+    @Query("outletId") outletId?: string,
+    @Headers("x-tenant-id") tenantId?: string
+  ) {
     if (!outletId) {
       return {
         outletId: "",
@@ -21,14 +24,25 @@ export class AnalyticsController {
         avgPrepTimeMinutes: 0,
       };
     }
-    return this.analyticsService.getMerchantCockpit(outletId);
+    const cockpit: any = await this.analyticsService.getMerchantCockpit(outletId);
+    if (tenantId && cockpit?.tenantId && cockpit.tenantId !== tenantId) {
+      throw new ForbiddenException("Cross-tenant analytics access forbidden");
+    }
+    return cockpit;
   }
 
   @Get("merchant/:outletId/cockpit")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get live merchant daily revenue cockpit" })
-  async getMerchantCockpit(@Param("outletId") outletId: string) {
-    return this.analyticsService.getMerchantCockpit(outletId);
+  async getMerchantCockpit(
+    @Param("outletId") outletId: string,
+    @Headers("x-tenant-id") tenantId?: string
+  ) {
+    const cockpit: any = await this.analyticsService.getMerchantCockpit(outletId);
+    if (tenantId && cockpit?.tenantId && cockpit.tenantId !== tenantId) {
+      throw new ForbiddenException("Cross-tenant analytics access forbidden");
+    }
+    return cockpit;
   }
 
   @Get("admin/gmv")

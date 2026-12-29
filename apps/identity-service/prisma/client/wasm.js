@@ -128,6 +128,10 @@ exports.Prisma.UserScalarFieldEnum = {
   email: 'email',
   fullName: 'fullName',
   status: 'status',
+  mfaEnabled: 'mfaEnabled',
+  mfaSecretEncrypted: 'mfaSecretEncrypted',
+  mfaBackupCodes: 'mfaBackupCodes',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -151,8 +155,12 @@ exports.Prisma.SessionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   tokenHash: 'tokenHash',
+  familyId: 'familyId',
   userAgent: 'userAgent',
   ipAddress: 'ipAddress',
+  lastActivityAt: 'lastActivityAt',
+  revokedAt: 'revokedAt',
+  replacedBySessionId: 'replacedBySessionId',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt'
 };

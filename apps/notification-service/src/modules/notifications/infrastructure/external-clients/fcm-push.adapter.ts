@@ -105,12 +105,7 @@ export class FcmPushAdapter implements ChannelDispatchPort {
         };
       }
 
-      console.log("\n" + "=".repeat(70));
-      console.log(" 📲 [FCM PUSH DISPATCH - SIMULATED MODE]");
-      console.log(` Target:  ${options.token ? `Device Token [${options.token.slice(0, 15)}...]` : `Topic [${options.topic}]`}`);
-      console.log(` Title:   ${options.title}`);
-      console.log(` Body:    ${options.body}`);
-      console.log("=".repeat(70) + "\n");
+      console.log(` [FCM PUSH DISPATCH - SIMULATED] Target=${options.token ? "device_token" : options.topic}`);
 
       return {
         success: true,
@@ -134,7 +129,7 @@ export class FcmPushAdapter implements ChannelDispatchPort {
           notification: {
             sound: options.sound || "order_received",
             channelId: options.channelId || "nukkadnow_orders_high_priority",
-            visibility: "public",
+            visibility: "private",
             defaultVibrateTimings: false,
             vibrateTimingsMillis: [0, 350, 150, 450],
           },

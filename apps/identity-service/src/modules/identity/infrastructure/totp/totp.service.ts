@@ -74,7 +74,10 @@ export class TotpService {
    * based on email and a fixed server salt so Google Authenticator codes remain stable.
    */
   getDeterministicSecret(email: string): string {
-    const salt = process.env.OTP_HMAC_SECRET || "nukkadnow-totp-hmac-salt-2026-production";
+    const salt = process.env.OTP_HMAC_SECRET;
+    if (!salt || salt.length < 16) {
+      throw new Error("OTP_HMAC_SECRET is required for TOTP secret derivation");
+    }
     const hash = crypto.createHmac("sha256", salt).update(email.toLowerCase().trim()).digest();
     // Take first 20 bytes for 160-bit standard secret
     return this.base32Encode(hash.subarray(0, 20));

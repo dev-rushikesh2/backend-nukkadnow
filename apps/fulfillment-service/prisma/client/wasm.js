@@ -132,7 +132,8 @@ exports.Prisma.CapacitySlotScalarFieldEnum = {
   maxCapacity: 'maxCapacity',
   reservedCount: 'reservedCount',
   version: 'version',
-  isWalkIn: 'isWalkIn'
+  isWalkIn: 'isWalkIn',
+  isBlocked: 'isBlocked'
 };
 
 exports.Prisma.SlotReservationScalarFieldEnum = {

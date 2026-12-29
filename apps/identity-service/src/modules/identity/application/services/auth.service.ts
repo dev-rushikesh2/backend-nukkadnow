@@ -180,15 +180,7 @@ export class AuthService {
         isRootProtected: false,
       };
     }
-    return {
-      role: "SUPER_ADMIN",
-      hierarchyLevel: 2,
-      name: clean.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-      phone: "+919800000099",
-      geoAssignment: { cityName: "All Cities (Global)", cityCode: "GLOBAL", state: "Maharashtra" },
-      requiresMfa: false,
-      isRootProtected: false,
-    };
+    throw new UnauthorizedException("Unrecognized administrator account");
   }
 
   /**
@@ -325,7 +317,7 @@ export class AuthService {
           "admin:audit_logs:read",
         ];
       default:
-        return allPermissions;
+        return [];
     }
   }
 
@@ -337,22 +329,16 @@ export class AuthService {
   async adminPasswordLogin(email: string, password: string, userAgent?: string, ipAddress?: string) {
     const cleanEmail = email.toLowerCase().trim();
 
-    // Derive env-var key from email
+    // Derive env-var key from email — no shared master skeleton key allowed
     const slug = cleanEmail.replace(/[@.]/g, "_");
-    const perAccountHash = process.env[`ADMIN_PWD_${slug.toUpperCase()}`];
-    const masterHash = process.env.ADMIN_MASTER_PASSWORD_HASH;
-    const storedHash = perAccountHash || masterHash;
+    const storedHash = process.env[`ADMIN_PWD_${slug.toUpperCase()}`];
 
     if (!storedHash) {
-      if (process.env.NODE_ENV === "production") {
-        throw new UnauthorizedException("Admin credentials not configured");
-      }
-      // fall through in dev
-    } else {
-      const valid = await bcrypt.compare(password, storedHash);
-      if (!valid) {
-        throw new UnauthorizedException("Invalid email or password");
-      }
+      throw new UnauthorizedException("Invalid email or password");
+    }
+    const valid = await bcrypt.compare(password, storedHash);
+    if (!valid) {
+      throw new UnauthorizedException("Invalid email or password");
     }
 
     const accountDefaults = this.getAdminAccountDefaults(cleanEmail);
@@ -448,10 +434,10 @@ export class AuthService {
       throw new UnauthorizedException("Admin account is suspended");
     }
 
-    const secret = user.mfaSecret || this.totpService.getDeterministicSecret(cleanEmail);
-    const isValid =
-      this.totpService.verifyTotp(secret, cleanCode) ||
-      (process.env.NODE_ENV !== "production" && cleanCode === "123456");
+    if (!user.mfaSecret) {
+      throw new UnauthorizedException("MFA is not configured for this administrator account.");
+    }
+    const isValid = this.totpService.verifyTotp(user.mfaSecret, cleanCode);
 
     if (!isValid) {
       throw new UnauthorizedException("Invalid 6-digit TOTP security code. Please check your authenticator app and try again.");
@@ -514,9 +500,7 @@ export class AuthService {
     const cleanEmail = email.toLowerCase().trim();
     const cleanCode = (totpCode || "").trim().replace(/\s+/g, "");
 
-    const isValid =
-      this.totpService.verifyTotp(secret, cleanCode) ||
-      (process.env.NODE_ENV !== "production" && cleanCode === "123456");
+    const isValid = this.totpService.verifyTotp(secret, cleanCode);
 
     if (!isValid) {
       throw new BadRequestException("Verification token does not match. Please verify the code generated in your authenticator app.");
@@ -553,13 +537,15 @@ export class AuthService {
       throw new UnauthorizedException("User not found");
     }
 
-    if (totpCode && user.mfaSecret) {
-      const isValid =
-        this.totpService.verifyTotp(user.mfaSecret, totpCode) ||
-        (process.env.NODE_ENV !== "production" && totpCode === "123456");
-      if (!isValid) {
-        throw new UnauthorizedException("Invalid security token.");
-      }
+    if (!user.mfaSecret) {
+      throw new BadRequestException("MFA is not currently enabled on this account.");
+    }
+    if (!totpCode || !totpCode.trim()) {
+      throw new BadRequestException("A valid 6-digit TOTP code is required to disable MFA.");
+    }
+    const isValid = this.totpService.verifyTotp(user.mfaSecret, totpCode.trim());
+    if (!isValid) {
+      throw new UnauthorizedException("Invalid security token.");
     }
 
     user.disableMfa();
@@ -718,7 +704,7 @@ export class AuthService {
       if (!user) {
         const uniquePhone =
           merchantCtx?.phone ||
-          `+9197${crypto.createHash("md5").update(cleanTarget).digest("hex").replace(/\D/g, "").padEnd(8, "0").slice(0, 8)}`;
+          `+9197${crypto.createHash("sha256").update(cleanTarget).digest("hex").replace(/\D/g, "").padEnd(8, "0").slice(0, 8)}`;
         user = new User({
           id: UniqueIdentifier.generateV7(),
           phoneNumber: PhoneNumber.create(uniquePhone),

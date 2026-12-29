@@ -15,6 +15,7 @@ import { AuthService } from "../../../application/services/auth.service";
 import { RequestOtpDto, VerifyOtpDto, RefreshTokenDto } from "../../../application/dto/auth-requests.dto";
 import { InvalidOtpError, OtpExpiredError, MaxOtpAttemptsError, UserSuspendedError } from "../../../domain/errors/identity-errors";
 import { Request } from "express";
+import * as jwt from "jsonwebtoken";
 
 @ApiTags("Authentication")
 @Controller("api/v1/auth")
@@ -100,8 +101,23 @@ export class AuthController {
   @ApiOperation({ summary: "Admin: get current profile details and MFA status" })
   @ApiResponse({ status: 200, description: "Current operator profile" })
   async adminGetMe(@Query("email") email?: string, @Headers() headers?: any) {
-    // If email is provided in query, use it; otherwise extract from token if available
-    return this.authService.adminGetMe(email || "founder@nukkadnow.com");
+    let targetEmail = email;
+    const authHeader = headers?.authorization;
+    if (authHeader?.startsWith("Bearer ") && process.env.JWT_SECRET) {
+      try {
+        const decoded: any = jwt.verify(authHeader.substring(7), process.env.JWT_SECRET, {
+          issuer: process.env.JWT_ISSUER,
+          audience: process.env.JWT_AUDIENCE,
+        });
+        if (decoded?.email) targetEmail = decoded.email;
+      } catch {
+        throw new UnauthorizedException("Invalid or expired admin token");
+      }
+    }
+    if (!targetEmail) {
+      throw new UnauthorizedException("Admin authentication required");
+    }
+    return this.authService.adminGetMe(targetEmail);
   }
 
   @Patch("admin/me")
@@ -125,8 +141,20 @@ export class AuthController {
   @Post("logout")
   @ApiBearerAuth()
   @ApiOperation({ summary: "Revoke user sessions" })
-  async logout(@Req() req: any) {
-    const userId = req.user?.sub;
+  async logout(@Req() req: any, @Headers() headers?: any) {
+    let userId = req.user?.sub;
+    const authHeader = headers?.authorization || req.headers?.authorization;
+    if (!userId && authHeader?.startsWith("Bearer ") && process.env.JWT_SECRET) {
+      try {
+        const decoded: any = jwt.verify(authHeader.substring(7), process.env.JWT_SECRET, {
+          issuer: process.env.JWT_ISSUER,
+          audience: process.env.JWT_AUDIENCE,
+        });
+        userId = decoded?.sub;
+      } catch {
+        // Proceed cleanly without revoking if token invalid
+      }
+    }
     if (userId) {
       await this.authService.logout(userId);
     }

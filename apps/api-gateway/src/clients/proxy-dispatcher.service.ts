@@ -41,10 +41,13 @@ export class ProxyDispatcherService {
       });
 
       if (!response.ok) {
-        const errorBody = await response.json().catch(() => ({
-          message: response.statusText,
-          statusCode: response.status,
-        }));
+        const errorBody = await response.json().catch(async () => {
+          await response.body?.cancel().catch(() => {});
+          return {
+            message: response.statusText,
+            statusCode: response.status,
+          };
+        });
         throw new HttpException(
           {
             ...errorBody,
@@ -54,6 +57,11 @@ export class ProxyDispatcherService {
           },
           response.status
         );
+      }
+
+      if (response.status === 204 || response.headers.get("content-length") === "0") {
+        await response.body?.cancel().catch(() => {});
+        return undefined as T;
       }
 
       return (await response.json()) as T;

@@ -15,8 +15,11 @@ export class PspClientFactory {
     if (selected === "RAZORPAY") {
       return this.rzpAdapter;
     }
-    if ((selected === "MOCK" || selected === "MOCK_PSP") && process.env.NODE_ENV === "production") {
-      throw new Error("MOCK payment provider is forbidden in production");
+    if (
+      (selected === "MOCK" || selected === "MOCK_PSP") &&
+      (process.env.NODE_ENV === "production" || process.env.ALLOW_MOCK_PSP !== "true")
+    ) {
+      throw new Error("MOCK payment provider is disabled; configure RAZORPAY/CASHFREE or set ALLOW_MOCK_PSP=true outside production.");
     }
     return this.mockAdapter;
   }

@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body, Param, Query, Headers, NotFoundException } from "@nestjs/common";
+import { Controller, Post, Get, Body, Param, Query, Headers, NotFoundException, Req, UnauthorizedException } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
 import { PaymentService } from "../../../application/services/payment.service";
 import { CreatePaymentIntentDto, ProcessRefundDto } from "../../../application/dto/payment.dto";
@@ -147,9 +147,8 @@ export class PaymentsController {
       0
     );
     const netAmountPaise = Math.max(0, grossAmountPaise - refundedPaise);
-    const saved = await this.prisma.payoutSettlement.upsert({
-      where: { merchantId },
-      create: {
+    const saved = await this.prisma.payoutSettlement.create({
+      data: {
         id: UniqueIdentifier.generateV7(),
         merchantId,
         cityCode: payments[0]?.cityCode || "IN-MH-NGP",
@@ -160,21 +159,14 @@ export class PaymentsController {
         releasedAt: new Date(),
         releasedBy: adminId || "PLATFORM_ADMIN",
       },
-      update: {
-        grossAmountPaise,
-        refundedPaise,
-        netAmountPaise,
-        status: "RELEASED",
-        releasedAt: new Date(),
-        releasedBy: adminId || "PLATFORM_ADMIN",
-      },
     });
-    return { success: true, data: { ...saved, id: `payout-${merchantId}` } };
+    return { success: true, data: saved };
   }
 
   @Post("internal/record-order-payment")
   @ApiOperation({ summary: "Internal outbox hook: record PaymentIntent & Payment for checkout/walk-in order" })
   async recordOrderPayment(
+    @Headers("x-internal-secret") internalSecret: string | undefined,
     @Body()
     body: {
       orderId: string;
@@ -186,6 +178,10 @@ export class PaymentsController {
       paymentStatus?: string;
     }
   ) {
+    const expectedSecret = process.env.INTERNAL_SERVICE_SECRET;
+    if (!expectedSecret || !internalSecret || internalSecret !== expectedSecret) {
+      throw new UnauthorizedException("Invalid internal service secret");
+    }
     const provider = String(body.provider || "UPI").toUpperCase();
     const isPaid = String(body.paymentStatus || "").toUpperCase() === "PAID";
     const intent = await this.prisma.paymentIntent.upsert({
@@ -234,9 +230,13 @@ export class PaymentsController {
   async handleWebhook(
     @Param("provider") provider: string,
     @Body() payload: any,
-    @Headers("x-psp-signature") signature?: string
+    @Req() req: any,
+    @Headers("x-razorpay-signature") rzpSignature?: string,
+    @Headers("x-psp-signature") pspSignature?: string
   ) {
-    return this.paymentService.handlePspWebhook(provider, payload, signature);
+    const signature = rzpSignature || pspSignature;
+    const rawBody = req?.rawBody ?? payload;
+    return this.paymentService.handlePspWebhook(provider, rawBody, signature);
   }
 
   @Post("refunds")

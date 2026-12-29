@@ -47,9 +47,14 @@ export class MerchantStorageController {
     @Res() res: any
   ) {
     const file = await this.storage.readDocument(folder, fileName);
+    const safeFileName = String(file.fileName || "document").replace(/[^a-zA-Z0-9._-]/g, "_");
+    const isPublicMedia = ["products", "product-media", "banners", "categories", "home-sections"].some(
+      (p) => folder === p || folder.startsWith(`${p}_`) || folder.startsWith(`${p}-`)
+    );
     res.setHeader("Content-Type", file.mimeType);
-    res.setHeader("Content-Disposition", `inline; filename="${file.fileName}"`);
-    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.setHeader("Content-Disposition", `${isPublicMedia ? "inline" : "attachment"}; filename="${safeFileName}"`);
+    res.setHeader("Cache-Control", isPublicMedia ? "public, max-age=86400" : "private, no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
     return res.send(file.buffer);
   }
 }

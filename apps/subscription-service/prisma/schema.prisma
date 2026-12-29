@@ -33,6 +33,7 @@ model MerchantSubscription {
   invoices           Invoice[]
 
   @@index([merchantId])
+  @@index([merchantId, status])
   @@index([cityCode, status])
   @@map("merchant_subscriptions")
 }

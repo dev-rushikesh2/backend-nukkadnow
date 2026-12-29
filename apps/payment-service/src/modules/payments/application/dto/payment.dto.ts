@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsNumber, IsOptional } from "class-validator";
+import { IsString, IsNotEmpty, IsNumber, IsOptional, IsInt, IsPositive } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";
 
 export class CreatePaymentIntentDto {
@@ -34,7 +34,8 @@ export class ProcessRefundDto {
   paymentId!: string;
 
   @ApiProperty({ example: 5000, description: "Refund amount in integer paise" })
-  @IsNumber()
+  @IsInt()
+  @IsPositive()
   amountPaise!: number;
 
   @ApiProperty({ example: "Item out of stock during fulfillment" })

@@ -4,6 +4,7 @@ import {
   ExecutionContext,
   SetMetadata,
   ForbiddenException,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
@@ -43,6 +44,7 @@ export interface ActorContext {
 export class StaffPermissionGuard implements CanActivate {
   private readonly merchantServiceUrl = process.env.MERCHANT_SERVICE_URL as string;
   private readonly jwtSecret = process.env.JWT_SECRET as string;
+  private readonly staffShiftJwtSecret = (process.env.STAFF_SHIFT_JWT_SECRET || process.env.JWT_SECRET) as string;
 
   constructor(
     private readonly reflector: Reflector,
@@ -97,7 +99,7 @@ export class StaffPermissionGuard implements CanActivate {
     // Staff PIN shift token mode — verify cryptographically and cross-check live roster
     let decodedShift: any;
     try {
-      decodedShift = jwt.verify(shiftToken, this.jwtSecret, {
+      decodedShift = jwt.verify(shiftToken, this.staffShiftJwtSecret, {
         issuer: process.env.JWT_ISSUER,
         audience: process.env.JWT_AUDIENCE,
       });
@@ -124,14 +126,8 @@ export class StaffPermissionGuard implements CanActivate {
         liveMember = roster.find((m) => m.id === decodedShift.staffId);
       }
     } catch {
-      // Fallback to signed token claims only if roster service briefly unreachable
-      liveMember = {
-        id: decodedShift.staffId,
-        name: decodedShift.name,
-        role: decodedShift.role,
-        isActive: true,
-        permissions: Array.isArray(decodedShift.permissions) ? decodedShift.permissions : [],
-      };
+      // Fail closed so revoked/suspended staff cannot retain access during service outage
+      throw new ServiceUnavailableException("Unable to verify staff shift status. Please retry.");
     }
 
     if (!liveMember || liveMember.isActive === false) {

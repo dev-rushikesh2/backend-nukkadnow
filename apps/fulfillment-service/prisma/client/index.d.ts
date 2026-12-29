@@ -1338,6 +1338,7 @@ export namespace Prisma {
     reservedCount: number | null
     version: number | null
     isWalkIn: boolean | null
+    isBlocked: boolean | null
   }
 
   export type CapacitySlotMaxAggregateOutputType = {
@@ -1351,6 +1352,7 @@ export namespace Prisma {
     reservedCount: number | null
     version: number | null
     isWalkIn: boolean | null
+    isBlocked: boolean | null
   }
 
   export type CapacitySlotCountAggregateOutputType = {
@@ -1364,6 +1366,7 @@ export namespace Prisma {
     reservedCount: number
     version: number
     isWalkIn: number
+    isBlocked: number
     _all: number
   }
 
@@ -1391,6 +1394,7 @@ export namespace Prisma {
     reservedCount?: true
     version?: true
     isWalkIn?: true
+    isBlocked?: true
   }
 
   export type CapacitySlotMaxAggregateInputType = {
@@ -1404,6 +1408,7 @@ export namespace Prisma {
     reservedCount?: true
     version?: true
     isWalkIn?: true
+    isBlocked?: true
   }
 
   export type CapacitySlotCountAggregateInputType = {
@@ -1417,6 +1422,7 @@ export namespace Prisma {
     reservedCount?: true
     version?: true
     isWalkIn?: true
+    isBlocked?: true
     _all?: true
   }
 
@@ -1517,6 +1523,7 @@ export namespace Prisma {
     reservedCount: number
     version: number
     isWalkIn: boolean
+    isBlocked: boolean
     _count: CapacitySlotCountAggregateOutputType | null
     _avg: CapacitySlotAvgAggregateOutputType | null
     _sum: CapacitySlotSumAggregateOutputType | null
@@ -1549,6 +1556,7 @@ export namespace Prisma {
     reservedCount?: boolean
     version?: boolean
     isWalkIn?: boolean
+    isBlocked?: boolean
     reservations?: boolean | CapacitySlot$reservationsArgs<ExtArgs>
     _count?: boolean | CapacitySlotCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["capacitySlot"]>
@@ -1564,6 +1572,7 @@ export namespace Prisma {
     reservedCount?: boolean
     version?: boolean
     isWalkIn?: boolean
+    isBlocked?: boolean
   }, ExtArgs["result"]["capacitySlot"]>
 
   export type CapacitySlotSelectScalar = {
@@ -1577,6 +1586,7 @@ export namespace Prisma {
     reservedCount?: boolean
     version?: boolean
     isWalkIn?: boolean
+    isBlocked?: boolean
   }
 
   export type CapacitySlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1601,6 +1611,7 @@ export namespace Prisma {
       reservedCount: number
       version: number
       isWalkIn: boolean
+      isBlocked: boolean
     }, ExtArgs["result"]["capacitySlot"]>
     composites: {}
   }
@@ -2005,6 +2016,7 @@ export namespace Prisma {
     readonly reservedCount: FieldRef<"CapacitySlot", 'Int'>
     readonly version: FieldRef<"CapacitySlot", 'Int'>
     readonly isWalkIn: FieldRef<"CapacitySlot", 'Boolean'>
+    readonly isBlocked: FieldRef<"CapacitySlot", 'Boolean'>
   }
     
 
@@ -6978,7 +6990,8 @@ export namespace Prisma {
     maxCapacity: 'maxCapacity',
     reservedCount: 'reservedCount',
     version: 'version',
-    isWalkIn: 'isWalkIn'
+    isWalkIn: 'isWalkIn',
+    isBlocked: 'isBlocked'
   };
 
   export type CapacitySlotScalarFieldEnum = (typeof CapacitySlotScalarFieldEnum)[keyof typeof CapacitySlotScalarFieldEnum]
@@ -7155,6 +7168,7 @@ export namespace Prisma {
     reservedCount?: IntFilter<"CapacitySlot"> | number
     version?: IntFilter<"CapacitySlot"> | number
     isWalkIn?: BoolFilter<"CapacitySlot"> | boolean
+    isBlocked?: BoolFilter<"CapacitySlot"> | boolean
     reservations?: SlotReservationListRelationFilter
   }
 
@@ -7169,6 +7183,7 @@ export namespace Prisma {
     reservedCount?: SortOrder
     version?: SortOrder
     isWalkIn?: SortOrder
+    isBlocked?: SortOrder
     reservations?: SlotReservationOrderByRelationAggregateInput
   }
 
@@ -7187,6 +7202,7 @@ export namespace Prisma {
     reservedCount?: IntFilter<"CapacitySlot"> | number
     version?: IntFilter<"CapacitySlot"> | number
     isWalkIn?: BoolFilter<"CapacitySlot"> | boolean
+    isBlocked?: BoolFilter<"CapacitySlot"> | boolean
     reservations?: SlotReservationListRelationFilter
   }, "id" | "outletId_slotDate_startTime">
 
@@ -7201,6 +7217,7 @@ export namespace Prisma {
     reservedCount?: SortOrder
     version?: SortOrder
     isWalkIn?: SortOrder
+    isBlocked?: SortOrder
     _count?: CapacitySlotCountOrderByAggregateInput
     _avg?: CapacitySlotAvgOrderByAggregateInput
     _max?: CapacitySlotMaxOrderByAggregateInput
@@ -7222,6 +7239,7 @@ export namespace Prisma {
     reservedCount?: IntWithAggregatesFilter<"CapacitySlot"> | number
     version?: IntWithAggregatesFilter<"CapacitySlot"> | number
     isWalkIn?: BoolWithAggregatesFilter<"CapacitySlot"> | boolean
+    isBlocked?: BoolWithAggregatesFilter<"CapacitySlot"> | boolean
   }
 
   export type SlotReservationWhereInput = {
@@ -7538,6 +7556,7 @@ export namespace Prisma {
     reservedCount?: number
     version?: number
     isWalkIn?: boolean
+    isBlocked?: boolean
     reservations?: SlotReservationCreateNestedManyWithoutSlotInput
   }
 
@@ -7552,6 +7571,7 @@ export namespace Prisma {
     reservedCount?: number
     version?: number
     isWalkIn?: boolean
+    isBlocked?: boolean
     reservations?: SlotReservationUncheckedCreateNestedManyWithoutSlotInput
   }
 
@@ -7566,6 +7586,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
     reservations?: SlotReservationUpdateManyWithoutSlotNestedInput
   }
 
@@ -7580,6 +7601,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
     reservations?: SlotReservationUncheckedUpdateManyWithoutSlotNestedInput
   }
 
@@ -7594,6 +7616,7 @@ export namespace Prisma {
     reservedCount?: number
     version?: number
     isWalkIn?: boolean
+    isBlocked?: boolean
   }
 
   export type CapacitySlotUpdateManyMutationInput = {
@@ -7607,6 +7630,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CapacitySlotUncheckedUpdateManyInput = {
@@ -7620,6 +7644,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type SlotReservationCreateInput = {
@@ -8028,6 +8053,7 @@ export namespace Prisma {
     reservedCount?: SortOrder
     version?: SortOrder
     isWalkIn?: SortOrder
+    isBlocked?: SortOrder
   }
 
   export type CapacitySlotAvgOrderByAggregateInput = {
@@ -8047,6 +8073,7 @@ export namespace Prisma {
     reservedCount?: SortOrder
     version?: SortOrder
     isWalkIn?: SortOrder
+    isBlocked?: SortOrder
   }
 
   export type CapacitySlotMinOrderByAggregateInput = {
@@ -8060,6 +8087,7 @@ export namespace Prisma {
     reservedCount?: SortOrder
     version?: SortOrder
     isWalkIn?: SortOrder
+    isBlocked?: SortOrder
   }
 
   export type CapacitySlotSumOrderByAggregateInput = {
@@ -8616,6 +8644,7 @@ export namespace Prisma {
     reservedCount?: number
     version?: number
     isWalkIn?: boolean
+    isBlocked?: boolean
   }
 
   export type CapacitySlotUncheckedCreateWithoutReservationsInput = {
@@ -8629,6 +8658,7 @@ export namespace Prisma {
     reservedCount?: number
     version?: number
     isWalkIn?: boolean
+    isBlocked?: boolean
   }
 
   export type CapacitySlotCreateOrConnectWithoutReservationsInput = {
@@ -8658,6 +8688,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CapacitySlotUncheckedUpdateWithoutReservationsInput = {
@@ -8671,6 +8702,7 @@ export namespace Prisma {
     reservedCount?: IntFieldUpdateOperationsInput | number
     version?: IntFieldUpdateOperationsInput | number
     isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    isBlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type SlotReservationCreateManySlotInput = {

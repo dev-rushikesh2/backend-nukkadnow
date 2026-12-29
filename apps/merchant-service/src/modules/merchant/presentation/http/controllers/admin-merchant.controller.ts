@@ -196,7 +196,9 @@ export class AdminMerchantController {
         })),
         bankPennyDrop: reg.bankAccountNumber
           ? {
-              accountNumberMasked: reg.bankAccountNumber,
+              accountNumberMasked: reg.bankAccountNumber.length > 4
+                ? `XXXXXX${reg.bankAccountNumber.slice(-4)}`
+                : "XXXXXX",
               ifscCode: reg.bankIfscCode || "",
               bankName: reg.bankName || "Bank",
               beneficiaryNameMatch: (reg.bankAccountHolder || reg.ownerName || "").toUpperCase(),

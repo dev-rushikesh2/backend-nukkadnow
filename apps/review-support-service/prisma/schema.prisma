@@ -28,6 +28,7 @@ model Review {
   @@index([productId])
   @@index([customerId])
   @@index([cityCode, isModerated])
+  @@index([outletId, isModerated, createdAt])
   @@map("reviews")
 }
 
@@ -47,6 +48,7 @@ model SupportTicket {
   @@index([customerId])
   @@index([cityCode, status])
   @@index([cityCode, priority])
+  @@index([status, priority, createdAt])
   @@map("support_tickets")
 }
 
@@ -59,5 +61,6 @@ model TicketMessage {
   createdAt  DateTime      @default(now())
   ticket     SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
 
+  @@index([ticketId, createdAt])
   @@map("ticket_messages")
 }

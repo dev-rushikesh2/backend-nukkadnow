@@ -130,6 +130,10 @@ export class OrderService {
         const existing = await this.orderRepo.findByIdempotencyKey(idempotencyKey);
         if (existing) return this.formatOrderResponse(existing);
       }
+      // Release reserved stock on non-duplicate save failure
+      for (const rev of reservedItems) {
+        await this.catalogClient.releaseStock(rev.variantId, rev.quantity, orderId).catch(() => {});
+      }
       throw err;
     }
     // Cart is preserved until payment confirmation

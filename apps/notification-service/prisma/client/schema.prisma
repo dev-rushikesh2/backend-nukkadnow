@@ -29,6 +29,7 @@ model NotificationJob {
   templateId String
   cityCode   String?              @default("GLOBAL") // Municipal target or GLOBAL
   status     String               @default("PENDING")
+  eventId    String?              @unique
   isRead     Boolean              @default(false)
   sentAt     DateTime?
   createdAt  DateTime             @default(now())
@@ -37,6 +38,7 @@ model NotificationJob {
 
   @@index([cityCode, status])
   @@index([userId, createdAt])
+  @@index([userId, role, isRead, createdAt])
   @@map("notification_jobs")
 }
 

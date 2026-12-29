@@ -6,7 +6,8 @@ import { StructuredLogger } from "@nukkadnow/observability";
 
 async function bootstrap() {
   const logger = new StructuredLogger("payment-service");
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
+  app.enableShutdownHooks();
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -16,7 +17,9 @@ async function bootstrap() {
     })
   );
 
-  setupOpenApi(app);
+  if (process.env.NODE_ENV !== "production") {
+    setupOpenApi(app);
+  }
 
   const port = process.env.PORT || 4007;
   await app.listen(port);

@@ -187,6 +187,15 @@ export class PosOpsController {
     }
 
     const result = await this.prisma.$transaction(async (tx) => {
+      if (rawType === "UDHAAR" && existing.creditLimitPaise && existing.creditLimitPaise > 0) {
+        const fresh = await tx.customerLedger.findUnique({ where: { id: existing.id } });
+        const projected = (fresh?.balancePaise ?? existing.balancePaise) + amountPaise;
+        if (projected > existing.creditLimitPaise) {
+          throw new BadRequestException(
+            `Credit limit exceeded. Limit: ${existing.creditLimitPaise} paise, Projected balance: ${projected} paise.`
+          );
+        }
+      }
       const entry = await tx.ledgerEntry.create({
         data: {
           ledgerId: existing.id,
@@ -234,15 +243,21 @@ export class PosOpsController {
 
     const reverseDelta = entry.type === "UDHAAR" ? -entry.amountPaise : entry.amountPaise;
     const result = await this.prisma.$transaction(async (tx) => {
-      const updatedEntry = await tx.ledgerEntry.update({
-        where: { id: entry.id },
+      const claim = await tx.ledgerEntry.updateMany({
+        where: { id: entry.id, voided: false },
         data: { voided: true, voidReason: reason, voidedAt: new Date() },
       });
+      if (claim.count === 0) {
+        const currentEntry = await tx.ledgerEntry.findUnique({ where: { id: entry.id } });
+        const currentCustomer = await tx.customerLedger.findUnique({ where: { id: customerId } });
+        return { entry: currentEntry, customer: currentCustomer, alreadyVoided: true };
+      }
+      const updatedEntry = await tx.ledgerEntry.findUnique({ where: { id: entry.id } });
       const updatedCustomer = await tx.customerLedger.update({
         where: { id: customerId },
         data: { balancePaise: { increment: reverseDelta } },
       });
-      return { entry: updatedEntry, customer: updatedCustomer };
+      return { entry: updatedEntry, customer: updatedCustomer, alreadyVoided: false };
     });
 
     return { success: true, data: result };
@@ -325,9 +340,22 @@ export class PosOpsController {
     };
 
     const existingId = body?.id && !String(body.id).startsWith("SHF-") ? String(body.id) : undefined;
-    const saved = existingId
-      ? await this.prisma.posShift.upsert({ where: { id: existingId }, create: { id: existingId, ...data }, update: data })
-      : await this.prisma.posShift.create({ data });
+    let saved: any;
+    if (existingId) {
+      const existingShift = await this.prisma.posShift.findFirst({
+        where: { id: existingId, tenantId, outletId },
+      });
+      if (existingShift) {
+        if (existingShift.status === "CLOSED") {
+          throw new BadRequestException("Cannot modify or reopen a CLOSED POS shift Z-Report.");
+        }
+        saved = await this.prisma.posShift.update({ where: { id: existingShift.id }, data });
+      } else {
+        saved = await this.prisma.posShift.create({ data: { id: existingId, ...data } });
+      }
+    } else {
+      saved = await this.prisma.posShift.create({ data });
+    }
 
     return { success: true, data: saved };
   }

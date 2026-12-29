@@ -35,7 +35,7 @@ export class PartnerRegistrationService {
     const yyyy = now.getFullYear();
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     const dd = String(now.getDate()).padStart(2, "0");
-    const randomSuffix = crypto.randomInt(1000, 10000);
+    const randomSuffix = crypto.randomBytes(4).toString("hex").toUpperCase();
     return `NN-MR-${yyyy}${mm}${dd}-${randomSuffix}`;
   }
 

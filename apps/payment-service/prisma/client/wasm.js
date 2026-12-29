@@ -156,6 +156,7 @@ exports.Prisma.RefundScalarFieldEnum = {
   reason: 'reason',
   status: 'status',
   pspRefundId: 'pspRefundId',
+  idempotencyKey: 'idempotencyKey',
   createdAt: 'createdAt'
 };
 

@@ -12,9 +12,13 @@ model User {
   id           String            @id @default(uuid())
   phoneNumber  String            @unique
   email        String?           @unique
-  fullName     String?
-  status       String            @default("ACTIVE")
-  createdAt    DateTime          @default(now())
+  fullName            String?
+  status              String            @default("ACTIVE")
+  mfaEnabled          Boolean           @default(false)
+  mfaSecretEncrypted  String?
+  mfaBackupCodes      String[]          @default([])
+  deletedAt           DateTime?
+  createdAt           DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
   sessions     Session[]
   memberships  Membership[]
@@ -46,14 +50,20 @@ model CustomerAddress {
 model Session {
   id           String   @id @default(uuid())
   userId       String
-  tokenHash    String
-  userAgent    String?
-  ipAddress    String?
-  expiresAt    DateTime
-  createdAt    DateTime @default(now())
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash           String    @unique
+  familyId            String?
+  userAgent           String?
+  ipAddress           String?
+  lastActivityAt      DateTime  @default(now())
+  revokedAt           DateTime?
+  replacedBySessionId String?
+  expiresAt           DateTime
+  createdAt           DateTime  @default(now())
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([expiresAt])
+  @@index([familyId])
   @@map("sessions")
 }
 
@@ -105,6 +115,7 @@ model AdminUser {
   auditLogs           AdminAuditLog[]
   piiAccessLogs       PiiAccessAuditLog[]
 
+  @@index([email, status])
   @@map("admin_users")
 }
 

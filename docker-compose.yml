@@ -46,6 +46,9 @@ services:
       - "traefik.http.routers.commerce-api-websecure.tls.certresolver=letsencrypt"
       - "traefik.http.routers.commerce-api-web.rule=Host(`api.nukkadnow.rushi.cloud`)"
       - "traefik.http.routers.commerce-api-web.entrypoints=web"
+      - "traefik.http.routers.commerce-api-web.middlewares=commerce-api-https-redirect"
+      - "traefik.http.middlewares.commerce-api-https-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.commerce-api-https-redirect.redirectscheme.permanent=true"
       - "traefik.http.services.commerce-api.loadbalancer.server.port=4000"
     depends_on:
       - identity-service
@@ -457,12 +460,18 @@ services:
     image: redis:7.2-alpine
     container_name: commerce-redis
     restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "volatile-lru"]
     volumes:
       - commerce-redisdata:/data
     networks:
       - commerce-internal
     expose:
       - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # ==============================================================================
   # 15. Infrastructure: RabbitMQ 3.13
@@ -481,6 +490,11 @@ services:
     expose:
       - "5672"
       - "15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
 
 # ==============================================================================
 # Persistent Volumes

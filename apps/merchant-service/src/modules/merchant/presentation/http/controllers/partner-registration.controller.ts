@@ -185,7 +185,9 @@ export class PartnerRegistrationController {
     const callerTenantId = req?.headers?.["x-tenant-id"];
     const isSystemAdmin = callerTenantId === "system-admin-tenant";
     const callerRoles: string[] = req?.user?.roles || [];
-    const isInternal = req?.headers?.["x-internal-secret"] === process.env.INTERNAL_SERVICE_SECRET;
+    const expectedSecret = process.env.INTERNAL_SERVICE_SECRET;
+    const suppliedSecret = req?.headers?.["x-internal-secret"];
+    const isInternal = Boolean(expectedSecret && suppliedSecret && suppliedSecret === expectedSecret);
     const isAdmin = isSystemAdmin || callerRoles.includes("PLATFORM_ADMIN") || callerRoles.includes("SUPER_ADMIN") || callerRoles.includes("VERIFICATION_STAFF");
 
     if (!isAdmin && !isInternal && process.env.NODE_ENV === "production") {

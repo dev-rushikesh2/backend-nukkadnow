@@ -19,6 +19,7 @@ model CapacitySlot {
   reservedCount  Int               @default(0)
   version        Int               @default(1) // Optimistic concurrency lock
   isWalkIn       Boolean           @default(false)
+  isBlocked      Boolean           @default(false)
   reservations   SlotReservation[]
 
   @@unique([outletId, slotDate, startTime])
@@ -35,7 +36,7 @@ model SlotReservation {
   createdAt DateTime     @default(now())
   slot      CapacitySlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
 
-  @@index([expiresAt])
+  @@index([status, expiresAt])
   @@map("slot_reservations")
 }
 

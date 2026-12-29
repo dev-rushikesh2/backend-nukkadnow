@@ -70,7 +70,7 @@ export class SupportService {
       customerName: r.customerName || "Verified Buyer",
       rating: r.rating,
       comment: r.comment || "",
-      verifiedBuyer: true,
+      verifiedBuyer: Boolean(r.orderId && r.customerId),
       createdAt: r.createdAt,
     };
   }

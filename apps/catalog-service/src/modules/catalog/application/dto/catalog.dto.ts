@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsNumber, IsBoolean, IsArray, ValidateNested, IsOptional, IsIn } from "class-validator";
+import { IsString, IsNotEmpty, IsNumber, IsBoolean, IsArray, ValidateNested, IsOptional, IsIn, IsInt, Min, Matches } from "class-validator";
 import { Type } from "class-transformer";
 import { ApiProperty } from "@nestjs/swagger";
 
@@ -75,6 +75,7 @@ export class CreateProductDto {
 
   @ApiProperty({ example: "https://api.nukkadnow.rushi.cloud/api/v1/storage/merchant-docs/...", required: false })
   @IsString()
+  @Matches(/^(https?:\/\/|\/api\/v1\/)/i, { message: "imageUrl must use http(s):// or a relative /api/v1/ path" })
   @IsOptional()
   imageUrl?: string;
 
@@ -181,7 +182,8 @@ export class ReserveStockDto {
   variantId!: string;
 
   @ApiProperty({ example: 2, description: "Quantity to reserve for checkout" })
-  @IsNumber()
+  @IsInt()
+  @Min(1)
   quantity!: number;
 
   @ApiProperty({ example: "order_uuid_here" })
@@ -363,6 +365,7 @@ export class CreateMasterProductTemplateDto {
   emoji?: string;
 
   @IsString()
+  @Matches(/^(https?:\/\/|\/api\/v1\/)/i, { message: "imageUrl must use http(s):// or a relative /api/v1/ path" })
   @IsOptional()
   imageUrl?: string;
 

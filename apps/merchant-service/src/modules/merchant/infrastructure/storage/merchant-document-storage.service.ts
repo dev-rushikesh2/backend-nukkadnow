@@ -157,17 +157,6 @@ export class MerchantDocumentStorageService {
     if (buffer.length >= 4 && buffer.subarray(0, 4).toString("ascii") === "%PDF") {
       return { ext: "pdf", mimeType: "application/pdf" };
     }
-
-    const lower = String(fileName || "").toLowerCase();
-    if (lower.endsWith(".pdf") || hintMime === "application/pdf") {
-      return { ext: "pdf", mimeType: "application/pdf" };
-    }
-    if (lower.endsWith(".png") || hintMime === "image/png") {
-      return { ext: "png", mimeType: "image/png" };
-    }
-    if (lower.endsWith(".webp") || hintMime === "image/webp") {
-      return { ext: "webp", mimeType: "image/webp" };
-    }
-    return { ext: "jpg", mimeType: "image/jpeg" };
+    throw new BadRequestException("Unsupported file format. Only valid JPEG, PNG, WEBP, or PDF files are accepted.");
   }
 }

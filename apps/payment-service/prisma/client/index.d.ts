@@ -3408,6 +3408,7 @@ export namespace Prisma {
     reason: string | null
     status: string | null
     pspRefundId: string | null
+    idempotencyKey: string | null
     createdAt: Date | null
   }
 
@@ -3420,6 +3421,7 @@ export namespace Prisma {
     reason: string | null
     status: string | null
     pspRefundId: string | null
+    idempotencyKey: string | null
     createdAt: Date | null
   }
 
@@ -3432,6 +3434,7 @@ export namespace Prisma {
     reason: number
     status: number
     pspRefundId: number
+    idempotencyKey: number
     createdAt: number
     _all: number
   }
@@ -3454,6 +3457,7 @@ export namespace Prisma {
     reason?: true
     status?: true
     pspRefundId?: true
+    idempotencyKey?: true
     createdAt?: true
   }
 
@@ -3466,6 +3470,7 @@ export namespace Prisma {
     reason?: true
     status?: true
     pspRefundId?: true
+    idempotencyKey?: true
     createdAt?: true
   }
 
@@ -3478,6 +3483,7 @@ export namespace Prisma {
     reason?: true
     status?: true
     pspRefundId?: true
+    idempotencyKey?: true
     createdAt?: true
     _all?: true
   }
@@ -3577,6 +3583,7 @@ export namespace Prisma {
     reason: string
     status: string
     pspRefundId: string | null
+    idempotencyKey: string | null
     createdAt: Date
     _count: RefundCountAggregateOutputType | null
     _avg: RefundAvgAggregateOutputType | null
@@ -3608,6 +3615,7 @@ export namespace Prisma {
     reason?: boolean
     status?: boolean
     pspRefundId?: boolean
+    idempotencyKey?: boolean
     createdAt?: boolean
     payment?: boolean | PaymentDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["refund"]>
@@ -3621,6 +3629,7 @@ export namespace Prisma {
     reason?: boolean
     status?: boolean
     pspRefundId?: boolean
+    idempotencyKey?: boolean
     createdAt?: boolean
     payment?: boolean | PaymentDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["refund"]>
@@ -3634,6 +3643,7 @@ export namespace Prisma {
     reason?: boolean
     status?: boolean
     pspRefundId?: boolean
+    idempotencyKey?: boolean
     createdAt?: boolean
   }
 
@@ -3658,6 +3668,7 @@ export namespace Prisma {
       reason: string
       status: string
       pspRefundId: string | null
+      idempotencyKey: string | null
       createdAt: Date
     }, ExtArgs["result"]["refund"]>
     composites: {}
@@ -4061,6 +4072,7 @@ export namespace Prisma {
     readonly reason: FieldRef<"Refund", 'String'>
     readonly status: FieldRef<"Refund", 'String'>
     readonly pspRefundId: FieldRef<"Refund", 'String'>
+    readonly idempotencyKey: FieldRef<"Refund", 'String'>
     readonly createdAt: FieldRef<"Refund", 'DateTime'>
   }
     
@@ -7278,6 +7290,7 @@ export namespace Prisma {
     reason: 'reason',
     status: 'status',
     pspRefundId: 'pspRefundId',
+    idempotencyKey: 'idempotencyKey',
     createdAt: 'createdAt'
   };
 
@@ -7561,19 +7574,19 @@ export namespace Prisma {
   export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     intentId?: string
+    pspPaymentId?: string
     AND?: PaymentWhereInput | PaymentWhereInput[]
     OR?: PaymentWhereInput[]
     NOT?: PaymentWhereInput | PaymentWhereInput[]
     orderId?: StringFilter<"Payment"> | string
     cityCode?: StringFilter<"Payment"> | string
     amountPaise?: IntFilter<"Payment"> | number
-    pspPaymentId?: StringFilter<"Payment"> | string
     pspSignature?: StringNullableFilter<"Payment"> | string | null
     status?: StringFilter<"Payment"> | string
     verifiedAt?: DateTimeFilter<"Payment"> | Date | string
     intent?: XOR<PaymentIntentRelationFilter, PaymentIntentWhereInput>
     refunds?: RefundListRelationFilter
-  }, "id" | "intentId">
+  }, "id" | "intentId" | "pspPaymentId">
 
   export type PaymentOrderByWithAggregationInput = {
     id?: SortOrder
@@ -7619,6 +7632,7 @@ export namespace Prisma {
     reason?: StringFilter<"Refund"> | string
     status?: StringFilter<"Refund"> | string
     pspRefundId?: StringNullableFilter<"Refund"> | string | null
+    idempotencyKey?: StringNullableFilter<"Refund"> | string | null
     createdAt?: DateTimeFilter<"Refund"> | Date | string
     payment?: XOR<PaymentRelationFilter, PaymentWhereInput>
   }
@@ -7632,12 +7646,15 @@ export namespace Prisma {
     reason?: SortOrder
     status?: SortOrder
     pspRefundId?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     payment?: PaymentOrderByWithRelationInput
   }
 
   export type RefundWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    pspRefundId?: string
+    idempotencyKey?: string
     AND?: RefundWhereInput | RefundWhereInput[]
     OR?: RefundWhereInput[]
     NOT?: RefundWhereInput | RefundWhereInput[]
@@ -7647,10 +7664,9 @@ export namespace Prisma {
     amountPaise?: IntFilter<"Refund"> | number
     reason?: StringFilter<"Refund"> | string
     status?: StringFilter<"Refund"> | string
-    pspRefundId?: StringNullableFilter<"Refund"> | string | null
     createdAt?: DateTimeFilter<"Refund"> | Date | string
     payment?: XOR<PaymentRelationFilter, PaymentWhereInput>
-  }, "id">
+  }, "id" | "pspRefundId" | "idempotencyKey">
 
   export type RefundOrderByWithAggregationInput = {
     id?: SortOrder
@@ -7661,6 +7677,7 @@ export namespace Prisma {
     reason?: SortOrder
     status?: SortOrder
     pspRefundId?: SortOrderInput | SortOrder
+    idempotencyKey?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: RefundCountOrderByAggregateInput
     _avg?: RefundAvgOrderByAggregateInput
@@ -7681,6 +7698,7 @@ export namespace Prisma {
     reason?: StringWithAggregatesFilter<"Refund"> | string
     status?: StringWithAggregatesFilter<"Refund"> | string
     pspRefundId?: StringNullableWithAggregatesFilter<"Refund"> | string | null
+    idempotencyKey?: StringNullableWithAggregatesFilter<"Refund"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Refund"> | Date | string
   }
 
@@ -7843,10 +7861,10 @@ export namespace Prisma {
 
   export type PayoutSettlementWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    merchantId?: string
     AND?: PayoutSettlementWhereInput | PayoutSettlementWhereInput[]
     OR?: PayoutSettlementWhereInput[]
     NOT?: PayoutSettlementWhereInput | PayoutSettlementWhereInput[]
+    merchantId?: StringFilter<"PayoutSettlement"> | string
     cityCode?: StringFilter<"PayoutSettlement"> | string
     grossAmountPaise?: IntFilter<"PayoutSettlement"> | number
     refundedPaise?: IntFilter<"PayoutSettlement"> | number
@@ -7856,7 +7874,7 @@ export namespace Prisma {
     releasedBy?: StringNullableFilter<"PayoutSettlement"> | string | null
     createdAt?: DateTimeFilter<"PayoutSettlement"> | Date | string
     updatedAt?: DateTimeFilter<"PayoutSettlement"> | Date | string
-  }, "id" | "merchantId">
+  }, "id">
 
   export type PayoutSettlementOrderByWithAggregationInput = {
     id?: SortOrder
@@ -8084,6 +8102,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
     payment: PaymentCreateNestedOneWithoutRefundsInput
   }
@@ -8097,6 +8116,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
   }
 
@@ -8108,6 +8128,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payment?: PaymentUpdateOneRequiredWithoutRefundsNestedInput
   }
@@ -8121,6 +8142,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8133,6 +8155,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
   }
 
@@ -8144,6 +8167,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8156,6 +8180,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8645,6 +8670,7 @@ export namespace Prisma {
     reason?: SortOrder
     status?: SortOrder
     pspRefundId?: SortOrder
+    idempotencyKey?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -8661,6 +8687,7 @@ export namespace Prisma {
     reason?: SortOrder
     status?: SortOrder
     pspRefundId?: SortOrder
+    idempotencyKey?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -8673,6 +8700,7 @@ export namespace Prisma {
     reason?: SortOrder
     status?: SortOrder
     pspRefundId?: SortOrder
+    idempotencyKey?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -9316,6 +9344,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
   }
 
@@ -9327,6 +9356,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
   }
 
@@ -9405,6 +9435,7 @@ export namespace Prisma {
     reason?: StringFilter<"Refund"> | string
     status?: StringFilter<"Refund"> | string
     pspRefundId?: StringNullableFilter<"Refund"> | string | null
+    idempotencyKey?: StringNullableFilter<"Refund"> | string | null
     createdAt?: DateTimeFilter<"Refund"> | Date | string
   }
 
@@ -9480,6 +9511,7 @@ export namespace Prisma {
     reason: string
     status?: string
     pspRefundId?: string | null
+    idempotencyKey?: string | null
     createdAt?: Date | string
   }
 
@@ -9491,6 +9523,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9502,6 +9535,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9513,6 +9547,7 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
     pspRefundId?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotencyKey?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

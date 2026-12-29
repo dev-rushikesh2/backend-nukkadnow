@@ -738,7 +738,8 @@ export class MerchantController {
   @ApiOperation({ summary: "List tenant-isolated staff roster and owner entry" })
   async getStaffAccess(@Param("id") id: string, @Headers("x-tenant-id") headerTenantId: string, @Req() req: any) {
     const ctx = await this.loadStaffContext(id, headerTenantId, req);
-    return [this.buildOwnerStaff(ctx.merchant, ctx.outlet, ctx.ownerMeta), ...ctx.roster];
+    const all = [this.buildOwnerStaff(ctx.merchant, ctx.outlet, ctx.ownerMeta), ...ctx.roster];
+    return all.map(({ pin: _pin, ...rest }: any) => rest);
   }
 
   @Post(":id/staff-access")

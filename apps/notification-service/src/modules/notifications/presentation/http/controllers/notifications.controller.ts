@@ -98,7 +98,14 @@ export class NotificationsController {
         })
         .catch((err: any) => ({ success: false, provider: "FIREBASE_FCM", error: err?.message }));
       lastProvider = res?.provider || lastProvider;
-      if (res?.success) sent++;
+      if (res?.success) {
+        sent++;
+      } else if (
+        typeof res?.error === "string" &&
+        (res.error.includes("registration-token-not-registered") || res.error.includes("invalid-registration-token"))
+      ) {
+        await this.prisma.pushDeviceToken.delete({ where: { token } }).catch(() => {});
+      }
     }
 
     return { attempted: tokensSet.size, sent, provider: lastProvider };
@@ -277,7 +284,10 @@ export class NotificationsController {
   @ApiOperation({ summary: "Fetch notification feed for a user or merchant" })
   async getFeed(@Query("userId") userId?: string, @Query("role") role?: string, @Query("cityCode") cityCode?: string) {
     const targetRole = String(role || "CUSTOMER").toUpperCase();
-    const orFilters: any[] = [{ role: "ALL" }, { role: targetRole }];
+    const orFilters: any[] = [
+      { userId: null, role: "ALL" },
+      { userId: null, role: targetRole },
+    ];
     if (userId) orFilters.push({ userId });
 
     const jobs = await this.prisma.notificationJob.findMany({

@@ -56,7 +56,7 @@ function requireAdmin(headers: Record<string, any>): AdminTokenContext {
       issuer: process.env.JWT_ISSUER,
       audience: process.env.JWT_AUDIENCE,
     });
-    const ADMIN_ROLES = [
+    const ADMIN_ROLE_SET = new Set([
       "ROOT_ADMIN",
       "SUPER_ADMIN",
       "PLATFORM_ADMIN",
@@ -64,12 +64,11 @@ function requireAdmin(headers: Record<string, any>): AdminTokenContext {
       "VERIFICATION_STAFF",
       "SUPPORT_STAFF",
       "FINANCE_AUDITOR",
-    ];
+    ]);
     const userRoles = Array.isArray(decoded?.roles) ? decoded.roles : (decoded?.roles ? [decoded.roles] : []);
-    const hasAdminRole = userRoles.some((r: string) => {
-      const upper = String(r || "").toUpperCase();
-      return upper.startsWith("ADMIN_") || upper.startsWith("ROLE_") || ADMIN_ROLES.includes(upper);
-    });
+    const hasAdminRole = userRoles.some((r: string) =>
+      ADMIN_ROLE_SET.has(String(r || "").toUpperCase())
+    );
     if (!hasAdminRole) {
       throw new ForbiddenException("Insufficient admin privileges");
     }
@@ -1730,6 +1729,7 @@ export class AdminController {
         try {
           const res = await fetch(url, { signal: ctrl.signal });
           clearTimeout(timer);
+          await res.body?.cancel().catch(() => {});
           return { name, status: res.ok ? "UP" : "DEGRADED", code: res.status };
         } catch {
           clearTimeout(timer);

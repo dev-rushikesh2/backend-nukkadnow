@@ -50,7 +50,7 @@ export class PrismaReviewSupportRepository implements ReviewSupportRepositoryPor
 
   async findReviewsByOutletId(outletId: string): Promise<Review[]> {
     const records = await this.prisma.review.findMany({
-      where: { outletId, isModerated: false },
+      where: { outletId, isModerated: true },
       orderBy: { createdAt: "desc" },
     });
     return records.map((r: any) => this.toReviewDomain(r));
@@ -58,7 +58,7 @@ export class PrismaReviewSupportRepository implements ReviewSupportRepositoryPor
 
   async findReviewsByProductId(productId: string): Promise<Review[]> {
     const records = await this.prisma.review.findMany({
-      where: { productId, isModerated: false },
+      where: { productId, isModerated: true },
       orderBy: { createdAt: "desc" },
     });
     return records.map((r: any) => this.toReviewDomain(r));
@@ -74,7 +74,7 @@ export class PrismaReviewSupportRepository implements ReviewSupportRepositoryPor
 
   async getOutletRatingSummary(outletId: string): Promise<{ averageRating: number; totalReviews: number }> {
     const agg = await this.prisma.review.aggregate({
-      where: { outletId, isModerated: false },
+      where: { outletId, isModerated: true },
       _avg: { rating: true },
       _count: { rating: true },
     });
@@ -87,7 +87,7 @@ export class PrismaReviewSupportRepository implements ReviewSupportRepositoryPor
 
   async getProductRatingSummary(productId: string): Promise<{ averageRating: number; totalReviews: number }> {
     const agg = await this.prisma.review.aggregate({
-      where: { productId, isModerated: false },
+      where: { productId, isModerated: true },
       _avg: { rating: true },
       _count: { rating: true },
     });
@@ -105,13 +105,13 @@ export class PrismaReviewSupportRepository implements ReviewSupportRepositoryPor
     const [outletGroups, productGroups] = await Promise.all([
       this.prisma.review.groupBy({
         by: ["outletId"],
-        where: { isModerated: false },
+        where: { isModerated: true },
         _avg: { rating: true },
         _count: { rating: true },
       }),
       this.prisma.review.groupBy({
         by: ["productId"],
-        where: { isModerated: false, productId: { not: null } },
+        where: { isModerated: true, productId: { not: null } },
         _avg: { rating: true },
         _count: { rating: true },
       }),

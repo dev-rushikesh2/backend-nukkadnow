@@ -20,9 +20,11 @@ interface FallbackRecord { count: number; resetAt: number; }
 export class RateLimitGuard implements CanActivate, OnModuleDestroy {
   private readonly logger = new Logger(RateLimitGuard.name);
   private readonly windowMs = 60_000;      // 1 minute
-  private readonly maxRequests = 100;
+  private readonly defaultMaxRequests = 120;
+  private readonly strictAuthMaxRequests = 10;
   private redis: Redis | null = null;
   private redisOk = false;
+  private cleanupTimer: NodeJS.Timeout;
 
   // Fallback in-memory store (used only when Redis is down)
   private readonly fallback = new Map<string, FallbackRecord>();
@@ -45,29 +47,44 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
     }
 
     // Evict expired fallback entries every 60 s
-    setInterval(() => {
+    this.cleanupTimer = setInterval(() => {
       const now = Date.now();
       for (const [k, r] of this.fallback.entries()) {
         if (now > r.resetAt) this.fallback.delete(k);
       }
-    }, 60_000).unref();
+    }, 60_000);
+    this.cleanupTimer.unref();
+  }
+
+  private getLimitForPath(path: string): number {
+    const lower = (path || "").toLowerCase();
+    if (
+      lower.includes("/auth/login") ||
+      lower.includes("/auth/otp") ||
+      lower.includes("/auth/mfa") ||
+      lower.includes("/verify-pin") ||
+      lower.includes("/onboarding/draft") ||
+      lower.includes("/onboarding/submit") ||
+      lower.includes("/onboarding/register")
+    ) {
+      return this.strictAuthMaxRequests;
+    }
+    return this.defaultMaxRequests;
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<Request>();
-    const rawFwd = req.headers["x-forwarded-for"];
-    const ip = (Array.isArray(rawFwd) ? rawFwd[0] : (rawFwd ?? "").split(",")[0].trim())
-      || req.socket?.remoteAddress
-      || "0.0.0.0";
+    const ip = req.ip || req.socket?.remoteAddress || "0.0.0.0";
     const key = `rl:${ip}:${req.path}`;
+    const maxRequests = this.getLimitForPath(req.path);
 
     if (this.redisOk && this.redis) {
-      return this.checkRedis(key);
+      return this.checkRedis(key, maxRequests);
     }
-    return this.checkFallback(key);
+    return this.checkFallback(key, maxRequests);
   }
 
-  private async checkRedis(key: string): Promise<boolean> {
+  private async checkRedis(key: string, maxRequests: number): Promise<boolean> {
     try {
       const pipeline = this.redis!.pipeline();
       pipeline.incr(key);
@@ -79,7 +96,7 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
         await this.redis!.pexpire(key, this.windowMs);
       }
 
-      if (count > this.maxRequests) {
+      if (count > maxRequests) {
         const retryMs = ttl > 0 ? ttl : this.windowMs;
         throw new HttpException(
           { statusCode: 429, code: "RATE_LIMIT_EXCEEDED", message: "Too many requests. Please slow down.", retryAfterMs: retryMs },
@@ -91,11 +108,11 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
       if (err instanceof HttpException) throw err;
       // Redis error mid-request — fall through to in-memory
       this.redisOk = false;
-      return this.checkFallback(key);
+      return this.checkFallback(key, maxRequests);
     }
   }
 
-  private checkFallback(key: string): boolean {
+  private checkFallback(key: string, maxRequests: number): boolean {
     const now = Date.now();
     if (this.fallback.size >= this.maxFallbackSize) this.fallback.clear();
 
@@ -104,7 +121,7 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
       this.fallback.set(key, { count: 1, resetAt: now + this.windowMs });
       return true;
     }
-    if (rec.count >= this.maxRequests) {
+    if (rec.count >= maxRequests) {
       throw new HttpException(
         { statusCode: 429, code: "RATE_LIMIT_EXCEEDED", message: "Too many requests. Please slow down.", retryAfterMs: rec.resetAt - now },
         HttpStatus.TOO_MANY_REQUESTS,
@@ -115,6 +132,7 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
   }
 
   async onModuleDestroy() {
+    clearInterval(this.cleanupTimer);
     await this.redis?.quit().catch(() => {});
   }
 }

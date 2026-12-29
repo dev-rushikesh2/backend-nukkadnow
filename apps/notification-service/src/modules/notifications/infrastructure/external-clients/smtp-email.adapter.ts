@@ -77,6 +77,12 @@ export class SmtpEmailAdapter implements ChannelDispatchPort {
    * ChannelDispatchPort interface implementation
    */
   async send(recipient: string, message: string): Promise<ChannelDispatchResult> {
+    const escapedMessage = String(message || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
     return this.sendEmail({
       to: recipient,
       subject: "NukkadNow Merchant Notification",
@@ -86,7 +92,7 @@ export class SmtpEmailAdapter implements ChannelDispatchPort {
           <h2 style="margin: 0; font-size: 20px;">NukkadNow Merchant</h2>
         </div>
         <div style="border: 1px solid #e2e8f0; border-top: none; padding: 24px; border-radius: 0 0 8px 8px; background: #ffffff;">
-          <p style="margin: 0 0 16px 0; font-size: 15px;">${message}</p>
+          <p style="margin: 0 0 16px 0; font-size: 15px;">${escapedMessage}</p>
         </div>
       </div>`,
     });
@@ -104,14 +110,10 @@ export class SmtpEmailAdapter implements ChannelDispatchPort {
     const fromAddress = process.env.SMTP_FROM || process.env.EMAIL_FROM || process.env.SMTP_USER || "NukkadNow <no-reply@nukkadnow.com>";
 
     if (!this.transporter) {
-      console.log("\n" + "=".repeat(70));
-      console.log(" 📧 [EMAIL DISPATCH - DEV SIMULATION MODE]");
-      console.log(` To:      ${options.to}`);
-      console.log(` From:    ${fromAddress}`);
-      console.log(` Subject: ${options.subject}`);
-      console.log(` Text:    ${options.text || "(HTML body provided)"}`);
-      console.log(" [NOTE: Add SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS to .env for real emails]");
-      console.log("=".repeat(70) + "\n");
+      if (process.env.NODE_ENV === "production") {
+        return { success: false, provider: "SMTP", error: "SMTP credentials not configured in production" };
+      }
+      console.log(` [EMAIL DISPATCH - DEV SIMULATION] Subject="${options.subject}" (body redacted)`);
 
       return {
         success: true,

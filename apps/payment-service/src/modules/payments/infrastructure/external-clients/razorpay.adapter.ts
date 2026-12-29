@@ -52,10 +52,14 @@ export class RazorpayAdapter implements PspClientPort {
   }
 
   verifyWebhookSignature(payload: any, signature: string): boolean {
-    if (!signature) return false;
-    const bodyStr = typeof payload === "string" ? payload : JSON.stringify(payload);
-    const expected = crypto.createHmac("sha256", this.webhookSecret).update(bodyStr).digest("hex");
-    return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+    if (!signature || !this.webhookSecret) return false;
+    const bodyBuf = Buffer.isBuffer(payload)
+      ? payload
+      : Buffer.from(typeof payload === "string" ? payload : JSON.stringify(payload), "utf8");
+    const expected = crypto.createHmac("sha256", this.webhookSecret).update(bodyBuf).digest("hex");
+    const sigBuf = Buffer.from(signature, "utf8");
+    const expBuf = Buffer.from(expected, "utf8");
+    return sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf);
   }
 
   async createRefund(pspPaymentId: string, amountPaise: number, reason: string): Promise<PspRefundResult> {

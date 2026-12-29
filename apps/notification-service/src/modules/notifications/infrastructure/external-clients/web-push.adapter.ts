@@ -38,6 +38,10 @@ export class WebPushAdapter {
       return { publicKey: envPub, privateKeyPem: envPriv.replace(/\\n/g, "\n") };
     }
 
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY_PEM must be configured in production.");
+    }
+
     const keysFile = path.resolve(
       process.env.VAPID_KEYS_PATH || path.join(os.tmpdir(), "nukkadnow-vapid-keys.json")
     );

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, Query, Req, UnauthorizedException, NotFoundException } from "@nestjs/common";
+import { Controller, Get, Post, Put, Delete, Body, Param, Query, Req, BadRequestException, UnauthorizedException, NotFoundException } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
 import { SubscriptionService } from "../../../application/services/subscription.service";
 import { SubscribePlanDto } from "../../../application/dto/subscription.dto";
@@ -63,15 +63,23 @@ export class SubscriptionsController {
   @ApiBearerAuth()
   @ApiOperation({ summary: "Admin: Create commission rule" })
   async createCommissionRule(@Body() body: any) {
+    const rateBps = Number(body.rateBps ?? (body.ratePercent ? Number(body.ratePercent) * 100 : 500));
+    if (!Number.isFinite(rateBps) || rateBps < 0 || rateBps > 10000) {
+      throw new BadRequestException("rateBps must be between 0 and 10000 (0% to 100%).");
+    }
+    const flatFeePaise = Number(body.flatFeePaise ?? 0);
+    if (!Number.isFinite(flatFeePaise) || flatFeePaise < 0) {
+      throw new BadRequestException("flatFeePaise must be non-negative.");
+    }
     const created = await this.prisma.commissionRule.create({
       data: {
         id: UniqueIdentifier.generateV7(),
         name: body.name || "Standard Commission",
         category: body.category || "ALL",
         cityCode: body.cityCode || "ALL",
-        rateBps: Number(body.rateBps ?? (body.ratePercent ? Number(body.ratePercent) * 100 : 500)),
-        flatFeePaise: Number(body.flatFeePaise ?? 0),
-        minOrderPaise: Number(body.minOrderPaise ?? 0),
+        rateBps: Math.round(rateBps),
+        flatFeePaise: Math.round(flatFeePaise),
+        minOrderPaise: Math.max(0, Math.round(Number(body.minOrderPaise ?? 0))),
         isActive: body.isActive !== undefined ? Boolean(body.isActive) : true,
       },
     });
@@ -84,6 +92,12 @@ export class SubscriptionsController {
   async updateCommissionRule(@Param("id") id: string, @Body() body: any) {
     const existing = await this.prisma.commissionRule.findUnique({ where: { id } });
     if (!existing) throw new NotFoundException(`Commission rule '${id}' not found`);
+    if (body.rateBps !== undefined) {
+      const rateBps = Number(body.rateBps);
+      if (!Number.isFinite(rateBps) || rateBps < 0 || rateBps > 10000) {
+        throw new BadRequestException("rateBps must be between 0 and 10000 (0% to 100%).");
+      }
+    }
     const updated = await this.prisma.commissionRule.update({
       where: { id },
       data: {

@@ -10,11 +10,9 @@ export class OtpManagerService {
   private readonly fallbackMap = new Map<string, { hash: string; attempts: number; expiresAt: number }>();
 
   constructor() {
-    const secretKey =
-      process.env.OTP_HMAC_SECRET ||
-      (process.env.NODE_ENV !== "production" ? "nukkadnow-dev-otp-hmac-secret-min-32-chars-long" : "");
+    const secretKey = process.env.OTP_HMAC_SECRET || "";
     if (!secretKey || secretKey.length < 16) {
-      throw new Error("OTP_HMAC_SECRET is required");
+      throw new Error("OTP_HMAC_SECRET is required (min 16 chars)");
     }
     const redisUrl = process.env.REDIS_URL || "redis://localhost:6379";
     this.redis = new Redis(redisUrl, {
@@ -29,15 +27,13 @@ export class OtpManagerService {
   }
 
   private hashOtp(otp: string): string {
-    const secretKey =
-      process.env.OTP_HMAC_SECRET ||
-      (process.env.NODE_ENV !== "production" ? "nukkadnow-dev-otp-hmac-secret-min-32-chars-long" : "");
+    const secretKey = process.env.OTP_HMAC_SECRET || "";
     if (!secretKey) throw new Error("OTP_HMAC_SECRET is required");
     return crypto.createHmac("sha256", secretKey).update(otp).digest("hex");
   }
 
   async requestOtp(target: string): Promise<string> {
-    const rawOtp = crypto.randomInt(100000, 999999).toString();
+    const rawOtp = crypto.randomInt(100000, 1000000).toString();
     const hash = this.hashOtp(rawOtp);
     try {
       await this.redis.set(`otp:${target}`, hash, "EX", 300);
@@ -98,7 +94,9 @@ export class OtpManagerService {
     }
 
     const submittedHash = this.hashOtp(submittedOtp);
-    const match = crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(submittedHash));
+    const hashBuf = Buffer.from(hash);
+    const subBuf = Buffer.from(submittedHash);
+    const match = hashBuf.length === subBuf.length && crypto.timingSafeEqual(hashBuf, subBuf);
 
     if (!match) {
       if (!isFallback) {
