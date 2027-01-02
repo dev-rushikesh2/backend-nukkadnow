@@ -8,9 +8,11 @@ import {
   Body,
   Param,
   Query,
+  UseGuards,
   NotFoundException,
 } from "@nestjs/common";
 import { ApiTags, ApiOperation } from "@nestjs/swagger";
+import { InternalAuthGuard } from "../../../../../common/guards/internal-auth.guard";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
 import { PartnerRegistrationService } from "../../../application/services/partner-registration.service";
 import { UniqueIdentifier } from "@nukkadnow/platform-kernel";
@@ -516,6 +518,7 @@ export class AdminMerchantController {
   }
 
   @Get("merchants/internal/lookup")
+  @UseGuards(InternalAuthGuard)
   @ApiOperation({ summary: "Internal: Resolve merchant tenant/outlet context by email or phone" })
   async internalLookup(@Query("email") email?: string, @Query("phone") phone?: string) {
     const cleanEmail = (email || "").trim().toLowerCase();

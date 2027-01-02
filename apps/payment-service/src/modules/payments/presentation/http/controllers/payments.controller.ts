@@ -1,5 +1,6 @@
-import { Controller, Post, Get, Body, Param, Query, Headers, NotFoundException, Req, UnauthorizedException } from "@nestjs/common";
+import { Controller, Post, Get, Body, Param, Query, Headers, NotFoundException, Req, UseGuards } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
+import { InternalAuthGuard } from "../../../../../common/guards/internal-auth.guard";
 import { PaymentService } from "../../../application/services/payment.service";
 import { CreatePaymentIntentDto, ProcessRefundDto } from "../../../application/dto/payment.dto";
 import { PrismaService } from "../../../infrastructure/persistence/prisma/prisma.service";
@@ -164,9 +165,9 @@ export class PaymentsController {
   }
 
   @Post("internal/record-order-payment")
+  @UseGuards(InternalAuthGuard)
   @ApiOperation({ summary: "Internal outbox hook: record PaymentIntent & Payment for checkout/walk-in order" })
   async recordOrderPayment(
-    @Headers("x-internal-secret") internalSecret: string | undefined,
     @Body()
     body: {
       orderId: string;
@@ -178,10 +179,6 @@ export class PaymentsController {
       paymentStatus?: string;
     }
   ) {
-    const expectedSecret = process.env.INTERNAL_SERVICE_SECRET;
-    if (!expectedSecret || !internalSecret || internalSecret !== expectedSecret) {
-      throw new UnauthorizedException("Invalid internal service secret");
-    }
     const provider = String(body.provider || "UPI").toUpperCase();
     const isPaid = String(body.paymentStatus || "").toUpperCase() === "PAID";
     const intent = await this.prisma.paymentIntent.upsert({

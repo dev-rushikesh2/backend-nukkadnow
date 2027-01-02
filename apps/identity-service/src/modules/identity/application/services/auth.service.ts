@@ -350,7 +350,7 @@ export class AuthService {
       if (process.env.NODE_ENV === "production") {
         throw new UnauthorizedException("Admin account not found");
       }
-      const phone = accountDefaults.phone || `+919800${crypto.createHash('md5').update(cleanEmail).digest('hex').replace(/\D/g, '').padEnd(6, '0').slice(0, 6)}`;
+      const phone = accountDefaults.phone || `+919800${crypto.createHash('sha256').update(cleanEmail).digest('hex').replace(/\D/g, '').padEnd(6, '0').slice(0, 6)}`;
       user = new User({
         id: UniqueIdentifier.generateV7(),
         phoneNumber: PhoneNumber.create(phone),

@@ -74,7 +74,13 @@ export class RateLimitGuard implements CanActivate, OnModuleDestroy {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<Request>();
-    const ip = req.ip || req.socket?.remoteAddress || "0.0.0.0";
+    // Use the TCP-layer remote address as the rate-limit key.
+    // req.ip follows Express trust-proxy and can be spoofed by a client sending
+    // X-Forwarded-For unless the reverse proxy is explicitly trusted.
+    // Only use req.ip (which reads X-Forwarded-For) when TRUST_PROXY=1 is set
+    // by an operator who has verified their load balancer strips/overwrites the header.
+    const trustProxy = process.env.TRUST_PROXY === "1";
+    const ip = (trustProxy ? req.ip : req.socket?.remoteAddress) || req.socket?.remoteAddress || "0.0.0.0";
     const key = `rl:${ip}:${req.path}`;
     const maxRequests = this.getLimitForPath(req.path);
 

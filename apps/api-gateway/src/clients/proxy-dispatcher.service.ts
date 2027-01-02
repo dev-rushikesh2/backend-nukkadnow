@@ -1,8 +1,14 @@
 import { Injectable, ServiceUnavailableException, GatewayTimeoutException, HttpException } from "@nestjs/common";
 import { StructuredLogger } from "@nukkadnow/observability";
+import { ServiceAuthenticator } from "@nukkadnow/security";
 import * as crypto from "crypto";
 
 const DEFAULT_TIMEOUT_MS = 10_000; // 10 s — overridable per call
+
+// M2: All gateway→service calls carry a signed HMAC token.
+// Set INTERNAL_SERVICE_SECRET in .env (min 32 chars, different from JWT_SECRET).
+// Downstream services verify this with InternalAuthGuard.
+const INTERNAL_SECRET = process.env.INTERNAL_SERVICE_SECRET ?? "";
 
 @Injectable()
 export class ProxyDispatcherService {
@@ -28,6 +34,10 @@ export class ProxyDispatcherService {
         headers: {
           "Content-Type": "application/json",
           "x-correlation-id": correlationId,
+          // M2: signed HMAC token -- downstream InternalAuthGuard verifies it.
+          ...(INTERNAL_SECRET
+            ? { "x-internal-token": ServiceAuthenticator.generateServiceToken("api-gateway", INTERNAL_SECRET) }
+            : {}),
           ...(fetchOptions.headers as Record<string, string> ?? {}),
         },
       });

@@ -268,7 +268,32 @@ Hardened all 11 microservice schemas with municipal geographic partitioning, DPD
   - Added `PayoutSettlement` (`payment-service`), `SubscriptionPlan` & `CommissionRule` CRUD (`subscription-service`), product-specific reviews (`review-support-service`), FCM push templates (`notification-service`), OSM geocoding/reverse-geocoding helpers, and seeded **Nashik**, **Mumbai**, and **Aurangabad** territories.
   - Added multi-stage Dockerfiles (Node 24.x, shared `pnpm` layer, OpenSSL for Prisma), Traefik routing (`api.nukkadnow.logixspire.tech`), and automated Dokploy CI/CD pipelines (`docs/COMMERCE_DOKPLOY_DEPLOYMENT_MASTERCLASS.md`).
 
-#### 9. [Release: 2026-12-21] — Persistent App Sessions, Next-Gen POS Backend & Zero-Fallback Dashboard
+#### 10. [Release: 2027-01-01] — Security Hardening, Scale Fixes & Admin Password Login
+
+##### Authentication
+- `POST /api/v1/auth/admin/login` added to `identity-service` (`auth.controller.ts`). Validates `email + password` against a bcrypt hash stored in `ADMIN_PWD_<EMAIL_SLUG>` env var and returns a JWT directly. No OTP or TOTP unless MFA is explicitly activated on the account.
+- Admin gateway controller updated to proxy `POST /auth/login` → `POST /api/v1/auth/admin/login`.
+
+##### Security
+- `crypto.randomInt(1000, 10000)` replaces `Math.floor(1000 + Math.random() * 9000)` for staff POS PIN generation (`merchant.controller.ts`).
+- MD5 phone derivation replaced with SHA-256 (`auth.service.ts`).
+- All 12 `openapi.bootstrap.ts` files now skip Swagger setup when `NODE_ENV=production`.
+- `rate-limit.guard.ts` uses `socket.remoteAddress` as authoritative IP; trusts `X-Forwarded-For` only when `TRUST_PROXY=1`.
+
+##### Scale
+- All 11 Prisma service constructors now set `connection_limit=5&pool_timeout=10&connect_timeout=5` on the DATABASE_URL.
+- `compression` and `helmet` middleware added to `api-gateway/src/main.ts`.
+- In-memory rate limiter replaced with Redis-backed shared counter (falls back gracefully when Redis is down).
+
+##### Database
+- `catalog-service/prisma/migrations/add_stock_nonneg_check/migration.sql`: Adds `CHECK (onHandQuantity >= 0)`, `CHECK (reservedQuantity >= 0)`, and `CHECK (reservedQuantity <= onHandQuantity)` on `stock_balances`.
+- `subscription-service/prisma/schema.prisma`: Added `@@index([merchantId])` on `MerchantSubscription`.
+- `merchant-service`: `updateProfile` now calls `syncProfileToDiscovery`; fixes stale `merchantName` in discovery after a merchant renames their business. `syncOutletToDiscovery` now sends `organizationName` (was sending `outlet.name`).
+
+##### Run the stock constraint migration
+```bash
+psql $CATALOG_DATABASE_URL -f apps/catalog-service/prisma/migrations/add_stock_nonneg_check/migration.sql
+```
 - **Persistent Login & Multi-Device Refresh (`identity-service`, `api-gateway`):**
   - Shop/merchant roles and `CUSTOMER` accounts now receive a **`1d` access token** and a **`365d` sliding refresh token** (`auth.service.ts`). Admin roles remain `15m` / `30d`.
   - Added `revokeById()` (`session.repository.port.ts`, `prisma-session.repository.ts`) so token refresh rotates only the current device session without logging out other devices.

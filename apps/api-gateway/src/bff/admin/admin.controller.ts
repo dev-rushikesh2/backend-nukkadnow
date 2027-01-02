@@ -208,6 +208,7 @@ export class AdminController {
           totalCustomersDelta: "",
           kycVerificationQueue: pendingKyc,
           pendingRefunds,
+          activeCities: citiesData.filter((c: any) => c.isActive !== false).length,
           liveCoverage: {
             cities: citiesData.length,
             localities: citiesData.reduce((acc: number, c: any) => acc + (c.localities?.length || 1), 0),
@@ -260,6 +261,7 @@ export class AdminController {
           ],
         },
         recentMerchantApplications,
+        environment: process.env.NODE_ENV === 'production' ? 'production' : 'staging',
       },
     };
   }

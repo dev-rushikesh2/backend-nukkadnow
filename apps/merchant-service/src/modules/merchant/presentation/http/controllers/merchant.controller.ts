@@ -1,3 +1,4 @@
+import * as crypto from "crypto";
 import {
   Controller,
   Post,
@@ -759,7 +760,7 @@ export class MerchantController {
       throw new BadRequestException("Role name 'OWNER' is reserved for the shop owner");
     }
     const role = reqRole.length > 0 ? reqRole.slice(0, 40) : "Staff";
-    const pin = String(body?.pin || "").trim() || Math.floor(1000 + Math.random() * 9000).toString();
+    const pin = String(body?.pin || "").trim() || crypto.randomInt(1000, 10000).toString();
 
     if (!name || phone.replace(/\D/g, "").length < 10) {
       throw new BadRequestException("Valid staff name and 10-digit mobile number are required");
